@@ -849,15 +849,3 @@ print(select_coint_rank(Y, det_order=0, k_ar_diff=2).summary())
 res = VECM(Y, k_ar_diff=2, coint_rank=2, deterministic="ci").fit()
 print(res.beta, res.alpha)           # 共和分ベクトル A と調整係数（-B に相当）
 ```
-
----
-
-# 第6章のまとめ
-
-- **見せかけの回帰**：独立な単位根過程を回帰すると，$\hat\beta$ は一致性をもたず $t$ 統計量は発散 ⇒ 有意で $R^2$ も大きく見える。**ラグを含める**か**差分をとる**ことで回避
-- **共和分**：I(1) 過程の線形和が I(0) になる関係。共通の確率的トレンドが消える。**均衡関係**を表す。共和分ランク＝変数の数 − 共通トレンドの数
-- **Granger 表現定理**：共和分システムの VAR は単位根をもち，差分の VAR は存在しない ⇒ **VECM** $\Delta\mathbf y_t=\cdots-\mathbf{BA}^\top\mathbf y_{t-1}+\boldsymbol\varepsilon_t$（$\mathbf A$：共和分ベクトル，$\mathbf B$：調整速度）
-- **推定**：OLS は超一致だが基準化・特定化に注意。**Johansen の方法**は正準相関（固有値問題）で共和分ベクトルの基底を最尤推定
-- **検定**：ベクトルが既知なら通常の単位根検定。未知なら **Engle–Granger**（残差用の棄却点），**トレース検定・最大固有値検定**（定数項・トレンド項で棄却点が変わる）
-
-> **次回（第7章 GARCH モデル）**：ボラティリティの変動のモデル化。
