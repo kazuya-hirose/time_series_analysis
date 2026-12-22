@@ -62,13 +62,13 @@ style: |
 - **4.4 インパルス応答関数**：非直交化と直交化，変数の順序
 - **4.5 分散分解** / **4.6 構造 VAR モデル**：識別の問題
 
-> これまでと同様に，**章末問題は本文中の関連する箇所で解答**し，追加の実験は**最後の付録**にまとめる。
+> これまでと同様に，**章末問題は本文中の関連する箇所で解答**し，シミュレーションなどの実験も関連する箇所で示す。
 
 ---
 
 # 4.1 弱定常ベクトル過程：変数の選択
 
-VAR 解析は，動学的関係に興味のある変数からなる $n\times1$ ベクトル $\mathbf y_t:=(y_{1t},\dots,y_{nt})'$ を決めることから始まる。
+VAR 解析は，動学的関係に興味のある変数からなる $n\times1$ ベクトル $\mathbf y_t:=(y_{1t},\dots,y_{nt})^\top$ を決めることから始まる。
 
 - 国際株式市場の関係：日本・アメリカ・イギリスの株式収益率など
 - 金融政策の効果：鉱工業生産指数・コールレート・マネタリーベース・物価など
@@ -82,7 +82,7 @@ VAR 解析は，動学的関係に興味のある変数からなる $n\times1$ �
 
 # 期待値・自己共分散行列・自己相関行列
 
-**期待値ベクトル**：$E[\mathbf y_t]:=[E[y_{1t}],\dots,E[y_{nt}]]'$
+**期待値ベクトル**：$E[\mathbf y_t]:=[E[y_{1t}],\dots,E[y_{nt}]]^\top$
 
 **$k$ 次自己共分散行列**：$(i,j)$ 成分が $\mathrm{Cov}[y_{it},y_{j,t-k}]$ の $n\times n$ 行列
 $$
@@ -91,33 +91,33 @@ $$
 - 対角成分は各変数の $k$ 次自己共分散。$k=0$ なら通常の分散共分散行列（対称）。
 - $k\neq0$ では**対称行列にならない**（$y_1$ が $y_2$ を先導するなら，$\mathrm{Cov}[y_{1t},y_{2,t-k}]\neq\mathrm{Cov}[y_{2t},y_{1,t-k}]$）。
 
-期待値と自己共分散行列が $t$ に依存しないとき**弱定常**（共分散定常）。期待値を $\boldsymbol\mu$，$k$ 次自己共分散行列を $\boldsymbol\Gamma_k$ と書く。1変量では $\gamma_k=\gamma_{-k}$ だったが，多変量では $\boldsymbol\Gamma_k=\boldsymbol\Gamma_{-k}$ **ではなく** $\boldsymbol\Gamma_k=\boldsymbol\Gamma'_{-k}$ が成り立つ（→ 問題4.1）。
+期待値と自己共分散行列が $t$ に依存しないとき**弱定常**（共分散定常）。期待値を $\boldsymbol\mu$，$k$ 次自己共分散行列を $\boldsymbol\Gamma_k$ と書く。1変量では $\gamma_k=\gamma_{-k}$ だったが，多変量では $\boldsymbol\Gamma_k=\boldsymbol\Gamma_{-k}$ **ではなく** $\boldsymbol\Gamma_k=\boldsymbol\Gamma^\top_{-k}$ が成り立つ（→ 問題4.1）。
 
 **$k$ 次自己相関行列**：$\boldsymbol\rho_k:=[\mathrm{Corr}[y_{it},y_{j,t-k}]]_{ij}=\mathbf D^{-1/2}\boldsymbol\Gamma_k\mathbf D^{-1/2}$，$\mathbf D:=\mathrm{diag}(\mathrm{Var}[y_1],\dots,\mathrm{Var}[y_n])$
 
 ---
 
-# 問題4.1：$\boldsymbol\Gamma_k=\boldsymbol\Gamma'_{-k}$
+# 問題4.1：$\boldsymbol\Gamma_k=\boldsymbol\Gamma^\top_{-k}$
 
 <div class="prob">
 
-**問題4.1**：ベクトル定常過程の自己共分散行列に関して，$\boldsymbol\Gamma_k=\boldsymbol\Gamma'_{-k}$ が成り立つことを確認せよ。
+**問題4.1**：ベクトル定常過程の自己共分散行列に関して，$\boldsymbol\Gamma_k=\boldsymbol\Gamma^\top_{-k}$ が成り立つことを確認せよ。
 
 </div>
 
-**解答**：定義から $\boldsymbol\Gamma_k=E[(\mathbf y_t-\boldsymbol\mu)(\mathbf y_{t-k}-\boldsymbol\mu)']$。$k$ を $-k$ に置き換えると
+**解答**：定義から $\boldsymbol\Gamma_k=E[(\mathbf y_t-\boldsymbol\mu)(\mathbf y_{t-k}-\boldsymbol\mu)^\top]$。$k$ を $-k$ に置き換えると
 $$
-\boldsymbol\Gamma_{-k}=E[(\mathbf y_t-\boldsymbol\mu)(\mathbf y_{t+k}-\boldsymbol\mu)']
+\boldsymbol\Gamma_{-k}=E[(\mathbf y_t-\boldsymbol\mu)(\mathbf y_{t+k}-\boldsymbol\mu)^\top]
 $$
 定常性より，時点を $k$ だけずらしても値は変わらないので（$t$ を $t-k$ に置き換える）
 $$
-\boldsymbol\Gamma_{-k}=E[(\mathbf y_{t-k}-\boldsymbol\mu)(\mathbf y_t-\boldsymbol\mu)']
-=\Big(E[(\mathbf y_t-\boldsymbol\mu)(\mathbf y_{t-k}-\boldsymbol\mu)']\Big)'=\boldsymbol\Gamma_k'
+\boldsymbol\Gamma_{-k}=E[(\mathbf y_{t-k}-\boldsymbol\mu)(\mathbf y_t-\boldsymbol\mu)^\top]
+=\Big(E[(\mathbf y_t-\boldsymbol\mu)(\mathbf y_{t-k}-\boldsymbol\mu)^\top]\Big)^\top=\boldsymbol\Gamma_k^\top
 $$
-（$(\mathbf a\mathbf b')'=\mathbf b\mathbf a'$ を使った）。転置をとれば $\boldsymbol\Gamma_k=\boldsymbol\Gamma'_{-k}$。$\blacksquare$
+（$(\mathbf a\mathbf b^\top)^\top=\mathbf b\mathbf a^\top$ を使った）。転置をとれば $\boldsymbol\Gamma_k=\boldsymbol\Gamma^\top_{-k}$。$\blacksquare$
 
 - 成分で書くと $\mathrm{Cov}[y_{it},y_{j,t-k}]=\mathrm{Cov}[y_{jt},y_{i,t+k}]$：「$y_i$ と $k$ 期前の $y_j$」は「$y_j$ と $k$ 期後の $y_i$」と同じ。
-- 同様に $\boldsymbol\rho_k=\boldsymbol\rho'_{-k}$。$n=1$ なら転置は意味がなく $\gamma_k=\gamma_{-k}$ に戻る。
+- 同様に $\boldsymbol\rho_k=\boldsymbol\rho^\top_{-k}$。$n=1$ なら転置は意味がなく $\gamma_k=\gamma_{-k}$ に戻る。
 
 ---
 
@@ -128,7 +128,7 @@ $$
 **定義（ベクトルホワイトノイズ）**：すべての時点 $t$ で
 $$
 E[\boldsymbol\varepsilon_t]=\mathbf 0,\qquad
-E[\boldsymbol\varepsilon_t\boldsymbol\varepsilon_{t-k}']=\begin{cases}\boldsymbol\Sigma,&k=0\\ \mathbf 0,&k\neq0\end{cases}
+E[\boldsymbol\varepsilon_t\boldsymbol\varepsilon_{t-k}^\top]=\begin{cases}\boldsymbol\Sigma,&k=0\\ \mathbf 0,&k\neq0\end{cases}
 $$
 を満たすとき，$\boldsymbol\varepsilon_t$ を**ベクトルホワイトノイズ**といい，$\boldsymbol\varepsilon_t\sim\mathrm{W.N.}(\boldsymbol\Sigma)$ と書く。
 
@@ -196,7 +196,7 @@ $$
 $$
 y_{it}=c_i+\phi^{(1)}_{i1}y_{1,t-1}+\phi^{(1)}_{i2}y_{2,t-1}+\phi^{(1)}_{i3}y_{3,t-1}+\phi^{(2)}_{i1}y_{1,t-2}+\phi^{(2)}_{i2}y_{2,t-2}+\phi^{(2)}_{i3}y_{3,t-2}+\varepsilon_{it}
 $$
-$(\varepsilon_{1t},\varepsilon_{2t},\varepsilon_{3t})'\sim\mathrm{W.N.}(\boldsymbol\Sigma)$。
+$(\varepsilon_{1t},\varepsilon_{2t},\varepsilon_{3t})^\top\sim\mathrm{W.N.}(\boldsymbol\Sigma)$。
 
 (2) 各式の係数は $np+1=3\cdot2+1=7$ 個で3本 ⇒ 21個。$\boldsymbol\Sigma$ は $3\cdot4/2=6$ 個。合計 **27個**。$\blacksquare$
 
@@ -258,9 +258,9 @@ $$
 $$
 \boldsymbol\Gamma_k=\boldsymbol\Phi_1\boldsymbol\Gamma_{k-1}+\cdots+\boldsymbol\Phi_p\boldsymbol\Gamma_{k-p},\qquad k\geqq1
 $$
-で求められる（偏差の形の式に右から $(\mathbf y_{t-k}-\boldsymbol\mu)'$ を掛けて期待値をとる。導出は定理2.2と同じ）。
+で求められる（偏差の形の式に右から $(\mathbf y_{t-k}-\boldsymbol\mu)^\top$ を掛けて期待値をとる。導出は定理2.2と同じ）。
 
-**【補足】数値例**：$\mathbf c=(-1,1)'$，$\boldsymbol\Phi=\begin{pmatrix}0.6&0.3\\0.1&0.8\end{pmatrix}$ なら $\mathbf I-\boldsymbol\Phi=\begin{pmatrix}0.4&-0.3\\-0.1&0.2\end{pmatrix}$，行列式 $0.05$ より
+**【補足】数値例**：$\mathbf c=(-1,1)^\top$，$\boldsymbol\Phi=\begin{pmatrix}0.6&0.3\\0.1&0.8\end{pmatrix}$ なら $\mathbf I-\boldsymbol\Phi=\begin{pmatrix}0.4&-0.3\\-0.1&0.2\end{pmatrix}$，行列式 $0.05$ より
 $$
 \boldsymbol\mu=\frac{1}{0.05}\begin{pmatrix}0.2&0.3\\0.1&0.4\end{pmatrix}\begin{pmatrix}-1\\1\end{pmatrix}=\begin{pmatrix}2\\6\end{pmatrix}
 $$
@@ -289,12 +289,12 @@ GLS 推定量はクロネッカー積の性質 $(\mathbf A\otimes\mathbf B)(\mat
 $$
 \begin{aligned}
 \hat{\boldsymbol\beta}_{\mathrm{GLS}}
-&=\big[(\mathbf I\otimes\mathbf X)'(\boldsymbol\Sigma^{-1}\otimes\mathbf I)(\mathbf I\otimes\mathbf X)\big]^{-1}(\mathbf I\otimes\mathbf X)'(\boldsymbol\Sigma^{-1}\otimes\mathbf I)\mathbf Y\\
-&=\big[\boldsymbol\Sigma^{-1}\otimes\mathbf X'\mathbf X\big]^{-1}\big[\boldsymbol\Sigma^{-1}\otimes\mathbf X'\big]\mathbf Y
-=\big[\mathbf I_n\otimes(\mathbf X'\mathbf X)^{-1}\mathbf X'\big]\mathbf Y
+&=\big[(\mathbf I\otimes\mathbf X)^\top(\boldsymbol\Sigma^{-1}\otimes\mathbf I)(\mathbf I\otimes\mathbf X)\big]^{-1}(\mathbf I\otimes\mathbf X)^\top(\boldsymbol\Sigma^{-1}\otimes\mathbf I)\mathbf Y\\
+&=\big[\boldsymbol\Sigma^{-1}\otimes\mathbf X^\top\mathbf X\big]^{-1}\big[\boldsymbol\Sigma^{-1}\otimes\mathbf X^\top\big]\mathbf Y
+=\big[\mathbf I_n\otimes(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\big]\mathbf Y
 \end{aligned}
 $$
-となり，$\boldsymbol\Sigma$ が消えて**各式の OLS 推定量 $(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y_i$ を並べたもの**に一致する。$\blacksquare$
+となり，$\boldsymbol\Sigma$ が消えて**各式の OLS 推定量 $(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\mathbf y_i$ を並べたもの**に一致する。$\blacksquare$
 
 > 説明変数が式ごとに異なる場合（係数制約を課した VAR など）は一致しないので，SUR として同時推定するほうが効率的。
 
@@ -462,7 +462,7 @@ $$
 - イギリスへ：アメリカからはあり，日本からはなし
 - アメリカへ：どちらからも**なし** ⇒ アメリカ市場の独立性が高い（規模や取引量から自然な結果）
 
-（データは入手できないので，付録の実験1でシミュレーションにより再現する。）
+（データは入手できないので，4.5 節の[シミュレーション](#47)で再現する。）
 
 ---
 
@@ -472,10 +472,29 @@ $$
 
 **短所**
 - **通常の因果性とは異なる**。グレンジャー因果性は通常の因果性が存在するための必要条件ではあるが，十分条件ではない。
-- **向きが逆になることもある**：通常の因果性は $x\to y$ なのに，グレンジャー因果性は $y\to x$ の向きにだけ存在することもありうる（付録の実験2：株価が将来の配当を先取りする例）。
+- **向きが逆になることもある**：通常の因果性は $x\to y$ なのに，グレンジャー因果性は $y\to x$ の向きにだけ存在することもありうる（次のスライド：株価が将来の配当を先取りする例）。
 - 因果性が**あるかないか**だけを表す概念であり，影響がどのくらい大きいかは測れない。
 
 ⇒ 経済理論などで因果の向きがはっきりしている場合を除き，**「予測に有用かどうか」という定義どおりの意味で解釈する**のがよい。強さを測るには次のインパルス応答関数・分散分解を使う。
+
+---
+
+# グレンジャー因果性の向きが逆になる例
+
+配当 $d_t$ と株価 $p_t$ を次のように発生させた（$a_t\sim\mathrm{iid}\,N(0,1)$ は配当に関するニュース）：
+$$
+d_t=a_t+0.5e_{1t},\qquad p_t=a_{t+1}+0.3e_{2t}
+$$
+市場は時点 $t$ に翌期の配当のニュース $a_{t+1}$ を知り株価に織り込む。経済的には「**配当が株価を決める**」構造。
+
+VAR(2) によるグレンジャー因果性検定（$T=500$）：
+
+| 帰無仮説 | 検定統計量 | P 値 |
+|:--|--:|--:|
+| 株価 → 配当 の因果性なし | 1189.5 | 0.000 |
+| 配当 → 株価 の因果性なし | 1.39 | 0.498 |
+
+グレンジャー因果性は**株価 → 配当**の向きにだけ存在する。予想に基づいて行動する主体がいると，グレンジャー因果性と通常の因果性の向きは**逆になりうる**。
 
 ---
 
@@ -543,7 +562,7 @@ $$
 $$
 で求まる（第3章の $\psi_j$ の行列版）。VAR(1) なら $\boldsymbol\Psi_k=\boldsymbol\Phi_1^k$。
 
-**確認**：$\boldsymbol\Phi^2=\begin{pmatrix}0.6&0.3\\0.1&0.8\end{pmatrix}^2=\begin{pmatrix}0.39&0.42\\0.14&0.67\end{pmatrix}$ の第1列が $(0.39,0.14)'$ で，前スライドの $k=2$ と一致。
+**確認**：$\boldsymbol\Phi^2=\begin{pmatrix}0.6&0.3\\0.1&0.8\end{pmatrix}^2=\begin{pmatrix}0.39&0.42\\0.14&0.67\end{pmatrix}$ の第1列が $(0.39,0.14)^\top$ で，前スライドの $k=2$ と一致。
 
 ---
 
@@ -573,7 +592,7 @@ $$
 
 以下，IRF は直交化 IRF を指す。$\boldsymbol\Sigma$ は正定値なので
 $$
-\boldsymbol\Sigma=\mathbf{ADA}'
+\boldsymbol\Sigma=\mathbf{ADA}^\top
 \tag{4.9}
 $$
 （$\mathbf A$：対角成分が1の下三角行列，$\mathbf D$：対角行列）と三角分解できる。直交化撹乱項を
@@ -581,7 +600,7 @@ $$
 \mathbf u_t:=\mathbf A^{-1}\boldsymbol\varepsilon_t
 \tag{4.10}
 $$
-とすると $\mathrm{Var}[\mathbf u_t]=\mathbf A^{-1}\boldsymbol\Sigma(\mathbf A')^{-1}=\mathbf D$ で無相関。$u_{jt}$ は**各変数固有の変動**とみなされ，
+とすると $\mathrm{Var}[\mathbf u_t]=\mathbf A^{-1}\boldsymbol\Sigma(\mathbf A^\top)^{-1}=\mathbf D$ で無相関。$u_{jt}$ は**各変数固有の変動**とみなされ，
 $$
 \mathrm{IRF}_{ij}(k):=\frac{\partial y_{i,t+k}}{\partial u_{jt}},\qquad k=0,1,2,\dots
 \tag{4.11}
@@ -593,7 +612,7 @@ $$
 
 1標準偏差のショックを与えたいときは (4.11) に $\sqrt{\mathrm{Var}[u_{jt}]}$ を掛ければよいが，**コレスキー分解**を使って直接計算することもできる。$\mathbf D^{1/2}$ を $u_{jt}$ の標準偏差を並べた対角行列とすると，$\mathbf P:=\mathbf{AD}^{1/2}$ として
 $$
-\boldsymbol\Sigma=\mathbf{AD}^{1/2}\mathbf D^{1/2}\mathbf A'=\mathbf{PP}'
+\boldsymbol\Sigma=\mathbf{AD}^{1/2}\mathbf D^{1/2}\mathbf A^\top=\mathbf{PP}^\top
 \tag{4.12}
 $$
 これは $\boldsymbol\Sigma$ のコレスキー分解で，$\mathbf P$ を**コレスキー因子**という。
@@ -608,7 +627,7 @@ $v_{jt}$ は $u_{jt}$ をその標準偏差で割ったもの（分散1）なの
 
 # 直交化 IRF の計算例
 
-(4.6)(4.7) で $\mathbf A=\begin{pmatrix}1&0\\a_{21}&1\end{pmatrix}$，$\mathbf D=\mathrm{diag}(\sigma_1^2,\sigma_2^2)$ とすると，$\mathbf{ADA}'=\begin{pmatrix}\sigma_1^2&a_{21}\sigma_1^2\\a_{21}\sigma_1^2&a_{21}^2\sigma_1^2+\sigma_2^2\end{pmatrix}=\boldsymbol\Sigma$ より
+(4.6)(4.7) で $\mathbf A=\begin{pmatrix}1&0\\a_{21}&1\end{pmatrix}$，$\mathbf D=\mathrm{diag}(\sigma_1^2,\sigma_2^2)$ とすると，$\mathbf{ADA}^\top=\begin{pmatrix}\sigma_1^2&a_{21}\sigma_1^2\\a_{21}\sigma_1^2&a_{21}^2\sigma_1^2+\sigma_2^2\end{pmatrix}=\boldsymbol\Sigma$ より
 $$
 4=\sigma_1^2,\quad 1.2=\sigma_1^2a_{21},\quad 1=a_{21}^2\sigma_1^2+\sigma_2^2
 \ \Longrightarrow\ \sigma_1=2,\ a_{21}=0.3,\ \sigma_2^2=0.64\ (\sigma_2=0.8)
@@ -690,7 +709,7 @@ $$
 
 ⇒ イギリスとアメリカの市場が他国に比較的大きな影響力をもつ。
 
-（シミュレーションによる同様の分析は付録の実験1。）
+（同様の分析を，4.5 節の[シミュレーション](#48)で行う。）
 
 ---
 
@@ -715,7 +734,7 @@ $$
 
 # 分散分解の計算例：1期先
 
-(4.6)(4.7) を $\mathbf c=(-1,1)'$，$\boldsymbol\Phi=\begin{pmatrix}0.6&0.3\\0.1&0.8\end{pmatrix}$，$\mathbf A=\begin{pmatrix}1&0\\0.3&1\end{pmatrix}$ として
+(4.6)(4.7) を $\mathbf c=(-1,1)^\top$，$\boldsymbol\Phi=\begin{pmatrix}0.6&0.3\\0.1&0.8\end{pmatrix}$，$\mathbf A=\begin{pmatrix}1&0\\0.3&1\end{pmatrix}$ として
 $$
 \mathbf y_t=\mathbf c+\boldsymbol\Phi\mathbf y_{t-1}+\mathbf A\mathbf u_t
 \tag{4.13}
@@ -736,18 +755,18 @@ MSE は $\mathrm{MSE}(\hat y_{1,t+1|t})=4$，$\mathrm{MSE}(\hat y_{2,t+1|t})=0.0
 
 $\mathbf y_{t+2}=\mathbf c+\boldsymbol\Phi\mathbf c+\boldsymbol\Phi^2\mathbf y_t+\mathbf A\mathbf u_{t+2}+\boldsymbol\Phi\mathbf A\mathbf u_{t+1}$ なので，予測誤差は
 $$
-\hat{\mathbf e}_{t+2|t}=\mathbf A\mathbf u_{t+2}+\boldsymbol\Phi\mathbf A\mathbf u_{t+1},\qquad \boldsymbol\Phi\mathbf A=\begin{pmatrix}0.69&0.3\\0.34&0.8\end{pmatrix}
-$$
-$$
-\hat e_{1,t+2|t}=u_{1,t+2}+0.69u_{1,t+1}+0.3u_{2,t+1},\qquad
-\hat e_{2,t+2|t}=0.3u_{1,t+2}+0.34u_{1,t+1}+u_{2,t+2}+0.8u_{2,t+1}
+\begin{align*}
+\hat{\mathbf e}_{t+2|t}&=\mathbf A\mathbf u_{t+2}+\boldsymbol\Phi\mathbf A\mathbf u_{t+1},\qquad \boldsymbol\Phi\mathbf A=\begin{pmatrix}0.69&0.3\\0.34&0.8\end{pmatrix}\\
+\hat e_{1,t+2|t}&=u_{1,t+2}+0.69u_{1,t+1}+0.3u_{2,t+1}\\
+\hat e_{2,t+2|t}&=0.3u_{1,t+2}+0.34u_{1,t+1}+u_{2,t+2}+0.8u_{2,t+1}
+\end{align*}
 $$
 直交化撹乱項は互いに無相関なので，MSE は各項の分散の和になり
 $$
-\mathrm{RVC}_{11}(2)=\frac{(1+0.69^2)\times4}{(1+0.69^2)\times4+0.3^2\times0.64}=0.99,\qquad \mathrm{RVC}_{12}(2)=0.01
-$$
-$$
-\mathrm{RVC}_{21}(2)=\frac{(0.3^2+0.34^2)\times4}{(0.3^2+0.34^2)\times4+(1+0.8^2)\times0.64}=0.44,\qquad \mathrm{RVC}_{22}(2)=0.56
+\begin{align*}
+\mathrm{RVC}_{11}(2)&=\frac{(1+0.69^2)\times4}{(1+0.69^2)\times4+0.3^2\times0.64}=0.99,\qquad \mathrm{RVC}_{12}(2)=0.01\\
+\mathrm{RVC}_{21}(2)&=\frac{(0.3^2+0.34^2)\times4}{(0.3^2+0.34^2)\times4+(1+0.8^2)\times0.64}=0.44,\qquad \mathrm{RVC}_{22}(2)=0.56
+\end{align*}
 $$
 
 ---
@@ -792,6 +811,75 @@ $$
 - **アメリカ**：イギリスが22.2%，日本はほとんど説明力なし
 
 ⇒ 各国の予期できない変動は，自国独自の要因が80%程度を説明し，残りはイギリスとアメリカの要因が説明する。**日本の株式市場はほとんど説明力をもたない**。
+
+---
+
+# シミュレーションによる再現：グレンジャー因果性
+
+例4.3〜例4.6 を模して，順序 (JP, UK, US) の VAR(1) から日次収益率 $T=1400$ 個を発生：
+$$
+\boldsymbol\Phi=\begin{pmatrix}-0.05&0.40&0.45\\0&-0.08&0.40\\0&0&-0.05\end{pmatrix},\quad
+\mathbf A=\begin{pmatrix}1&0&0\\0.14&1&0\\0.07&0.42&1\end{pmatrix},\quad
+\sqrt{\mathbf D}=\mathrm{diag}(1.1,\ 0.95,\ 0.75)
+$$
+**真の構造**：英米→翌日の日本，米→翌日の英，米には誰も影響しない。
+
+AIC は **VAR(2)** を選択（真は VAR(1)）。グレンジャー因果性検定（$rF$，$r=2$）：
+
+| 帰無仮説 | UK→JP | US→JP | JP→UK | US→UK | JP→US | UK→US |
+|:--|--:|--:|--:|--:|--:|--:|
+| 検定統計量 | 138.1 | 135.4 | 6.02 | 208.7 | 4.00 | 1.06 |
+| P 値 | 0.000 | 0.000 | 0.049 | 0.000 | 0.135 | 0.588 |
+
+真の係数が0の JP→UK が5%水準でぎりぎり棄却された：**5%検定は真の帰無仮説も5%の確率で棄却する**（多重検定にも注意）。
+
+---
+
+# シミュレーションによる再現：インパルス応答関数
+
+<img src="assets/ts4-4-markets-irf.svg" width="880" />
+
+例4.5 と同様に，ショックは1〜2日でほぼ消え，英米のショックが翌日の日本に大きく波及する。
+
+---
+
+# シミュレーションによる再現：分散分解
+
+予測期間10日の分散分解 (%)：
+
+| 変数 ＼ ショック | JP | UK | US |
+|:--|--:|--:|--:|
+| JP | 72.9 | 19.9 | 7.2 |
+| UK | 1.7 | 86.6 | 11.7 |
+| US | 0.7 | 23.0 | 76.3 |
+
+- 各国の変動の 7〜9 割は自国固有の要因で，日本は他国をほとんど説明しない（例4.6と同様）。
+- **アメリカの変動の23%をイギリスが説明している**が，真のモデルではイギリスからアメリカへの動学的な影響はない。これは同時点の相関（$a_{32}=0.42$）が，**順序で先に並んだイギリスのショックに帰属された**ためである。
+- 分散分解の「寄与」は因果的な影響ではなく，**順序の仮定を含んだ数字**である。
+
+---
+
+# statsmodels による VAR 分析
+
+```python
+import numpy as np
+from statsmodels.tsa.api import VAR
+# y: T×3 の配列（列の順序 = 再帰的構造の順序：JP, UK, US）
+model = VAR(y)
+print(model.select_order(10).summary())      # 次数選択（AIC, BIC, ...）
+res = model.fit(maxlags=10, ic="aic")         # AIC 最小の次数で OLS 推定
+print(np.abs(res.roots).min() > 1)           # 定常性：(4.3) の解の絶対値 > 1
+
+t = res.test_causality(0, [1], kind="wald")  # UK(1) -> JP(0) のグレンジャー因果性
+print(t.test_statistic, t.pvalue)            # rF と P 値
+irf = res.irf(10)                            # インパルス応答
+print(irf.orth_irfs[1])                      # 直交化 IRF（1標準偏差），k=1
+print(irf.irfs[1])                           # 非直交化 IRF（1単位），k=1
+fe = res.fevd(10)                            # 分散分解
+print(fe.decomp[:, 9, :])                    # [変数, 予測期間, ショック]
+```
+
+順序を変えるには列を並べ替えて推定し直す（IRF と分散分解だけが変わる）。`kind="f"` で $F$ 検定になる。
 
 ---
 
@@ -889,7 +977,7 @@ $$
 =\boldsymbol\phi_0+\boldsymbol\Phi_1\mathbf y_{t-1}+\cdots+\boldsymbol\Phi_p\mathbf y_{t-p}+\boldsymbol\varepsilon_t
 \tag{4.18}
 $$
-$\mathrm{Var}[\boldsymbol\varepsilon_t]=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-1})'$ なので，$\boldsymbol\varepsilon_t$ の成分は一般に相関する。誘導形は通常の VAR そのもので，OLS で推定できる。
+$\mathrm{Var}[\boldsymbol\varepsilon_t]=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-1})^\top$ なので，$\boldsymbol\varepsilon_t$ の成分は一般に相関する。誘導形は通常の VAR そのもので，OLS で推定できる。
 
 ---
 
@@ -910,7 +998,7 @@ $\mathrm{Var}[\boldsymbol\varepsilon_t]=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-
 
 # 識別の問題：何が決まらないのか
 
-- 係数 $\mathbf B_l$ は $\boldsymbol\Phi_l$ と $\mathbf B_0$ から $\mathbf B_l=\mathbf B_0\boldsymbol\Phi_l$ で決まるので，本質的な問題は **$\boldsymbol\Sigma=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-1})'$ から $\mathbf B_0$ と $\mathbf D$ を決めること**
+- 係数 $\mathbf B_l$ は $\boldsymbol\Phi_l$ と $\mathbf B_0$ から $\mathbf B_l=\mathbf B_0\boldsymbol\Phi_l$ で決まるので，本質的な問題は **$\boldsymbol\Sigma=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-1})^\top$ から $\mathbf B_0$ と $\mathbf D$ を決めること**
 - $\boldsymbol\Sigma$ の独立な成分は $n(n+1)/2$ 個，$\mathbf B_0$（非対角）と $\mathbf D$ は $n(n-1)+n$ 個 ⇒ 差は同じく $n(n-1)/2$
 
 ---
@@ -919,7 +1007,7 @@ $\mathrm{Var}[\boldsymbol\varepsilon_t]=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-
 
 **再帰的構造 VAR**：最もよく使われる識別方法は，$\mathbf B_0$ を**対角成分1の下三角行列**とすること（上三角部分の $n(n-1)/2$ 個を0とする制約）。
 
-- このとき $\mathbf B_0^{-1}=\mathbf A$（対角成分1の下三角）となり，$\boldsymbol\Sigma=\mathbf{ADA}'$ は三角分解 (4.9) そのもの ⇒ **構造撹乱項＝直交化撹乱項**
+- このとき $\mathbf B_0^{-1}=\mathbf A$（対角成分1の下三角）となり，$\boldsymbol\Sigma=\mathbf{ADA}^\top$ は三角分解 (4.9) そのもの ⇒ **構造撹乱項＝直交化撹乱項**
 - つまり，直交化撹乱項で IRF や分散分解を計算することは，**再帰的構造 VAR を使って分析していることと本質的に同じ**
 
 **非再帰的な構造**：下三角以外の制約も使える。経済・ファイナンス理論が示す**短期的・長期的な関係**から，「このショックはこの変数に影響しない」といった制約を導くことが多い。
@@ -945,117 +1033,17 @@ $\mathrm{Var}[\boldsymbol\varepsilon_t]=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-
 - **(2)** 再帰的構造：日本固有のショックは同日のフランス・カナダに影響しうるが，逆はない。フランスのショックは同日のカナダに影響しうるが，逆はない。日次では，東京の取引終了後にパリが開き，パリの取引時間の後半にトロントが開くので，時差の観点から**ほぼ妥当**（パリとトロントの取引時間が2時間ほど重なる点は注意）。
 - **(3)** 時差の役割は小さく，市場の影響力（規模，国際的な影響力）で決める。時価総額なら日本が最大。ただしカナダはアメリカとの結びつきが強いなど判断は難しいので，**複数の順序で結果が頑健か確かめる**。
 
-（(1)(4)〜(7) の手順は付録の実験1でシミュレーションデータを使って示す。）
+（(1)(4)〜(7) は，4.5 節の[シミュレーション](#47)と同じ手順で行えばよい。）
 
 ---
 
 # 第4章のまとめ
 
-- **弱定常ベクトル過程**：$\boldsymbol\Gamma_k=\boldsymbol\Gamma'_{-k}$。ベクトルホワイトノイズは同時点では相関してよい。
+- **弱定常ベクトル過程**：$\boldsymbol\Gamma_k=\boldsymbol\Gamma^\top_{-k}$。ベクトルホワイトノイズは同時点では相関してよい。
 - **VAR($p$)**：$|\mathbf I-\boldsymbol\Phi_1z-\cdots-\boldsymbol\Phi_pz^p|=0$ の解がすべて単位円の外なら定常（VAR(1) なら $\boldsymbol\Phi_1$ の固有値が単位円の内側）。説明変数が共通なので**各式の OLS で推定**できる。パラメータは $n(np+1)+n(n+1)/2$ 個。
 - **グレンジャー因果性**：予測に役立つか。VAR では係数がすべて0かの $F$（$rF\sim\chi^2(r)$）検定。通常の因果性とは異なる。
-- **インパルス応答関数**：非直交化は撹乱項の相関を無視。直交化は $\boldsymbol\Sigma=\mathbf{ADA}'$（コレスキー分解）で**再帰的構造**を仮定し，**変数の順序**に依存する。
+- **インパルス応答関数**：非直交化は撹乱項の相関を無視。直交化は $\boldsymbol\Sigma=\mathbf{ADA}^\top$（コレスキー分解）で**再帰的構造**を仮定し，**変数の順序**に依存する。
 - **分散分解**：予測 MSE に占める各直交化撹乱項の割合（IRF の2乗和の比）。
 - **構造 VAR**：誘導形から構造形を復元するには $n(n-1)/2$ 個の制約が必要。再帰的構造 VAR ＝直交化 IRF。
 
 > **次回（第5章 単位根過程）**：非定常な過程の性質と単位根検定。
-
----
-
-# 付録：追加の実験
-
-本文の内容をシミュレーションで確認する。
-
-- **実験1**：国際株式市場を模した3変量シミュレーションデータで，次数選択・グレンジャー因果性・IRF・分散分解を行う（例4.3〜4.6，問題4.5・4.6 の手順）
-- **実験2**：グレンジャー因果性と通常の因果性の向きが逆になる例
-- **実験3**：statsmodels による VAR 分析の実装
-
-図と数値はすべて `scripts/make_figs_chapter4.py` で再生成できる。
-
----
-
-# 実験1：シミュレーションの設定
-
-順序 (JP, UK, US) の VAR(1) から日次収益率 $T=1400$ 個を発生：
-$$
-\boldsymbol\Phi=\begin{pmatrix}-0.05&0.40&0.45\\0&-0.08&0.40\\0&0&-0.05\end{pmatrix},\quad
-\mathbf A=\begin{pmatrix}1&0&0\\0.14&1&0\\0.07&0.42&1\end{pmatrix},\quad
-\sqrt{\mathbf D}=\mathrm{diag}(1.1,\ 0.95,\ 0.75)
-$$
-**真の構造**：英米→翌日の日本，米→翌日の英，米には誰も影響しない。
-
-AIC は **VAR(2)** を選択（真は VAR(1)）。グレンジャー因果性検定（$rF$，$r=2$）：
-
-| 帰無仮説 | UK→JP | US→JP | JP→UK | US→UK | JP→US | UK→US |
-|:--|--:|--:|--:|--:|--:|--:|
-| 検定統計量 | 138.1 | 135.4 | 6.02 | 208.7 | 4.00 | 1.06 |
-| P 値 | 0.000 | 0.000 | 0.049 | 0.000 | 0.135 | 0.588 |
-
-真の係数が0の JP→UK が5%水準でぎりぎり棄却された：**5%検定は真の帰無仮説も5%の確率で棄却する**（多重検定にも注意）。
-
----
-
-# 実験1：インパルス応答関数
-
-<img src="assets/ts4-4-markets-irf.svg" width="880" />
-
-例4.5 と同様に，ショックは1〜2日でほぼ消え，英米のショックが翌日の日本に大きく波及する。
-
----
-
-# 実験1：分散分解と解釈
-
-予測期間10日の分散分解 (%)：
-
-| 変数 ＼ ショック | JP | UK | US |
-|:--|--:|--:|--:|
-| JP | 72.9 | 19.9 | 7.2 |
-| UK | 1.7 | 86.6 | 11.7 |
-| US | 0.7 | 23.0 | 76.3 |
-
-- 各国の変動の 7〜9 割は自国固有の要因で，日本は他国をほとんど説明しない（例4.6と同様）。
-- **アメリカの変動の23%をイギリスが説明している**が，真のモデルではイギリスからアメリカへの動学的な影響はない。これは同時点の相関（$a_{32}=0.42$）が，**順序で先に並んだイギリスのショックに帰属された**ためである。
-- 分散分解の「寄与」は因果的な影響ではなく，**順序の仮定を含んだ数字**である。
-
----
-
-# 実験2：グレンジャー因果性の向き
-
-配当 $d_t$ と株価 $p_t$ を次のように発生させた（$a_t\sim\mathrm{iid}\,N(0,1)$ は配当に関するニュース）：
-$$
-d_t=a_t+0.5e_{1t},\qquad p_t=a_{t+1}+0.3e_{2t}
-$$
-市場は時点 $t$ に翌期の配当のニュース $a_{t+1}$ を知り株価に織り込む。経済的には「**配当が株価を決める**」構造。
-
-VAR(2) によるグレンジャー因果性検定（$T=500$）：
-
-| 帰無仮説 | 検定統計量 | P 値 |
-|:--|--:|--:|
-| 株価 → 配当 の因果性なし | 1189.5 | 0.000 |
-| 配当 → 株価 の因果性なし | 1.39 | 0.498 |
-
-グレンジャー因果性は**株価 → 配当**の向きにだけ存在する。予想に基づいて行動する主体がいると，グレンジャー因果性と通常の因果性の向きは**逆になりうる**。
-
----
-
-# 実験3：statsmodels による VAR 分析
-
-```python
-import numpy as np
-from statsmodels.tsa.api import VAR
-# y: T×3 の配列（列の順序 = 再帰的構造の順序：JP, UK, US）
-model = VAR(y)
-print(model.select_order(10).summary())      # 次数選択（AIC, BIC, ...）
-res = model.fit(maxlags=10, ic="aic")         # AIC 最小の次数で OLS 推定
-print(np.abs(res.roots).min() > 1)           # 定常性：(4.3) の解の絶対値 > 1
-
-t = res.test_causality(0, [1], kind="wald")  # UK(1) -> JP(0) のグレンジャー因果性
-print(t.test_statistic, t.pvalue)            # rF と P 値
-irf = res.irf(10)                            # インパルス応答
-print(irf.orth_irfs[1])                      # 直交化 IRF（1標準偏差），k=1
-print(irf.irfs[1])                           # 非直交化 IRF（1単位），k=1
-fe = res.fevd(10)                            # 分散分解
-print(fe.decomp[:, 9, :])                    # [変数, 予測期間, ショック]
-```
-
-順序を変えるには列を並べ替えて推定し直す（IRF と分散分解だけが変わる）。`kind="f"` で $F$ 検定になる。

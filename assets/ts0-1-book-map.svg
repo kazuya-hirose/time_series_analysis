@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-22T15:28:55.405026</dc:date>
+    <dc:date>2026-12-23T00:44:48.103160</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 2.88 97.92 2.88 103.68
 L 2.88 155.52 
 Q 2.88 161.28 8.64 161.28 
 z
-" clip-path="url(#p2300176d0c)" style="fill: #2f5597; fill-opacity: 0.094118; stroke: #2f5597; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p62c60e4589)" style="fill: #2f5597; fill-opacity: 0.094118; stroke: #2f5597; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 226.08 161.28 
@@ -53,7 +53,7 @@ Q 220.32 97.92 220.32 103.68
 L 220.32 155.52 
 Q 220.32 161.28 226.08 161.28 
 z
-" clip-path="url(#p2300176d0c)" style="fill: #2f5597; fill-opacity: 0.094118; stroke: #2f5597; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p62c60e4589)" style="fill: #2f5597; fill-opacity: 0.094118; stroke: #2f5597; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 226.08 283.68 
@@ -66,7 +66,7 @@ Q 220.32 220.32 220.32 226.08
 L 220.32 277.92 
 Q 220.32 283.68 226.08 283.68 
 z
-" clip-path="url(#p2300176d0c)" style="fill: #2f5597; fill-opacity: 0.094118; stroke: #2f5597; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p62c60e4589)" style="fill: #2f5597; fill-opacity: 0.094118; stroke: #2f5597; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 446.4 67.68 
@@ -79,7 +79,7 @@ Q 440.64 4.32 440.64 10.08
 L 440.64 61.92 
 Q 440.64 67.68 446.4 67.68 
 z
-" clip-path="url(#p2300176d0c)" style="fill: #2e7d32; fill-opacity: 0.094118; stroke: #2e7d32; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p62c60e4589)" style="fill: #2e7d32; fill-opacity: 0.094118; stroke: #2e7d32; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 446.4 157.68 
@@ -92,7 +92,7 @@ Q 440.64 94.32 440.64 100.08
 L 440.64 151.92 
 Q 440.64 157.68 446.4 157.68 
 z
-" clip-path="url(#p2300176d0c)" style="fill: #8a2b2b; fill-opacity: 0.094118; stroke: #8a2b2b; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p62c60e4589)" style="fill: #8a2b2b; fill-opacity: 0.094118; stroke: #8a2b2b; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 663.84 113.04 
@@ -105,7 +105,7 @@ Q 658.08 49.68 658.08 55.44
 L 658.08 107.28 
 Q 658.08 113.04 663.84 113.04 
 z
-" clip-path="url(#p2300176d0c)" style="fill: #8a2b2b; fill-opacity: 0.094118; stroke: #8a2b2b; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p62c60e4589)" style="fill: #8a2b2b; fill-opacity: 0.094118; stroke: #8a2b2b; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 446.4 247.68 
@@ -118,7 +118,7 @@ Q 440.64 184.32 440.64 190.08
 L 440.64 241.92 
 Q 440.64 247.68 446.4 247.68 
 z
-" clip-path="url(#p2300176d0c)" style="fill: #e67e22; fill-opacity: 0.094118; stroke: #e67e22; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p62c60e4589)" style="fill: #e67e22; fill-opacity: 0.094118; stroke: #e67e22; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 446.4 337.68 
@@ -131,7 +131,7 @@ Q 440.64 274.32 440.64 280.08
 L 440.64 331.92 
 Q 440.64 337.68 446.4 337.68 
 z
-" clip-path="url(#p2300176d0c)" style="fill: #e67e22; fill-opacity: 0.094118; stroke: #e67e22; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p62c60e4589)" style="fill: #e67e22; fill-opacity: 0.094118; stroke: #e67e22; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="fill: #2f5597; font: 700 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="97.2" y="121.732266" transform="rotate(-0 97.2 121.732266)">第1章 基礎概念</text>
@@ -264,7 +264,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p2300176d0c">
+  <clipPath id="p62c60e4589">
    <rect x="0" y="0" width="849.6" height="345.6"/>
   </clipPath>
  </defs>

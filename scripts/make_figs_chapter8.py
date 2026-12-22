@@ -30,6 +30,7 @@ plt.rcParams.update(
         "svg.fonttype": "none",
         "font.family": ["Hiragino Sans", "sans-serif"],
         "font.size": 12,
+        "mathtext.default": "regular",  # 図中の数式を立体（非イタリック）で描く
         "axes.spines.top": False,
         "axes.spines.right": False,
         "axes.grid": True,

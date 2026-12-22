@@ -58,7 +58,7 @@ style: |
 - **6.4 共和分関係の推定**：OLS と Johansen の方法
 - **6.5 共和分の検定**：Engle–Granger 検定，トレース検定，最大固有値検定
 
-> これまでと同様に，**章末問題は本文中の関連する箇所で解答**し，追加の実験は**最後の付録**にまとめる。
+> これまでと同様に，**章末問題は本文中の関連する箇所で解答**し，シミュレーションなどの実験も関連する箇所で示す。
 
 ---
 
@@ -116,11 +116,10 @@ $$
 
 (6.3) の OLS 推定量について（Phillips, 1986）
 $$
-\begin{pmatrix}T^{-1/2}\hat\alpha\\ \hat\beta\end{pmatrix}\ \xrightarrow{L}\ \begin{pmatrix}\sigma_1h_1\\(\sigma_1/\sigma_2)h_2\end{pmatrix}
-\tag{6.4}
-$$
-$$
-\begin{pmatrix}h_1\\h_2\end{pmatrix}:=\begin{pmatrix}1&\int W_2(r)dr\\ \int W_2(r)dr&\int W_2^2(r)dr\end{pmatrix}^{-1}\begin{pmatrix}\int W_1(r)dr\\ \int W_2(r)W_1(r)dr\end{pmatrix}
+\begin{align}
+\begin{pmatrix}T^{-1/2}\hat\alpha\\ \hat\beta\end{pmatrix}&\ \xrightarrow{L}\ \begin{pmatrix}\sigma_1h_1\\(\sigma_1/\sigma_2)h_2\end{pmatrix} \tag{6.4}\\
+\begin{pmatrix}h_1\\h_2\end{pmatrix}&:=\begin{pmatrix}1&\int W_2(r)dr\\ \int W_2(r)dr&\int W_2^2(r)dr\end{pmatrix}^{-1}\begin{pmatrix}\int W_1(r)dr\\ \int W_2(r)W_1(r)dr\end{pmatrix}\notag
+\end{align}
 $$
 （$W_1,W_2$ は独立な標準ブラウン運動。(6.4) は添字1を被説明変数，2を説明変数とする Phillips の記法。上の $x$：$\sigma_1$，$y$：$\sigma_2$ の定義に合わせると $\hat\beta\to(\sigma_2/\sigma_1)h_2$）
 
@@ -137,7 +136,7 @@ $$
 - **$R^2$ は退化しない確率変数に分布収束する**（1には収束しない）
 - 収束するのは **Durbin–Watson 統計量で，$\mathrm{DW}\xrightarrow{p}0$**（残差が単位根過程なので強い正の自己相関をもつ）
 
-付録の実験（独立な RW，$T=400$）でも，$R^2$ の中央値は 0.17，$R^2>0.3$ となる割合は 34%。$R^2$ が大きな値になりやすいことは確かだが，1に近づくわけではない。
+シミュレーション（独立な RW，$T=400$）でも，$R^2$ の中央値は 0.17，$R^2>0.3$ となる割合は 34%。$R^2$ が大きな値になりやすいことは確かだが，1に近づくわけではない。
 
 **実務上の目安**（Granger and Newbold, 1974）：$R^2>\mathrm{DW}$ なら見せかけの回帰を疑え。
 
@@ -172,6 +171,22 @@ $y_t$ の持続的な動きが $y_{t-1}$ で説明されるので，無関係な
 
 ---
 
+# 見せかけの回帰の棄却率
+
+独立な2つの標準ランダムウォーク，各 $T$ で2000回，$|t|>1.96$ の割合：
+
+| $T$ | 25 | 50 | 100 | 200 | 400 | 800 |
+|:--|--:|--:|--:|--:|--:|--:|
+| 水準の回帰 (6.3) | 0.556 | 0.669 | 0.768 | 0.841 | 0.882 | 0.903 |
+| ラグを含めた回帰 | 0.076 | 0.061 | 0.055 | 0.051 | 0.054 | 0.052 |
+| 差分の回帰 | 0.067 | 0.058 | 0.050 | 0.053 | 0.054 | 0.052 |
+
+- 水準の回帰の棄却率は $T$ とともに1に近づく（$t$ 統計量が $\sqrt T$ の速度で発散するため）
+- $T=400$ の水準の回帰の $R^2$：中央値 0.172，$R^2>0.3$ の割合 33.5%（1には収束しない）
+- ラグを含めた回帰では $x_t$ の係数の $t$ 検定は正しいサイズをもつ（$x_t$ と $x_{t-1}$ の係数を $\Delta x_t$ と $x_{t-1}$ の係数に書き直せば，検定する係数は定常な説明変数の係数になる。5.3 節と同じ論理）
+
+---
+
 # 差分をとる前の注意
 
 差分をとれば見せかけの回帰は避けられるが，次の2つの場合には，差分をとることで**誤ったモデルを使う**ことになる。
@@ -198,7 +213,7 @@ $x$ と $y$ の間にはこの**2通りの関係しか存在しない** ⇒ $\va
 
 $\alpha,\beta$ が未知なら $\varepsilon_t$ も未知なので，**OLS 残差 $\hat\varepsilon_t$** を用いる。ただし $\hat\varepsilon_t$ は推定値なので，**通常の単位根検定とは異なる棄却点**を用いる必要がある（**Engle–Granger 共和分検定**，6.5 節）。
 
-**【補足】なぜ棄却点が変わるか**：OLS は残差平方和を最小にするように $\hat\beta$ を選ぶので，残差 $\hat\varepsilon_t$ は**できるだけ定常に見えるように**作られている ⇒ 通常の DF の棄却点を使うと「共和分あり」と判断しすぎる（付録の実験2：名目5%で15%）。
+**【補足】なぜ棄却点が変わるか**：OLS は残差平方和を最小にするように $\hat\beta$ を選ぶので，残差 $\hat\varepsilon_t$ は**できるだけ定常に見えるように**作られている ⇒ 通常の DF の棄却点を使うと「共和分あり」と判断しすぎる（6.5 節の[シミュレーション](#41)：名目5%で15%）。
 
 ---
 
@@ -253,7 +268,7 @@ $\alpha,\beta$ が未知なら $\varepsilon_t$ も未知なので，**OLS 残差
 
 <div class="def">
 
-**定義6.2（共和分）**：$x_t,y_t$ を I(1) 過程とする。$ax_t+by_t$ が I(0) 過程となるような $a,b$ が存在するとき，$x_t$ と $y_t$ の間には**共和分** (cointegration) の関係がある（**共和分している**）という。より一般に $\mathbf y_t$ を I(1) 過程として，$\mathbf a'\mathbf y_t$ が I(0) となる $\mathbf a$ が存在するとき，$\mathbf y_t$ は共和分しているという。$(a,b)'$ や $\mathbf a$ を**共和分ベクトル**という。
+**定義6.2（共和分）**：$x_t,y_t$ を I(1) 過程とする。$ax_t+by_t$ が I(0) 過程となるような $a,b$ が存在するとき，$x_t$ と $y_t$ の間には**共和分** (cointegration) の関係がある（**共和分している**）という。より一般に $\mathbf y_t$ を I(1) 過程として，$\mathbf a^\top\mathbf y_t$ が I(0) となる $\mathbf a$ が存在するとき，$\mathbf y_t$ は共和分しているという。$(a,b)^\top$ や $\mathbf a$ を**共和分ベクトル**という。
 
 </div>
 
@@ -263,11 +278,11 @@ $\alpha,\beta$ が未知なら $\varepsilon_t$ も未知なので，**OLS 残差
 
 # 共和分ベクトルの基準化
 
-共和分ベクトルは**一意には定まらない**：$(a,b)'$ が共和分ベクトルなら $(2a,2b)'$ も共和分ベクトル。
+共和分ベクトルは**一意には定まらない**：$(a,b)^\top$ が共和分ベクトルなら $(2a,2b)^\top$ も共和分ベクトル。
 
 ⇒ 通常は何らかの**基準化条件**を課す：
 - $a=1$ や $a_1=1$ のように，ある成分を1とする
-- $\sqrt{a^2+b^2}=1$ や $\sqrt{\mathbf a'\mathbf a}=1$ のように，長さを1とする
+- $\sqrt{a^2+b^2}=1$ や $\sqrt{\mathbf a^\top\mathbf a}=1$ のように，長さを1とする
 
 3変数以上では，基準化しても共和分ベクトルが一意に定まらないこともある ⇒ 共和分ベクトルが**複数**ある場合（例6.4）。
 
@@ -281,7 +296,7 @@ $\alpha,\beta$ が未知なら $\varepsilon_t$ も未知なので，**OLS 残差
 $$
 x_t-\frac{\alpha}{\beta}y_t=u_{1t}-\frac{\alpha}{\beta}u_{2t}\sim\mathrm I(0)
 $$
-⇒ 共和分あり，共和分ベクトルは $(1,-\alpha/\beta)'$。$x_t$ と $y_t$ がもつ**共通の確率的トレンド $w_{1t}$ が，線形和をとると消える**ので，定常になる。
+⇒ 共和分あり，共和分ベクトルは $(1,-\alpha/\beta)^\top$。$x_t$ と $y_t$ がもつ**共通の確率的トレンド $w_{1t}$ が，線形和をとると消える**ので，定常になる。
 
 **例6.2**：$x_t=w_{1t}+u_{1t}$，$y_t=w_{2t}+u_{2t}$ ⇒ 任意の $a$ に対して $x_t-ay_t$ は I(1)（$w_{1t}-aw_{2t}$ が残る）⇒ 共和分なし，$y_t$ を $x_t$ に回帰すると見せかけの回帰。
 
@@ -300,14 +315,14 @@ $$
 x_t=w_{1t}+u_{1t},\quad y_t=w_{2t}+u_{2t},\quad s_t=w_{1t}+2w_{2t}+u_{3t},\quad v_t=2w_{1t}+w_{2t}+u_{4t}
 \tag{6.6}
 $$
-- $\mathbf a=(1,2,-1,0)'$ と $\mathbf b=(2,1,0,-1)'$ は1次独立な共和分ベクトル
-- それ以外の共和分ベクトルは $\mathbf a$ と $\mathbf b$ の線形和で必ず表現できる。例：$\mathbf c=(3,0,1,-2)'=-\mathbf a+2\mathbf b$
+- $\mathbf a=(1,2,-1,0)^\top$ と $\mathbf b=(2,1,0,-1)^\top$ は1次独立な共和分ベクトル
+- それ以外の共和分ベクトルは $\mathbf a$ と $\mathbf b$ の線形和で必ず表現できる。例：$\mathbf c=(3,0,1,-2)^\top=-\mathbf a+2\mathbf b$
 
 ⇒ $x_t,y_t,s_t,v_t$ の間には **2個の共和分関係**がある。
 
 一般に，$n$ 変数間には最大で $n-1$ 個の共和分関係（1次独立な共和分ベクトル）が存在しうる。共和分関係の個数を**共和分ランク**という。
 
-**【補足】共和分ベクトルの求め方**：$\mathbf a'\mathbf y_t$ の中の**確率的トレンドの係数が0**になればよい。(6.6) では $\mathbf a=(a_1,a_2,a_3,a_4)'$ について
+**【補足】共和分ベクトルの求め方**：$\mathbf a^\top\mathbf y_t$ の中の**確率的トレンドの係数が0**になればよい。(6.6) では $\mathbf a=(a_1,a_2,a_3,a_4)^\top$ について
 $$
 w_{1t}\text{ の係数}:\ a_1+a_3+2a_4=0,\qquad w_{2t}\text{ の係数}:\ a_2+2a_3+a_4=0
 $$
@@ -319,7 +334,7 @@ $$
 
 <div class="prob">
 
-**問題6.2**：(6.6) のシステムについて，(1) $\mathbf a=(1,2,-1,0)'$ と $\mathbf b=(2,1,0,-1)'$ が共和分ベクトルであることを確認せよ。(2) $\mathbf a$ と $\mathbf b$ 以外の共和分ベクトルを見つけ，それが $\mathbf a$ と $\mathbf b$ の線形和で書けることを確認せよ。
+**問題6.2**：(6.6) のシステムについて，(1) $\mathbf a=(1,2,-1,0)^\top$ と $\mathbf b=(2,1,0,-1)^\top$ が共和分ベクトルであることを確認せよ。(2) $\mathbf a$ と $\mathbf b$ 以外の共和分ベクトルを見つけ，それが $\mathbf a$ と $\mathbf b$ の線形和で書けることを確認せよ。
 
 </div>
 
@@ -327,11 +342,11 @@ $$
 **(1)**
 $$
 \begin{aligned}
-\mathbf a'\mathbf y_t&=x_t+2y_t-s_t=(w_{1t}+u_{1t})+2(w_{2t}+u_{2t})-(w_{1t}+2w_{2t}+u_{3t})=u_{1t}+2u_{2t}-u_{3t}\sim\mathrm I(0)\\
-\mathbf b'\mathbf y_t&=2x_t+y_t-v_t=2w_{1t}+w_{2t}-(2w_{1t}+w_{2t})+2u_{1t}+u_{2t}-u_{4t}=2u_{1t}+u_{2t}-u_{4t}\sim\mathrm I(0)
+\mathbf a^\top\mathbf y_t&=x_t+2y_t-s_t=(w_{1t}+u_{1t})+2(w_{2t}+u_{2t})-(w_{1t}+2w_{2t}+u_{3t})=u_{1t}+2u_{2t}-u_{3t}\sim\mathrm I(0)\\
+\mathbf b^\top\mathbf y_t&=2x_t+y_t-v_t=2w_{1t}+w_{2t}-(2w_{1t}+w_{2t})+2u_{1t}+u_{2t}-u_{4t}=2u_{1t}+u_{2t}-u_{4t}\sim\mathrm I(0)
 \end{aligned}
 $$
-**(2)** 補足の制約を満たすものを探す。$a_1=0$ とすると $\mathbf d=(0,3,-2,1)'$：
+**(2)** 補足の制約を満たすものを探す。$a_1=0$ とすると $\mathbf d=(0,3,-2,1)^\top$：
 $$
 3y_t-2s_t+v_t=3w_{2t}-2w_{1t}-4w_{2t}+2w_{1t}+w_{2t}+(\cdots)=3u_{2t}-2u_{3t}+u_{4t}\sim\mathrm I(0)
 $$
@@ -347,7 +362,7 @@ $\mathbf d=c_1\mathbf a+c_2\mathbf b$ の第1・第4成分から $c_1=2,c_2=-1$�
 
 </div>
 
-**解答**：$\mathbf a'\mathbf y_t$ の $w_{1t},w_{2t}$ の係数を0にする。$w_1$：$a_1+2a_2+a_4=0$，$w_2$：$a_3+2a_4=0$（次スライド）。
+**解答**：$\mathbf a^\top\mathbf y_t$ の $w_{1t},w_{2t}$ の係数を0にする。$w_1$：$a_1+2a_2+a_4=0$，$w_2$：$a_3+2a_4=0$（次スライド）。
 
 ---
 
@@ -407,7 +422,7 @@ $$
 
 ⇒ $(r_t,i_t,\pi_t)$ には例6.4 のように **2つの共和分関係**（共和分ランク2）が存在することが期待される。共通の確率的トレンドはインフレ率の1つだけ。
 
-（付録の実験3で，このシステムを発生させて Johansen の方法で分析する。）
+（6.5 節の[数値例](#45)で，このシステムを発生させて Johansen の方法で分析する。）
 
 ---
 
@@ -420,7 +435,7 @@ y_{2t}=y_{2,t-1}+u_{2t},&u_{2t}\sim\mathrm{W.N.}(\sigma_2^2)
 \end{cases}
 \tag{6.9}
 $$
-$y_{2t}$ はランダムウォーク，$y_{1t}$ は I(1) と I(0) の和で I(1)，$y_{1t}-\gamma y_{2t}=u_{1t}\sim\mathrm I(0)$ ⇒ 共和分ベクトル $(1,-\gamma)'$。
+$y_{2t}$ はランダムウォーク，$y_{1t}$ は I(1) と I(0) の和で I(1)，$y_{1t}-\gamma y_{2t}=u_{1t}\sim\mathrm I(0)$ ⇒ 共和分ベクトル $(1,-\gamma)^\top$。
 
 **VAR 表現**：行列で書くと
 $$
@@ -468,17 +483,23 @@ $$
 $$
 さらに $\boldsymbol\zeta_0$ は
 $$
-\boldsymbol\zeta_0=-\begin{pmatrix}1\\0\end{pmatrix}\begin{pmatrix}1&-\gamma\end{pmatrix}=-\mathbf b\mathbf a'
+\boldsymbol\zeta_0=-\begin{pmatrix}1\\0\end{pmatrix}\begin{pmatrix}1&-\gamma\end{pmatrix}=-\mathbf b\mathbf a^\top
 \quad\Longrightarrow\quad
-\Delta\mathbf y_t=-\mathbf b\mathbf a'\mathbf y_{t-1}+\boldsymbol\varepsilon_t
+\Delta\mathbf y_t=-\mathbf b\mathbf a^\top\mathbf y_{t-1}+\boldsymbol\varepsilon_t
 \tag{6.14}
 $$
-- $\mathbf a=(1,-\gamma)'$ は**共和分ベクトル** ⇒ $\mathbf a'\mathbf y_{t-1}$ は**均衡からの乖離**
-- $-\mathbf b\mathbf a'\mathbf y_{t-1}$ は乖離が大きくなったとき**均衡に戻る力**を表す。$\mathbf b$ は**調整速度と方向**
-- この項を**誤差修正項**，(6.14) を**ベクトル誤差修正モデル (VECM)** という
-- VECM に含まれるのは差分 $\Delta\mathbf y_t$ と乖離 $\mathbf a'\mathbf y_{t-1}$ で，**どちらも定常** ⇒ 通常の漸近理論が使える
+と分解できる。
 
-**【補足】** (6.9) では $\mathbf b=(1,0)'$：$y_1$ が乖離の全部（1期で）を修正し，$y_2$ は修正に関わらない（$y_2$ が共通トレンドを担う）。
+---
+
+(6.14) の各項は次のように解釈できる。
+
+- $\mathbf a=(1,-\gamma)^\top$ は**共和分ベクトル** ⇒ $\mathbf a^\top\mathbf y_{t-1}$ は**均衡からの乖離**
+- $-\mathbf b\mathbf a^\top\mathbf y_{t-1}$ は乖離が大きくなったとき**均衡に戻る力**を表す。$\mathbf b$ は**調整速度と方向**
+- この項を**誤差修正項**，(6.14) を**ベクトル誤差修正モデル (VECM)** という
+- VECM に含まれるのは差分 $\Delta\mathbf y_t$ と乖離 $\mathbf a^\top\mathbf y_{t-1}$ で，**どちらも定常** ⇒ 通常の漸近理論が使える
+
+**【補足】** (6.9) では $\mathbf b=(1,0)^\top$：$y_1$ が乖離の全部（1期で）を修正し，$y_2$ は修正に関わらない（$y_2$ が共通トレンドを担う）。
 
 ---
 
@@ -494,10 +515,10 @@ Granger (1983) が初めて示した（**Granger 表現定理**）。
 $$
 \begin{aligned}
 \Delta\mathbf y_t&=\boldsymbol\zeta_1\Delta\mathbf y_{t-1}+\cdots+\boldsymbol\zeta_{p-1}\Delta\mathbf y_{t-p+1}+\boldsymbol\alpha+\boldsymbol\zeta_0\mathbf y_{t-1}+\boldsymbol\varepsilon_t\\
-&=\boldsymbol\zeta_1\Delta\mathbf y_{t-1}+\cdots+\boldsymbol\zeta_{p-1}\Delta\mathbf y_{t-p+1}+\boldsymbol\alpha-\mathbf{BA}'\mathbf y_{t-1}+\boldsymbol\varepsilon_t
+&=\boldsymbol\zeta_1\Delta\mathbf y_{t-1}+\cdots+\boldsymbol\zeta_{p-1}\Delta\mathbf y_{t-p+1}+\boldsymbol\alpha-\mathbf{BA}^\top\mathbf y_{t-1}+\boldsymbol\varepsilon_t
 \end{aligned}
 $$
-$\mathbf A,\mathbf B$ は $n\times h$ 行列，$\mathbf A'\mathbf y_t\sim\mathrm I(0)$ は $h$ 個の共和分関係，$h=\mathrm{rank}(\boldsymbol\zeta_0)$。
+$\mathbf A,\mathbf B$ は $n\times h$ 行列，$\mathbf A^\top\mathbf y_t\sim\mathrm I(0)$ は $h$ 個の共和分関係，$h=\mathrm{rank}(\boldsymbol\zeta_0)$。
 5. VECM は定常な変数のみを含み，$|\mathbf I_n-\boldsymbol\zeta_1z-\cdots-\boldsymbol\zeta_{p-1}z^{p-1}|=0$ の解はすべて単位円の外
 
 </div>
@@ -520,13 +541,13 @@ $$
 | $h=n$ | 定常（I(0)） | 水準の VAR |
 
 - $h=0$ なら $\boldsymbol\zeta_0=\mathbf 0$ で誤差修正項が消え，差分の VAR になる
-- $0<h<n$ なら $\boldsymbol\zeta_0=-\mathbf{BA}'$ と分解でき，$\mathbf A'\mathbf y_{t-1}$ が定常 ⇒ 左辺の $\Delta\mathbf y_t$ と同じく，右辺もすべて定常な項になる
+- $0<h<n$ なら $\boldsymbol\zeta_0=-\mathbf{BA}^\top$ と分解でき，$\mathbf A^\top\mathbf y_{t-1}$ が定常 ⇒ 左辺の $\Delta\mathbf y_t$ と同じく，右辺もすべて定常な項になる
 
 ---
 
 # 6.4 共和分関係の推定：OLS
 
-$\mathbf y_t$ に1つの共和分関係が期待される場合，共和分ベクトルを $\mathbf a=(1,-\gamma_2,\dots,-\gamma_n)'$ と基準化し
+$\mathbf y_t$ に1つの共和分関係が期待される場合，共和分ベクトルを $\mathbf a=(1,-\gamma_2,\dots,-\gamma_n)^\top$ と基準化し
 $$
 y_{1t}=\alpha+\gamma_2y_{2t}+\gamma_3y_{3t}+\cdots+\gamma_ny_{nt}+z_t
 \tag{6.15}
@@ -534,7 +555,22 @@ $$
 を OLS で推定するのが最も基本的な方法。
 
 - 単位根過程を単位根過程に回帰しているので，$\hat\gamma_i$ は通常の漸近理論（$\sqrt T$ の速度で正規分布に収束）には従わない
-- しかし見せかけの回帰とは対照的に，$\hat\gamma_i$ は **$T$ の速度で真の値に収束**する（**超一致性**，付録の実験4）
+- しかし見せかけの回帰とは対照的に，$\hat\gamma_i$ は **$T$ の速度で真の値に収束**する（**超一致性**，次のシミュレーション）
+
+---
+
+# 共和分ベクトルの超一致性（シミュレーション）
+
+(6.9) 型（$\gamma=0.8$，$u_{1t}$ は AR(1)）で $y_{1t}=\alpha+\gamma y_{2t}+z_t$ を OLS 推定（3000回）。比較のため，説明変数を定常な AR(1) にした通常の回帰も示す。
+
+| $T$ | 50 | 100 | 200 | 400 | 800 |
+|:--|--:|--:|--:|--:|--:|
+| 共和分：$\mathrm{sd}[\hat\gamma]$ | 0.110 | 0.059 | 0.031 | 0.016 | 0.008 |
+| 定常回帰：$\mathrm{sd}[\hat\gamma]$ | 0.164 | 0.115 | 0.082 | 0.058 | 0.041 |
+
+- 共和分回帰では $T$ が2倍になると標準偏差が**半分**（$T$ の速度），定常回帰では $1/\sqrt2$ 倍（$\sqrt T$ の速度）
+- 共和分回帰の平均は 0.800〜0.801 で，偏りもほとんどない
+- ただし $\hat\gamma$ の $t$ 統計量は一般に標準正規分布に従わない（$u_{1t}$ と $\Delta y_{2t}$ の相関や $u_{1t}$ の自己相関があると非標準的）⇒ 推論には DOLS や FM-OLS などの修正が必要
 
 ---
 
@@ -552,19 +588,19 @@ $$
 
 Johansen (1988, 1991) の方法は，システムが $h$ 個の共和分関係をもつと仮定し，VECM に基づいて**複数の共和分関係を同時に推定**する。共和分ベクトルが張る**基底**を推定するので，OLS のように基準化で推定値が変わることはなく，特定化の誤りも起こりにくい。
 $$
-\Delta\mathbf y_t=\boldsymbol\zeta_1\Delta\mathbf y_{t-1}+\cdots+\boldsymbol\zeta_{p-1}\Delta\mathbf y_{t-p+1}+\boldsymbol\alpha-\mathbf{BA}'\mathbf y_{t-1}+\boldsymbol\varepsilon_t,\qquad \boldsymbol\varepsilon_t\sim\mathrm{iid}\,N(\mathbf 0,\boldsymbol\Sigma)
+\Delta\mathbf y_t=\boldsymbol\zeta_1\Delta\mathbf y_{t-1}+\cdots+\boldsymbol\zeta_{p-1}\Delta\mathbf y_{t-p+1}+\boldsymbol\alpha-\mathbf{BA}^\top\mathbf y_{t-1}+\boldsymbol\varepsilon_t,\qquad \boldsymbol\varepsilon_t\sim\mathrm{iid}\,N(\mathbf 0,\boldsymbol\Sigma)
 \tag{6.16}
 $$
 VECM(1) の対数尤度は
 $$
 \begin{aligned}
 \mathcal L=-\frac{Tn}{2}\log(2\pi)-\frac T2\log|\boldsymbol\Sigma|
--\frac12\sum_{t=1}^T&\big[(\Delta\mathbf y_t-\boldsymbol\zeta_1\Delta\mathbf y_{t-1}-\boldsymbol\alpha+\mathbf{BA}'\mathbf y_{t-1})'\\
-&\times\boldsymbol\Sigma^{-1}(\Delta\mathbf y_t-\boldsymbol\zeta_1\Delta\mathbf y_{t-1}-\boldsymbol\alpha+\mathbf{BA}'\mathbf y_{t-1})\big]
+-\frac12\sum_{t=1}^T&\big[(\Delta\mathbf y_t-\boldsymbol\zeta_1\Delta\mathbf y_{t-1}-\boldsymbol\alpha+\mathbf{BA}^\top\mathbf y_{t-1})^\top\\
+&\times\boldsymbol\Sigma^{-1}(\Delta\mathbf y_t-\boldsymbol\zeta_1\Delta\mathbf y_{t-1}-\boldsymbol\alpha+\mathbf{BA}^\top\mathbf y_{t-1})\big]
 \end{aligned}
 \tag{6.17}
 $$
-問題は $\mathbf A$ をどう求めるか：**$\Delta\mathbf y_t$ のうち $\Delta\mathbf y_{t-1}$ で説明できない部分**と，**$\mathbf A'\mathbf y_{t-1}$ から $\Delta\mathbf y_{t-1}$ と無相関な部分を抽出したもの**が最大の相関をもつような $\mathbf A$ を求めればよい 。2組の変数の線形和どうしの相関を最大にするこの問題を，**正準相関分析**という。
+問題は $\mathbf A$ をどう求めるか：**$\Delta\mathbf y_t$ のうち $\Delta\mathbf y_{t-1}$ で説明できない部分**と，**$\mathbf A^\top\mathbf y_{t-1}$ から $\Delta\mathbf y_{t-1}$ と無相関な部分を抽出したもの**が最大の相関をもつような $\mathbf A$ を求めればよい 。2組の変数の線形和どうしの相関を最大にするこの問題を，**正準相関分析**という。
 
 ---
 
@@ -577,13 +613,13 @@ $$
 $\Delta\mathbf y_t=\boldsymbol\pi_0+\boldsymbol\Pi_1\Delta\mathbf y_{t-1}+\cdots+\boldsymbol\Pi_{p-1}\Delta\mathbf y_{t-p+1}+\mathbf u_t$ (6.18) を推定し，残差を $\hat{\mathbf u}_t$ とする
 2. $\mathbf y_{t-1}$ を定数と $\Delta\mathbf y_{t-1},\dots,\Delta\mathbf y_{t-p+1}$ に回帰したモデル (6.19) を推定し，残差を $\hat{\mathbf v}_t$ とする
 3. $\hat{\mathbf u}_t$ と $\hat{\mathbf v}_t$ の上から $h$ 個の正準相関と正準変数を求める：
-   - a) 標本分散共分散行列 $\hat{\boldsymbol\Sigma}_{VV}:=\frac1T\sum\hat{\mathbf v}_t\hat{\mathbf v}_t'$，$\hat{\boldsymbol\Sigma}_{UU}:=\frac1T\sum\hat{\mathbf u}_t\hat{\mathbf u}_t'$，$\hat{\boldsymbol\Sigma}_{UV}:=\frac1T\sum\hat{\mathbf u}_t\hat{\mathbf v}_t'$，$\hat{\boldsymbol\Sigma}_{VU}=\hat{\boldsymbol\Sigma}_{UV}'$
+   - a) 標本分散共分散行列 $\hat{\boldsymbol\Sigma}_{VV}:=\frac1T\sum\hat{\mathbf v}_t\hat{\mathbf v}_t^\top$，$\hat{\boldsymbol\Sigma}_{UU}:=\frac1T\sum\hat{\mathbf u}_t\hat{\mathbf u}_t^\top$，$\hat{\boldsymbol\Sigma}_{UV}:=\frac1T\sum\hat{\mathbf u}_t\hat{\mathbf v}_t^\top$，$\hat{\boldsymbol\Sigma}_{VU}=\hat{\boldsymbol\Sigma}_{UV}^\top$
    - b) $\hat{\boldsymbol\Sigma}_{VV}^{-1}\hat{\boldsymbol\Sigma}_{VU}\hat{\boldsymbol\Sigma}_{UU}^{-1}\hat{\boldsymbol\Sigma}_{UV}$ の上から $h$ 個の固有値 $\hat\lambda_1>\cdots>\hat\lambda_h$ と基準化した固有ベクトル $\hat{\mathbf a}_1,\dots,\hat{\mathbf a}_h$ を求める
 4. $\hat{\mathbf A}:=(\hat{\mathbf a}_1\ \cdots\ \hat{\mathbf a}_h)$ とする
 
 </div>
 
-$\hat{\mathbf A}'\mathbf y_{t-1}$ が計算できるので，残りの係数は通常の線形回帰で推定できる。
+$\hat{\mathbf A}^\top\mathbf y_{t-1}$ が計算できるので，残りの係数は通常の線形回帰で推定できる。
 
 ---
 
@@ -591,12 +627,12 @@ $\hat{\mathbf A}'\mathbf y_{t-1}$ が計算できるので，残りの係数は�
 
 手順1・2は $\Delta\mathbf y_{t-k}$ と定数の影響を**取り除く**（Frisch–Waugh の定理）。すると (6.16) は
 $$
-\hat{\mathbf u}_t=-\mathbf B\mathbf A'\hat{\mathbf v}_t+\boldsymbol\varepsilon_t
+\hat{\mathbf u}_t=-\mathbf B\mathbf A^\top\hat{\mathbf v}_t+\boldsymbol\varepsilon_t
 $$
 という回帰に帰着する。$\mathbf A$ を固定して $\mathbf B$ と $\boldsymbol\Sigma$ について尤度を最大化すると（集中化尤度）
 $$
-\hat{\mathbf B}=-\hat{\boldsymbol\Sigma}_{UV}\mathbf A(\mathbf A'\hat{\boldsymbol\Sigma}_{VV}\mathbf A)^{-1},\qquad
-|\hat{\boldsymbol\Sigma}(\mathbf A)|=|\hat{\boldsymbol\Sigma}_{UU}|\cdot\frac{|\mathbf A'(\hat{\boldsymbol\Sigma}_{VV}-\hat{\boldsymbol\Sigma}_{VU}\hat{\boldsymbol\Sigma}_{UU}^{-1}\hat{\boldsymbol\Sigma}_{UV})\mathbf A|}{|\mathbf A'\hat{\boldsymbol\Sigma}_{VV}\mathbf A|}
+\hat{\mathbf B}=-\hat{\boldsymbol\Sigma}_{UV}\mathbf A(\mathbf A^\top\hat{\boldsymbol\Sigma}_{VV}\mathbf A)^{-1},\qquad
+|\hat{\boldsymbol\Sigma}(\mathbf A)|=|\hat{\boldsymbol\Sigma}_{UU}|\cdot\frac{|\mathbf A^\top(\hat{\boldsymbol\Sigma}_{VV}-\hat{\boldsymbol\Sigma}_{VU}\hat{\boldsymbol\Sigma}_{UU}^{-1}\hat{\boldsymbol\Sigma}_{UV})\mathbf A|}{|\mathbf A^\top\hat{\boldsymbol\Sigma}_{VV}\mathbf A|}
 $$
 これを最小にする $\mathbf A$ は一般化固有値問題 $|\lambda\hat{\boldsymbol\Sigma}_{VV}-\hat{\boldsymbol\Sigma}_{VU}\hat{\boldsymbol\Sigma}_{UU}^{-1}\hat{\boldsymbol\Sigma}_{UV}|=0$ の上位 $h$ 個の固有ベクトルで，最大化された尤度は
 $$
@@ -623,7 +659,7 @@ $$
 
 # 6.5 共和分の検定：共和分ベクトルが既知の場合
 
-共和分しているかどうかは，$\mathbf a'\mathbf y_t$ が定常かどうかで決まる。理論から共和分ベクトル $\mathbf a$ が分かっていれば $\mathbf a'\mathbf y_t$ を直接計算できるので，検定は最も容易になる。
+共和分しているかどうかは，$\mathbf a^\top\mathbf y_t$ が定常かどうかで決まる。理論から共和分ベクトル $\mathbf a$ が分かっていれば $\mathbf a^\top\mathbf y_t$ を直接計算できるので，検定は最も容易になる。
 
 例：PPP 仮説では $(pjp_t,pus_t,e_t)$ が $(1,-1,-1)$ で共和分 ⇒
 $$
@@ -638,7 +674,7 @@ $$
 
 # Engle–Granger 共和分検定
 
-**共和分関係が1つで未知の場合**：共和分ベクトルを $\mathbf a=(1,-\gamma_2,\dots,-\gamma_n)'$ と基準化し
+**共和分関係が1つで未知の場合**：共和分ベクトルを $\mathbf a=(1,-\gamma_2,\dots,-\gamma_n)^\top$ と基準化し
 $$
 y_{1t}=\alpha+\gamma_2y_{2t}+\cdots+\gamma_ny_{nt}+z_t
 \tag{6.20}
@@ -653,6 +689,21 @@ $$
 
 ---
 
+# Engle–Granger 検定統計量の分布（シミュレーション）
+
+<img src="assets/ts6-3-eg-dist.svg" width="720" />
+
+$T=250$，20000回（共和分なし）の分位点：
+
+| | 1%点 | 5%点 | 10%点 |
+|:--|--:|--:|--:|
+| 既知の共和分ベクトル（DF [場合2]） | $-3.46$ | $-2.88$ | $-2.58$ |
+| OLS 残差（Engle–Granger，2変数・定数あり） | $-3.93$ | $-3.36$ | $-3.07$ |
+
+DF の5%点 $-2.88$ を Engle–Granger 検定に使うと，共和分がないのに **14.7%** で「共和分あり」と判断してしまう（MacKinnon の漸近5%点は約 $-3.34$）。
+
+---
+
 # Johansen の検定：トレース検定と最大固有値検定
 
 **トレース検定**：$H_0$：多くとも $h$ 個の共和分関係 vs $H_1$：すべての変数が定常。$H_0$ では $h+1$ 番目以降の正準相関はすべて0 ⇒ $H_0:\lambda_{h+1}=0$，$H_1:\lambda_n>0$。
@@ -661,7 +712,7 @@ CR_{tr}:=-T\sum_{i=h+1}^{n}\log(1-\hat\lambda_i)
 $$
 Johansen (1988) は，VECM と共和分関係がともに定数項とトレンド項を含まない場合，$CR_{tr}$ の漸近分布が
 $$
-\mathbf Q:=\left[\int_0^1\mathbf W(r)d\mathbf W(r)'\right]'\left[\int_0^1\mathbf W(r)\mathbf W(r)'dr\right]^{-1}\left[\int_0^1\mathbf W(r)d\mathbf W(r)'\right]
+\mathbf Q:=\left[\int_0^1\mathbf W(r)d\mathbf W(r)^\top\right]^\top\left[\int_0^1\mathbf W(r)\mathbf W(r)^\top dr\right]^{-1}\left[\int_0^1\mathbf W(r)d\mathbf W(r)^\top\right]
 \tag{6.21}
 $$
 のトレースの分布に一致することを示した（$\mathbf W$：$n-h$ 次元標準ブラウン運動）。
@@ -690,7 +741,29 @@ $$
 | VECM に定数項（データに線形トレンド） | 29.80 | 15.49 | 3.84 |
 | 定数項は共和分関係の中だけ（トレンドなし） | 35.19 | 20.26 | 9.16 |
 
-トレンドのないデータに前者を使うと最後の検定で過剰に棄却する（付録の実験3：名目5%で30%）。
+トレンドのないデータに前者を使うと最後の検定で過剰に棄却する（次の数値例：名目5%で30%）。
+
+---
+
+# Johansen の方法の数値例（例6.7 型）
+
+$\pi_t$：ドリフトなし RW，$i_t=1.5+\pi_t+u_{2t}$，$r_t=1+i_t+u_{1t}$（$u$ は AR(1)），$T=400$，VECM のラグ2：
+
+| $H_0$ | rank $\leqq0$ | rank $\leqq1$ | rank $\leqq2$ |
+|:--|--:|--:|--:|
+| トレース統計量（VECM に定数） | 93.90 | 36.30 | 5.76 |
+| 5%点 | 29.80 | 15.49 | 3.84 |
+| トレース統計量（定数は共和分関係内） | 94.03 | 36.41 | 5.86 |
+| 5%点 | 35.19 | 20.26 | 9.16 |
+| 500回の棄却率（VECM に定数） | 1.000 | 1.000 | **0.296** |
+| 500回の棄却率（定数は共和分関係内） | 1.000 | 1.000 | 0.064 |
+
+---
+
+# Johansen の方法の数値例：解釈
+
+- データにトレンドがないのに「VECM に定数」の棄却点を使うと，真のランク2を**ランク3（すべて定常）と誤判定**しやすい
+- 定数を共和分関係内に制約したモデルで推定した $\hat{\mathbf A}$（statsmodels の基準化）は $(1,0,-1.099)$，$(0,1,-1.079)$，定数 $-2.63,-1.61$ ⇒ $r_t\approx2.63+1.10\pi_t$，$i_t\approx1.61+1.08\pi_t$（真は $2.5+\pi_t$，$1.5+\pi_t$）。2つの共和分関係の**基底**が推定されている
 
 ---
 
@@ -706,7 +779,7 @@ $$
 
 # 問題6.5 (2)(4)(5) の解答
 
-**解答**（データは入手できないため方針と解釈。シミュレーションは付録の実験5）：
+**解答**（データは入手できないため方針と解釈。シミュレーションは[この後](#50)で示す）：
 - **(2)** 対数 CPI はトレンドをもつので [場合3]，対数為替レートは [場合2]。いずれも単位根を棄却できないのが典型的
 - **(4)** PPP が成立するなら $lrexjp_t$ は**定常（I(0)）** ⇒ 平均回帰的で，長期的には一定の水準に戻る
 - **(5)** トレンドのない定常性の検定なので [場合2]。単位根を**棄却できれば PPP を支持**。棄却できなければ，長期的にも PPP からの乖離が残る（または検出力不足）
@@ -715,9 +788,9 @@ $$
 
 # 問題6.5 (6)(7) の解答
 
-- **(6)** 共和分ベクトルの制約は，ランク1の VECM で $H_0:\mathbf a\propto(1,-1,-1)'$ を**尤度比検定**する。制約下の固有値は
+- **(6)** 共和分ベクトルの制約は，ランク1の VECM で $H_0:\mathbf a\propto(1,-1,-1)^\top$ を**尤度比検定**する。制約下の固有値は
 $$
-\tilde\lambda:=\frac{\mathbf a_0'\hat{\boldsymbol\Sigma}_{VU}\hat{\boldsymbol\Sigma}_{UU}^{-1}\hat{\boldsymbol\Sigma}_{UV}\mathbf a_0}{\mathbf a_0'\hat{\boldsymbol\Sigma}_{VV}\mathbf a_0},\qquad
+\tilde\lambda:=\frac{\mathbf a_0^\top\hat{\boldsymbol\Sigma}_{VU}\hat{\boldsymbol\Sigma}_{UU}^{-1}\hat{\boldsymbol\Sigma}_{UV}\mathbf a_0}{\mathbf a_0^\top\hat{\boldsymbol\Sigma}_{VV}\mathbf a_0},\qquad
 LR:=T\left[\log(1-\tilde\lambda)-\log(1-\hat\lambda_1)\right]\ \xrightarrow{L}\ \chi^2(n-1)=\chi^2(2)
 $$
   （$n-1=2$ は基準化後の $\mathbf a$ の自由なパラメータ数）。**棄却されなければ** PPP の共和分ベクトルと整合的。ただし前提として共和分ランク1（Johansen の検定で $h=0$ が棄却されること）が必要
@@ -725,112 +798,7 @@ $$
 
 ---
 
-# 問題6.5：解釈上の注意
-
-**注意（付録の実験5）**：実質為替レートの平均回帰は非常に遅い（半減期が数年）。約400か月のデータでは
-- 単位根検定・Johansen の検定の**検出力が低い**
-- 制約の LR 検定は**名目より大きく棄却しがち**（共和分が弱いと $\chi^2$ 近似が悪い）
-
-⇒ 検定結果を PPP の採否に直結させず，**推定された調整速度や半減期**も合わせて解釈する。
-
----
-
-# 第6章のまとめ
-
-- **見せかけの回帰**：独立な単位根過程を回帰すると，$\hat\beta$ は一致性をもたず $t$ 統計量は発散 ⇒ 有意で $R^2$ も大きく見える。**ラグを含める**か**差分をとる**ことで回避
-- **共和分**：I(1) 過程の線形和が I(0) になる関係。共通の確率的トレンドが消える。**均衡関係**を表す。共和分ランク＝変数の数 − 共通トレンドの数
-- **Granger 表現定理**：共和分システムの VAR は単位根をもち，差分の VAR は存在しない ⇒ **VECM** $\Delta\mathbf y_t=\cdots-\mathbf{BA}'\mathbf y_{t-1}+\boldsymbol\varepsilon_t$（$\mathbf A$：共和分ベクトル，$\mathbf B$：調整速度）
-- **推定**：OLS は超一致だが基準化・特定化に注意。**Johansen の方法**は正準相関（固有値問題）で共和分ベクトルの基底を最尤推定
-- **検定**：ベクトルが既知なら通常の単位根検定。未知なら **Engle–Granger**（残差用の棄却点），**トレース検定・最大固有値検定**（定数項・トレンド項で棄却点が変わる）
-
-> **次回（第7章 GARCH モデル）**：ボラティリティの変動のモデル化。
-
----
-
-# 付録：追加の実験
-
-本文の内容をシミュレーションで確認する。
-
-- **実験1**：見せかけの回帰の棄却率と $R^2$（本文の図）
-- **実験2**：Engle–Granger 検定統計量の分布：既知ベクトルの DF との比較
-- **実験3**：例6.7 型の3変量システムでの Johansen の方法：定数項の扱いと検定のサイズ
-- **実験4**：共和分ベクトルの OLS 推定量の超一致性
-- **実験5**：PPP 型のシステムでの各検定の検出力（問題6.5 の代用）
-- **実験6**：statsmodels による共和分分析の実装
-
-図と数値はすべて `scripts/make_figs_chapter6.py` で再生成できる。
-
----
-
-# 実験1：見せかけの回帰の棄却率
-
-独立な2つの標準ランダムウォーク，各 $T$ で2000回，$|t|>1.96$ の割合：
-
-| $T$ | 25 | 50 | 100 | 200 | 400 | 800 |
-|:--|--:|--:|--:|--:|--:|--:|
-| 水準の回帰 (6.3) | 0.556 | 0.669 | 0.768 | 0.841 | 0.882 | 0.903 |
-| ラグを含めた回帰 | 0.076 | 0.061 | 0.055 | 0.051 | 0.054 | 0.052 |
-| 差分の回帰 | 0.067 | 0.058 | 0.050 | 0.053 | 0.054 | 0.052 |
-
-- 水準の回帰の棄却率は $T$ とともに1に近づく（$t$ 統計量が $\sqrt T$ の速度で発散するため）
-- $T=400$ の水準の回帰の $R^2$：中央値 0.172，$R^2>0.3$ の割合 33.5%（1には収束しない）
-- ラグを含めた回帰では $x_t$ の係数の $t$ 検定は正しいサイズをもつ（$x_t$ と $x_{t-1}$ の係数を $\Delta x_t$ と $x_{t-1}$ の係数に書き直せば，検定する係数は定常な説明変数の係数になる。5.3 節と同じ論理）
-
----
-
-# 実験2：Engle–Granger 検定統計量の分布
-
-<img src="assets/ts6-3-eg-dist.svg" width="720" />
-
-$T=250$，20000回（共和分なし）の分位点：
-
-| | 1%点 | 5%点 | 10%点 |
-|:--|--:|--:|--:|
-| 既知の共和分ベクトル（DF [場合2]） | $-3.46$ | $-2.88$ | $-2.58$ |
-| OLS 残差（Engle–Granger，2変数・定数あり） | $-3.93$ | $-3.36$ | $-3.07$ |
-
-DF の5%点 $-2.88$ を Engle–Granger 検定に使うと，共和分がないのに **14.7%** で「共和分あり」と判断してしまう（MacKinnon の漸近5%点は約 $-3.34$）。
-
----
-
-# 実験3：Johansen の方法（例6.7 型）
-
-$\pi_t$：ドリフトなし RW，$i_t=1.5+\pi_t+u_{2t}$，$r_t=1+i_t+u_{1t}$（$u$ は AR(1)），$T=400$，VECM のラグ2：
-
-| $H_0$ | rank $\leqq0$ | rank $\leqq1$ | rank $\leqq2$ |
-|:--|--:|--:|--:|
-| トレース統計量（VECM に定数） | 93.90 | 36.30 | 5.76 |
-| 5%点 | 29.80 | 15.49 | 3.84 |
-| トレース統計量（定数は共和分関係内） | 94.03 | 36.41 | 5.86 |
-| 5%点 | 35.19 | 20.26 | 9.16 |
-| 500回の棄却率（VECM に定数） | 1.000 | 1.000 | **0.296** |
-| 500回の棄却率（定数は共和分関係内） | 1.000 | 1.000 | 0.064 |
-
----
-
-# 実験3：解釈
-
-- データにトレンドがないのに「VECM に定数」の棄却点を使うと，真のランク2を**ランク3（すべて定常）と誤判定**しやすい
-- 定数を共和分関係内に制約したモデルで推定した $\hat{\mathbf A}$（statsmodels の基準化）は $(1,0,-1.099)$，$(0,1,-1.079)$，定数 $-2.63,-1.61$ ⇒ $r_t\approx2.63+1.10\pi_t$，$i_t\approx1.61+1.08\pi_t$（真は $2.5+\pi_t$，$1.5+\pi_t$）。2つの共和分関係の**基底**が推定されている
-
----
-
-# 実験4：共和分ベクトルの超一致性
-
-(6.9) 型（$\gamma=0.8$，$u_{1t}$ は AR(1)）で $y_{1t}=\alpha+\gamma y_{2t}+z_t$ を OLS 推定（3000回）。比較のため，説明変数を定常な AR(1) にした通常の回帰も示す。
-
-| $T$ | 50 | 100 | 200 | 400 | 800 |
-|:--|--:|--:|--:|--:|--:|
-| 共和分：$\mathrm{sd}[\hat\gamma]$ | 0.110 | 0.059 | 0.031 | 0.016 | 0.008 |
-| 定常回帰：$\mathrm{sd}[\hat\gamma]$ | 0.164 | 0.115 | 0.082 | 0.058 | 0.041 |
-
-- 共和分回帰では $T$ が2倍になると標準偏差が**半分**（$T$ の速度），定常回帰では $1/\sqrt2$ 倍（$\sqrt T$ の速度）
-- 共和分回帰の平均は 0.800〜0.801 で，偏りもほとんどない
-- ただし $\hat\gamma$ の $t$ 統計量は一般に標準正規分布に従わない（$u_{1t}$ と $\Delta y_{2t}$ の相関や $u_{1t}$ の自己相関があると非標準的）⇒ 推論には DOLS や FM-OLS などの修正が必要
-
----
-
-# 実験5：PPP 型システムでの検定の検出力
+# 問題6.5：各検定の検出力（シミュレーション）
 
 $lexjp=lcpijp-lcpius-q$（CPI はドリフト付き RW），$T=396$，ラグ6，400回の棄却率：
 
@@ -847,7 +815,17 @@ $lexjp=lcpijp-lcpius-q$（CPI はドリフト付き RW），$T=396$，ラグ6，
 
 ---
 
-# 実験6：statsmodels による共和分分析
+# 問題6.5：解釈上の注意
+
+**注意**：実質為替レートの平均回帰は非常に遅い（半減期が数年）。約400か月のデータでは
+- 単位根検定・Johansen の検定の**検出力が低い**
+- 制約の LR 検定は**名目より大きく棄却しがち**（共和分が弱いと $\chi^2$ 近似が悪い）
+
+⇒ 検定結果を PPP の採否に直結させず，**推定された調整速度や半減期**も合わせて解釈する。
+
+---
+
+# statsmodels による共和分分析
 
 ```python
 import numpy as np
@@ -871,3 +849,15 @@ print(select_coint_rank(Y, det_order=0, k_ar_diff=2).summary())
 res = VECM(Y, k_ar_diff=2, coint_rank=2, deterministic="ci").fit()
 print(res.beta, res.alpha)           # 共和分ベクトル A と調整係数（-B に相当）
 ```
+
+---
+
+# 第6章のまとめ
+
+- **見せかけの回帰**：独立な単位根過程を回帰すると，$\hat\beta$ は一致性をもたず $t$ 統計量は発散 ⇒ 有意で $R^2$ も大きく見える。**ラグを含める**か**差分をとる**ことで回避
+- **共和分**：I(1) 過程の線形和が I(0) になる関係。共通の確率的トレンドが消える。**均衡関係**を表す。共和分ランク＝変数の数 − 共通トレンドの数
+- **Granger 表現定理**：共和分システムの VAR は単位根をもち，差分の VAR は存在しない ⇒ **VECM** $\Delta\mathbf y_t=\cdots-\mathbf{BA}^\top\mathbf y_{t-1}+\boldsymbol\varepsilon_t$（$\mathbf A$：共和分ベクトル，$\mathbf B$：調整速度）
+- **推定**：OLS は超一致だが基準化・特定化に注意。**Johansen の方法**は正準相関（固有値問題）で共和分ベクトルの基底を最尤推定
+- **検定**：ベクトルが既知なら通常の単位根検定。未知なら **Engle–Granger**（残差用の棄却点），**トレース検定・最大固有値検定**（定数項・トレンド項で棄却点が変わる）
+
+> **次回（第7章 GARCH モデル）**：ボラティリティの変動のモデル化。

@@ -31,6 +31,7 @@ plt.rcParams.update(
         "svg.fonttype": "none",
         "font.family": ["Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "sans-serif"],
         "font.size": 12,
+        "mathtext.default": "regular",  # 図中の数式を立体（非イタリック）で描く
         "axes.spines.top": False,
         "axes.spines.right": False,
         "axes.grid": True,

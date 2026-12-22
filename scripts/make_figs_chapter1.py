@@ -28,6 +28,7 @@ plt.rcParams.update(
         "svg.fonttype": "none",  # 文字を SVG テキストのまま残す（ブラウザのフォントで描画）
         "font.family": ["Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "sans-serif"],
         "font.size": 12,
+        "mathtext.default": "regular",  # 図中の数式を立体（非イタリック）で描く
         "axes.spines.top": False,
         "axes.spines.right": False,
         "axes.grid": True,
@@ -301,6 +302,91 @@ def fig_acf_null_dist():
     plt.close(fig)
 
 
+# ---------------------------------------------------------------- 1.1.3: 実データのコレログラムの例
+def fig_correlogram_examples():
+    d = macrodata.load_pandas().data
+    x = (d["year"] + (d["quarter"] - 1) / 4).to_numpy()
+    items = [
+        ("失業率（%）", x, d["unemp"].to_numpy(), BLUE),
+        ("実質 GDP 成長率（前期比 %）", x[1:], 100 * np.diff(np.log(d["realgdp"].to_numpy())), GREEN),
+    ]
+    k = np.arange(1, 21)
+    fig, ax = plt.subplots(2, 2, figsize=(12, 5.0), width_ratios=[1.3, 1])
+    for i, (name, t, y, c) in enumerate(items):
+        r = sample_acf(y, 20)
+        print(name, "acf:", np.round(r[:8], 2))
+        ax[i, 0].plot(t, y, color=c, lw=1.4)
+        ax[i, 0].set_title(name)
+        ax[i, 1].bar(k, r, color=c, width=0.6)
+        ax[i, 1].axhline(0, color="k", lw=0.8)
+        ax[i, 1].set_ylim(-0.4, 1.05)
+        ax[i, 1].set_xticks([1, 5, 10, 15, 20])
+        ax[i, 1].set_title("コレログラム")
+    ax[1, 0].set_xlabel("年")
+    ax[1, 1].set_xlabel("$k$（四半期）")
+    fig.tight_layout()
+    fig.savefig(OUT / "ts1-10-correlogram-examples.svg", bbox_inches="tight")
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------- 1.4: 棄却域
+def fig_rejection_region():
+    z = np.linspace(-4, 4, 801)
+    c = stats.norm.ppf(0.975)
+    fig, ax = plt.subplots(figsize=(10.5, 3.3))
+    ax.plot(z, stats.norm.pdf(z), color=BLUE, lw=2)
+    for sgn in (-1, 1):
+        m = sgn * z >= c
+        ax.fill_between(z[m], stats.norm.pdf(z[m]), color=RED, alpha=0.6)
+        ax.axvline(sgn * c, color="k", ls="--", lw=1)
+        ax.annotate("確率 2.5%", (sgn * 2.2, 0.018), (sgn * 3.1, 0.15), ha="center", color=RED,
+                    arrowprops=dict(arrowstyle="-", color=RED))
+        ax.text(sgn * 3.1, 0.24, "棄却域", ha="center", color=RED, fontsize=14, fontweight="bold")
+    ax.text(0, 0.15, "帰無仮説を棄却しない\n（確率 95%）", ha="center", color=BLUE, fontsize=14)
+    ax.set_xticks([-c, 0, c], ["−1.96", "0", "1.96"])
+    ax.set_ylim(0, 0.42)
+    ax.set_yticks([])
+    ax.grid(False)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel(r"$\sqrt{T}\,\hat\rho_k$ の値（曲線は帰無仮説の下での分布 $N(0,1)$ の密度）")
+    fig.tight_layout()
+    fig.savefig(OUT / "ts1-11-rejection-region.svg", bbox_inches="tight")
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------- 例1.1: 日本の経済成長率
+def fig_japan_growth():
+    """1975/1-2005/4 の月次成長率 (T=363). 元データは配布元が閉鎖されているため,
+    1-10 期の絶対値は教科書 表1.1 の Q(m) から逆算し, 符号と 11-20 期は図1.4 から読み取った概数を使う."""
+    T = 363
+    Q = np.array([34.20, 39.76, 50.40, 51.80, 51.91, 54.46, 54.46, 57.46, 57.94, 58.84])
+    m = np.arange(1, 11)
+    r10 = np.sqrt(np.diff(Q, prepend=0) * (T - m) / (T * (T + 2)))
+    r10 *= np.array([-1, 1, 1, 1, 1, 1, -1, 1, 1, -1])
+    r = np.r_[r10, -0.015, 0.02, -0.125, 0.13, -0.13, -0.04, 0.09, -0.07, 0.03, 0.02]
+    k = np.arange(1, 21)
+    band = 1.96 / np.sqrt(T)
+    fig, ax = plt.subplots(1, 2, figsize=(12.5, 3.7), width_ratios=[1.25, 1])
+    ax[0].bar(k, r, color=[RED if abs(v) > band else BLUE for v in r], width=0.6)
+    ax[0].axhline(0, color="k", lw=0.8)
+    for b in (band, -band):
+        ax[0].axhline(b, color="k", ls="--", lw=1)
+    ax[0].set_ylim(-0.4, 0.4)
+    ax[0].set_xticks([1, 5, 10, 15, 20])
+    ax[0].set_xlabel("$k$（か月）")
+    ax[0].set_title(rf"標本自己相関 $\hat\rho_k$（破線は $\pm1.96/\sqrt{{T}}=\pm{band:.3f}$）")
+    ax[1].bar(m, Q, color=RED, width=0.6, label="$Q(m)$")
+    ax[1].plot(m, stats.chi2.ppf(0.95, m), "k--o", ms=4, lw=1.2, label=r"$\chi^2(m)$ の上側 5% 点")
+    ax[1].set_xticks(m)
+    ax[1].set_ylim(0, 75)
+    ax[1].set_xlabel("$m$")
+    ax[1].set_title("かばん検定")
+    ax[1].legend(loc="upper left", ncols=2, fontsize=11)
+    fig.tight_layout()
+    fig.savefig(OUT / "ts1-12-japan-growth.svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_book_map()
     fig_ts_examples()
@@ -312,6 +398,9 @@ if __name__ == "__main__":
     fig_weak_not_strict()
     wn, ma = fig_correlogram()
     fig_acf_null_dist()
+    fig_correlogram_examples()
+    fig_rejection_region()
+    fig_japan_growth()
 
     # スライドの表に載せる Ljung-Box 検定の結果
     for name, y in [("white noise", wn), ("MA(1)", ma)]:

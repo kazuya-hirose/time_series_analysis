@@ -60,7 +60,7 @@ style: |
 - **7.4** 多変量 GARCH（VEC, DVEC, BEKK, CCC）
 - **7.5** 相関変動モデル（DCC, コピュラ, DCD）
 
-> これまでと同様に，**章末問題は本文中の関連する箇所で解答**し，追加の実験は**最後の付録**にまとめる。
+> これまでと同様に，**章末問題は本文中の関連する箇所で解答**し，シミュレーションなどの実験も関連する箇所で示す。
 
 ---
 
@@ -167,7 +167,24 @@ E[u_t^4]=\frac{3\omega^2(1+\alpha)}{(1-\alpha)(1-3\alpha^2)}\quad(3\alpha^2<1),\
 $$
 - $v_t$ が正規分布でも，$u_t$ の**条件なし分布はファットテイル**（尖度 $>3$）
 - $3\alpha^2\ge1$（$\alpha\ge0.577$）では4次モーメントが存在しない
-- 例：$\alpha=0.3$ で $\kappa=3.74$，$\alpha=0.5$ で $\kappa=9$（シミュレーションは付録の実験1）
+- 例：$\alpha=0.3$ で $\kappa=3.74$，$\alpha=0.5$ で $\kappa=9$（次のスライドで確認）
+
+---
+
+# ARCH(1) の尖度（シミュレーション）
+
+$h_t=1-\alpha+\alpha u_{t-1}^2$，$v_t\sim N(0,1)$ から $T=10^6$ を発生させ，標本尖度 $\hat\kappa=\overline{u^4}/(\overline{u^2})^2$ を理論値 $3(1-\alpha^2)/(1-3\alpha^2)$ と比較：
+
+| $\alpha$ | 0.1 | 0.3 | 0.5 | 0.55 | 0.7 |
+|:--|:-:|:-:|:-:|:-:|:-:|
+| 理論値 | 3.06 | 3.74 | 9.00 | 22.6 | $\infty$ |
+| 標本値 | 3.08 | 3.75 | 7.21 | 8.90 | 58.0 |
+| $\overline{u^2}$ | 0.997 | 0.999 | 0.998 | 1.000 | 0.995 |
+
+- $\alpha$ が小さいと理論値によく一致
+- $\alpha=0.5$ では4次モーメントは存在するが，$\hat\kappa$ の分散に必要な**8次モーメント**が存在しない（条件 $105\alpha^4<1$）⇒ $T=10^6$ でも標本尖度は大きく過小
+- $\alpha\ge0.577$ では理論上の尖度は無限大で，標本尖度はサンプルごとに大きくばらつく
+- 実データの「尖度」を報告するときは，その推定量が安定かどうかにも注意
 
 ---
 
@@ -406,7 +423,7 @@ GARCH は $u_{t-1}=0$ について対称な放物線，GJR は負の側の傾き
 **GARCH-M モデル**（Engle, Lilien and Robins, 1987）：条件付き分散が**条件付き期待値に影響**する。GARCH(1,1)-M は
 $$
 \begin{cases}
-y_t=\mathbf x_t'\boldsymbol\beta+\delta h_t+u_t\\
+y_t=\mathbf x_t^\top\boldsymbol\beta+\delta h_t+u_t\\
 u_t=\sqrt{h_t}\,v_t\\
 h_t=\omega+\beta h_{t-1}+\alpha u_{t-1}^2
 \end{cases}
@@ -535,7 +552,55 @@ $$
 - $t$ 分布の自由度 $\nu\approx7$〜8 ⇒ 正規分布より明らかにファットテイル
 - (8) 実データでは，多くの国で $\alpha+\beta\approx0.98$〜$0.99$ の高い持続性と，有意なレバレッジ効果が見られるのが典型的
 
-**実際の手順**：`arch_model(y, mean="AR", lags=1, vol="GARCH", p=1, o=1, q=1, dist="t")`（`o=1` が GJR 項。EGARCH は `vol="EGARCH"`）。コードは付録の実験5。
+**実際の手順**：`arch_model(y, mean="AR", lags=1, vol="GARCH", p=1, o=1, q=1, dist="t")`（`o=1` が GJR 項。EGARCH は `vol="EGARCH"`）。コードは次のスライド。
+
+---
+
+# 問題7.4：`arch` パッケージによる推定
+
+```python
+from arch import arch_model
+from statsmodels.stats.diagnostic import acorr_ljungbox
+
+# AR(1)-GJR(1,1)-t（o=1 が GJR の非対称項, EGARCH は vol="EGARCH"）
+res = arch_model(y, mean="AR", lags=1, vol="GARCH",
+                 p=1, o=1, q=1, dist="t").fit(disp="off")
+print(res.summary())          # gamma[1] がレバレッジ効果, nu が自由度
+z = res.std_resid.dropna()    # 標準化残差 v_t
+print(acorr_ljungbox(z, lags=[10]), acorr_ljungbox(z**2, lags=[10]))
+
+# 多期先の分散予測（GARCH(1,1) なら sigma^2 に (alpha+beta)^k で戻る）
+fc = res.forecast(horizon=10)
+print(fc.variance.iloc[-1])
+
+# 擬似最尤法の頑健な標準誤差（デフォルト）: cov_type="robust"
+```
+- `arch` の EGARCH は $\log\sigma_t^2=\omega+\alpha(\lvert e_{t-1}\rvert-\sqrt{2/\pi})+\gamma e_{t-1}+\beta\log\sigma_{t-1}^2$ ⇒ (7.12) の $\delta$ が `alpha`
+
+---
+
+# 応用例：99% VaR のバックテスト
+
+GJR-$t$ 型の収益率（4000日）を発生。前半2000日でパラメータを推定し，後半2000日で1期先 1% VaR を計算して**違反率**（実現値が VaR を下回る割合，理想は 1%）を比較：
+
+<img src="assets/ts7-4-var.svg" width="800" />
+
+| 方法 | 違反率 | Kupiec 検定の P 値 | 違反の翌日も違反 |
+|:--|:-:|:-:|:-:|
+| 一定分散・正規 | 7.35% | 0.000 | 26.5% |
+| 過去250日の歴史的分位点 | 1.80% | 0.001 | 5.6% |
+| GJR-$t$ | 1.55% | 0.022 | 3.2% |
+
+---
+
+# 99% VaR のバックテスト：解釈
+
+- **一定分散**：推定期間より評価期間のボラティリティが高く，違反が多い。しかも違反が**高ボラティリティ期に集中**（翌日も違反が 26.5%）⇒ 危機時にリスクを過小評価
+- **歴史的分位点**：ボラティリティの変化への追随が遅い
+- **GJR-$t$**：条件付き分散で VaR が日々変動し，違反率が最も 1% に近く，違反の集中も小さい
+  - それでも 1.55% とやや多いのは，持続性 $\alpha+\gamma/2+\beta=0.99$ が高く，2000日でもパラメータの推定誤差が大きいため
+- **Kupiec 検定**：違反数が二項分布 $B(n,0.01)$ に従うかの尤度比検定
+  - $\mathrm{LR}=-2\left[x\log p+(n-x)\log(1-p)-x\log\hat p-(n-x)\log(1-\hat p)\right]\sim\chi^2(1)$
 
 ---
 
@@ -551,7 +616,7 @@ $$
 
 $\mathbf H_t$ を $\Omega_{t-1}$ に含まれる変数でモデル化すると
 $$
-E[(\mathbf y_t-\boldsymbol\mu_t)(\mathbf y_t-\boldsymbol\mu_t)'\mid\Omega_{t-1}]=E[\mathbf u_t\mathbf u_t'\mid\Omega_{t-1}]=\mathbf H_t
+E[(\mathbf y_t-\boldsymbol\mu_t)(\mathbf y_t-\boldsymbol\mu_t)^\top\mid\Omega_{t-1}]=E[\mathbf u_t\mathbf u_t^\top\mid\Omega_{t-1}]=\mathbf H_t
 $$
 ⇒ $\mathbf H_t$ は条件付き分散共分散行列。独立な成分は $n(n+1)/2$ 個。
 
@@ -563,16 +628,16 @@ $$
 
 **VEC(1,1) モデル**（Bollerslev, Engle and Wooldridge, 1988）：
 $$
-\mathrm{vech}(\mathbf H_t)=\mathbf c+\mathbf B\,\mathrm{vech}(\mathbf H_{t-1})+\mathbf A\,\mathrm{vech}(\mathbf u_{t-1}\mathbf u_{t-1}')
+\mathrm{vech}(\mathbf H_t)=\mathbf c+\mathbf B\,\mathrm{vech}(\mathbf H_{t-1})+\mathbf A\,\mathrm{vech}(\mathbf u_{t-1}\mathbf u_{t-1}^\top)
 \tag{7.14}
 $$
-vech は下三角部分を列ごとに並べる作用素：$3\times3$ なら $\mathrm{vech}(\mathbf H):=(h_{11},h_{21},h_{31},h_{22},h_{32},h_{33})'$。
+vech は下三角部分を列ごとに並べる作用素：$3\times3$ なら $\mathrm{vech}(\mathbf H):=(h_{11},h_{21},h_{31},h_{22},h_{32},h_{33})^\top$。
 $\mathbf c$ は $n(n+1)/2\times1$，$\mathbf A,\mathbf B$ は $n(n+1)/2\times n(n+1)/2$ ⇒ $n=3$ でも78個。
 
 **DVEC モデル**：$\mathbf A,\mathbf B$ を対角行列に限定し，各成分に1変量 GARCH を当てはめる：
 $$
 h_{ij,t}=c_{ij}+b_{ij}h_{ij,t-1}+a_{ij}u_{i,t-1}u_{j,t-1},\qquad
-\mathbf H_t=\mathbf C+\mathbf B\odot\mathbf H_{t-1}+\mathbf A\odot(\mathbf u_{t-1}\mathbf u_{t-1}')
+\mathbf H_t=\mathbf C+\mathbf B\odot\mathbf H_{t-1}+\mathbf A\odot(\mathbf u_{t-1}\mathbf u_{t-1}^\top)
 \tag{7.15}
 $$
 $\odot$：アダマール積。$\mathbf C$ が正定値，$\mathbf A,\mathbf B$ が半正定値なら $\mathbf H_t$ は正定値。$n=3$ で18個に減るが，ある資産のショックが**他の資産の分散に与える影響は表せなくなる**。
@@ -583,19 +648,17 @@ $\odot$：アダマール積。$\mathbf C$ が正定値，$\mathbf A,\mathbf B$ 
 
 **BEKK(1,1) モデル**（Baba, Engle, Kraft and Kroner, 1990；Engle and Kroner, 1995）：
 $$
-\mathbf H_t=\mathbf C+\mathbf B\mathbf H_{t-1}\mathbf B'+\mathbf A\mathbf u_{t-1}\mathbf u_{t-1}'\mathbf A'
+\mathbf H_t=\mathbf C+\mathbf B\mathbf H_{t-1}\mathbf B^\top+\mathbf A\mathbf u_{t-1}\mathbf u_{t-1}^\top\mathbf A^\top
 \tag{7.16}
 $$
 $\mathbf A,\mathbf B$：$n\times n$，$\mathbf C$：対称。$\mathbf C$ が正定値なら $\mathbf H_t$ も必ず正定値。$\mathbf A,\mathbf B$ を対角にしたものが **DBEKK**（DVEC の特別な場合）。$n=3$ で24個。
 
 **CCC モデル**（Bollerslev, 1990）：**条件付き相関が一定**と仮定。対角成分を1変量 GARCH でモデル化し
 $$
-\mathbf D_t:=\mathrm{diag}(h_{11,t},\dots,h_{nn,t})^{1/2}
-\tag{7.17}
-$$
-$$
-h_{ij,t}=\rho_{ij}\sqrt{h_{ii,t}h_{jj,t}},\qquad \mathbf H_t=\mathbf D_t\mathbf R\mathbf D_t
-\tag{7.18}
+\begin{align}
+\mathbf D_t&:=\mathrm{diag}(h_{11,t},\dots,h_{nn,t})^{1/2} \tag{7.17}\\
+h_{ij,t}&=\rho_{ij}\sqrt{h_{ii,t}h_{jj,t}},\qquad \mathbf H_t=\mathbf D_t\mathbf R\mathbf D_t \tag{7.18}
+\end{align}
 $$
 $n=3$ で12個と少ないパラメータで済む。$\mathbf R$ が正定値なら $\mathbf H_t$ も正定値。
 
@@ -633,7 +696,7 @@ DCC の $\bar{\mathbf Q}$ を標本相関行列で置き換える（相関ター
 
 **解答**（データは入手できないため推定の方法を示す）：対数尤度は
 $$
-\log L=-\frac12\sum_{t=1}^T\left[n\log2\pi+\log\lvert\mathbf H_t\rvert+\mathbf u_t'\mathbf H_t^{-1}\mathbf u_t\right],\qquad \mathbf u_t=\mathbf y_t-\boldsymbol\mu
+\log L=-\frac12\sum_{t=1}^T\left[n\log2\pi+\log\lvert\mathbf H_t\rvert+\mathbf u_t^\top\mathbf H_t^{-1}\mathbf u_t\right],\qquad \mathbf u_t=\mathbf y_t-\boldsymbol\mu
 $$
 - (1) DVEC：(7.15) で $\mathbf H_t$ を逐次計算し，$\boldsymbol\mu$ と $\mathbf A,\mathbf B,\mathbf C$ の 21 個を同時に最大化
 - (2) DBEKK：(7.16) で $\mathbf A=\mathrm{diag}(a_i),\mathbf B=\mathrm{diag}(b_i)$ とすると $h_{ij,t}=c_{ij}+b_ib_jh_{ij,t-1}+a_ia_ju_{i,t-1}u_{j,t-1}$。$3+6+3+3=15$ 個
@@ -652,7 +715,7 @@ $$
 
 **解釈の注意**：
 - CCC の $\hat\rho$ は**時間を通じた平均的な相関**を推定している
-- 相関が実際に変動しているかは，DCC を推定して $a=0$ を検定するとよい（付録の実験3：LR 統計量は 178 で CCC を強く棄却）
+- 相関が実際に変動しているかは，DCC を推定して $a=0$ を検定するとよい（7.5.1 項の[シミュレーション](#44)：LR 統計量は 178 で CCC を強く棄却）
 - DVEC・DBEKK は Python の標準パッケージにはないため，上の尤度を直接実装するか，R の `rmgarch` などを使う
 
 ---
@@ -678,18 +741,28 @@ $$
 $$
 **Engle (2002) の DCC モデル**：
 $$
-\mathbf R_t=\mathrm{diag}(q_{11,t},\dots,q_{nn,t})^{-1/2}\,\mathbf Q_t\,\mathrm{diag}(q_{11,t},\dots,q_{nn,t})^{-1/2}
-\tag{7.20}
-$$
-$$
-\mathbf Q_t=(1-a-b)\bar{\mathbf Q}+b\mathbf Q_{t-1}+a\boldsymbol\varepsilon_{t-1}\boldsymbol\varepsilon_{t-1}'
-\tag{7.21}
+\begin{align}
+\mathbf R_t&=\mathrm{diag}(q_{11,t},\dots,q_{nn,t})^{-1/2}\,\mathbf Q_t\,\mathrm{diag}(q_{11,t},\dots,q_{nn,t})^{-1/2} \tag{7.20}\\
+\mathbf Q_t&=(1-a-b)\bar{\mathbf Q}+b\mathbf Q_{t-1}+a\boldsymbol\varepsilon_{t-1}\boldsymbol\varepsilon_{t-1}^\top \tag{7.21}
+\end{align}
 $$
 - $\boldsymbol\varepsilon_t:=\mathbf D_t^{-1}\mathbf u_t$：標準化残差，$\bar{\mathbf Q}$：$\boldsymbol\varepsilon_t$ の条件なし相関行列
 - $a\ge0,\ b\ge0,\ a+b<1$ なら $\mathbf Q_t$ は正定値 ⇒ $\mathbf R_t$ は相関行列
 - (7.20) は $\mathbf Q_t$ の対角成分を1にそろえる基準化（$q_{ij,t}/\sqrt{q_{ii,t}q_{jj,t}}$）
 
-**【補足】2段階推定**：CCC と同様に尤度が「分散部分」と「相関部分 $-\frac12\sum[\log\lvert\mathbf R_t\rvert+\boldsymbol\varepsilon_t'\mathbf R_t^{-1}\boldsymbol\varepsilon_t]$」に分解できる ⇒ 1変量 GARCH の後，$\bar{\mathbf Q}$ を標本相関で置き換えて $a,b$ の2個だけを最大化すればよい。
+**【補足】2段階推定**：CCC と同様に尤度が「分散部分」と「相関部分 $-\frac12\sum[\log\lvert\mathbf R_t\rvert+\boldsymbol\varepsilon_t^\top\mathbf R_t^{-1}\boldsymbol\varepsilon_t]$」に分解できる ⇒ 1変量 GARCH の後，$\bar{\mathbf Q}$ を標本相関で置き換えて $a,b$ の2個だけを最大化すればよい。
+
+---
+
+# DCC の推定（シミュレーション）
+
+真のモデル：3変量 GARCH(1,1) + DCC（$a=0.05,b=0.90$，$\bar{\mathbf Q}$ の非対角 $0.5,0.3,0.4$），$T=2000$。2段階推定（第1段階は `arch`，第2段階は $a,b$ を Nelder–Mead で最大化）：
+
+<img src="assets/ts7-5-dcc.svg" width="860" />
+
+- 推定値 $\hat a=0.056,\ \hat b=0.894$（真値 0.05, 0.90）。DCC は相関の変動をよく追える
+- CCC（$a=b=0$）との LR 統計量は 178.3 ⇒ 相関一定は強く棄却
+- **注意**：$a=0$ の下では $b$ が識別されないので，LR 統計量は標準的な $\chi^2(2)$ に従わない（ここまで大きければ結論は変わらない）
 
 ---
 
@@ -779,7 +852,31 @@ $$
 | $t$（$\rho,\nu$） | $2t_{\nu+1}\!\left(-\sqrt{(\nu+1)(1-\rho)/(1+\rho)}\right)$ | 同左 |
 | Clayton（$\theta>0$） | $2^{-1/\theta}$ | 0 |
 
-正規コピュラでは相関が高くても $\tau^L=0$，つまり一方が極端に下落しても，もう一方が極端に下落する確率は0に近づく。市場が**同時に暴落する**ことのある金融データには合わないことが多い（付録の実験4）。
+正規コピュラでは相関が高くても $\tau^L=0$，つまり一方が極端に下落しても，もう一方が極端に下落する確率は0に近づく。市場が**同時に暴落する**ことのある金融データには合わないことが多い（次の図）。
+
+---
+
+# コピュラとテイル依存（図解）
+
+Kendall の $\tau$ を $1/3$ にそろえた（正規・$t$ は $\rho=0.5$，Clayton は $\theta=1$）3つのコピュラから3000組を発生：
+
+<img src="assets/ts7-6-copula.svg" width="1020" />
+
+同じ順位相関でも，左下（同時暴落）や右上への点の集中の仕方が大きく異なる。
+
+---
+
+# 経験的なテイル依存（シミュレーション）
+
+$q=0.02$ として $P(U<q,V<q)/q$（下側）と $P(U>1-q,V>1-q)/q$（上側）を計算：
+
+| | 正規 | $t$（$\nu=3$） | Clayton |
+|:--|:-:|:-:|:-:|
+| 下側の経験値（$q=0.02$）/ 理論値 | 0.27 / 0 | 0.40 / 0.31 | 0.50 / 0.50 |
+| 上側の経験値（$q=0.02$）/ 理論値 | 0.22 / 0 | 0.45 / 0.31 | 0.05 / 0 |
+
+- Clayton は下側だけ，$t$ は上下対称にテイル依存をもつ
+- 正規コピュラの理論値0は**極限**での値。有限の $q$ では正の値になり，収束は遅い ⇒ テイル依存の推定には十分なデータが必要
 
 ---
 
@@ -829,116 +926,3 @@ $$
 - 推定は（擬似）最尤法。$t$ 分布・GED で裾を厚く。診断は $\hat v_t,\hat v_t^2$ の Ljung–Box と符号バイアス検定
 - 多変量：VEC（$N+2N^2$）→ DVEC・BEKK → CCC（$(n^2+5n)/2$）。DCC は相関を直接モデル化し2段階推定
 - **コピュラ**：依存構造を周辺分布から分離。テイル依存係数で同時暴落の依存を測る
-
----
-
-# 付録：追加の実験
-
-本文中で省略した内容をシミュレーションで確認する（コード：`scripts/make_figs_chapter7.py`）。
-
-1. ARCH(1) の尖度：理論値と標本値
-2. 99% VaR のバックテスト：一定分散 vs GARCH
-3. DCC の推定：相関の変動を追えるか
-4. コピュラとテイル依存
-5. `arch` パッケージによる推定コード
-
----
-
-# 実験1：ARCH(1) の尖度
-
-$h_t=1-\alpha+\alpha u_{t-1}^2$，$v_t\sim N(0,1)$ から $T=10^6$ を発生させ，標本尖度 $\hat\kappa=\overline{u^4}/(\overline{u^2})^2$ を理論値 $3(1-\alpha^2)/(1-3\alpha^2)$ と比較：
-
-| $\alpha$ | 0.1 | 0.3 | 0.5 | 0.55 | 0.7 |
-|:--|:-:|:-:|:-:|:-:|:-:|
-| 理論値 | 3.06 | 3.74 | 9.00 | 22.6 | $\infty$ |
-| 標本値 | 3.08 | 3.75 | 7.21 | 8.90 | 58.0 |
-| $\overline{u^2}$ | 0.997 | 0.999 | 0.998 | 1.000 | 0.995 |
-
-- $\alpha$ が小さいと理論値によく一致
-- $\alpha=0.5$ では4次モーメントは存在するが，$\hat\kappa$ の分散に必要な**8次モーメント**が存在しない（条件 $105\alpha^4<1$）⇒ $T=10^6$ でも標本尖度は大きく過小
-- $\alpha\ge0.577$ では理論上の尖度は無限大で，標本尖度はサンプルごとに大きくばらつく
-- 実データの「尖度」を報告するときは，その推定量が安定かどうかにも注意
-
----
-
-# 実験2：99% VaR のバックテスト
-
-GJR-$t$ 型の収益率（4000日）を発生。前半2000日でパラメータを推定し，後半2000日で1期先 1% VaR を計算して**違反率**（実現値が VaR を下回る割合，理想は 1%）を比較：
-
-<img src="assets/ts7-4-var.svg" width="800" />
-
-| 方法 | 違反率 | Kupiec 検定の P 値 | 違反の翌日も違反 |
-|:--|:-:|:-:|:-:|
-| 一定分散・正規 | 7.35% | 0.000 | 26.5% |
-| 過去250日の歴史的分位点 | 1.80% | 0.001 | 5.6% |
-| GJR-$t$ | 1.55% | 0.022 | 3.2% |
-
----
-
-# 実験2：解釈
-
-- **一定分散**：推定期間より評価期間のボラティリティが高く，違反が多い。しかも違反が**高ボラティリティ期に集中**（翌日も違反が 26.5%）⇒ 危機時にリスクを過小評価
-- **歴史的分位点**：ボラティリティの変化への追随が遅い
-- **GJR-$t$**：条件付き分散で VaR が日々変動し，違反率が最も 1% に近く，違反の集中も小さい
-  - それでも 1.55% とやや多いのは，持続性 $\alpha+\gamma/2+\beta=0.99$ が高く，2000日でもパラメータの推定誤差が大きいため
-- **Kupiec 検定**：違反数が二項分布 $B(n,0.01)$ に従うかの尤度比検定
-  - $\mathrm{LR}=-2\left[x\log p+(n-x)\log(1-p)-x\log\hat p-(n-x)\log(1-\hat p)\right]\sim\chi^2(1)$
-
----
-
-# 実験3：DCC の推定
-
-真のモデル：3変量 GARCH(1,1) + DCC（$a=0.05,b=0.90$，$\bar{\mathbf Q}$ の非対角 $0.5,0.3,0.4$），$T=2000$。2段階推定（第1段階は `arch`，第2段階は $a,b$ を Nelder–Mead で最大化）：
-
-<img src="assets/ts7-5-dcc.svg" width="860" />
-
-- 推定値 $\hat a=0.056,\ \hat b=0.894$（真値 0.05, 0.90）。DCC は相関の変動をよく追える
-- CCC（$a=b=0$）との LR 統計量は 178.3 ⇒ 相関一定は強く棄却
-- **注意**：$a=0$ の下では $b$ が識別されないので，LR 統計量は標準的な $\chi^2(2)$ に従わない（ここまで大きければ結論は変わらない）
-
----
-
-# 実験4：コピュラとテイル依存
-
-Kendall の $\tau$ を $1/3$ にそろえた（正規・$t$ は $\rho=0.5$，Clayton は $\theta=1$）3つのコピュラから3000組を発生：
-
-<img src="assets/ts7-6-copula.svg" width="1020" />
-
-同じ順位相関でも，左下（同時暴落）や右上への点の集中の仕方が大きく異なる。
-
----
-
-# 実験4：経験的なテイル依存
-
-$q=0.02$ として $P(U<q,V<q)/q$（下側）と $P(U>1-q,V>1-q)/q$（上側）を計算：
-
-| | 正規 | $t$（$\nu=3$） | Clayton |
-|:--|:-:|:-:|:-:|
-| 下側の経験値（$q=0.02$）/ 理論値 | 0.27 / 0 | 0.40 / 0.31 | 0.50 / 0.50 |
-| 上側の経験値（$q=0.02$）/ 理論値 | 0.22 / 0 | 0.45 / 0.31 | 0.05 / 0 |
-
-- Clayton は下側だけ，$t$ は上下対称にテイル依存をもつ
-- 正規コピュラの理論値0は**極限**での値。有限の $q$ では正の値になり，収束は遅い ⇒ テイル依存の推定には十分なデータが必要
-
----
-
-# 実験5：`arch` パッケージによる推定
-
-```python
-from arch import arch_model
-from statsmodels.stats.diagnostic import acorr_ljungbox
-
-# AR(1)-GJR(1,1)-t（o=1 が GJR の非対称項, EGARCH は vol="EGARCH"）
-res = arch_model(y, mean="AR", lags=1, vol="GARCH",
-                 p=1, o=1, q=1, dist="t").fit(disp="off")
-print(res.summary())          # gamma[1] がレバレッジ効果, nu が自由度
-z = res.std_resid.dropna()    # 標準化残差 v_t
-print(acorr_ljungbox(z, lags=[10]), acorr_ljungbox(z**2, lags=[10]))
-
-# 多期先の分散予測（GARCH(1,1) なら sigma^2 に (alpha+beta)^k で戻る）
-fc = res.forecast(horizon=10)
-print(fc.variance.iloc[-1])
-
-# 擬似最尤法の頑健な標準誤差（デフォルト）: cov_type="robust"
-```
-- `arch` の EGARCH は $\log\sigma_t^2=\omega+\alpha(\lvert e_{t-1}\rvert-\sqrt{2/\pi})+\gamma e_{t-1}+\beta\log\sigma_{t-1}^2$ ⇒ (7.12) の $\delta$ が `alpha`
