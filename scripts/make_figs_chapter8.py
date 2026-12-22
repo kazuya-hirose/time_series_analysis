@@ -90,7 +90,7 @@ def problem81():
     axes[0].plot(y, m, color=BLUE, lw=2, label="STAR")
     axes[0].plot(y, -1 + 0.5 * y, color=RED, ls="--", lw=1.2, label="状態1 ($G=0$)")
     axes[0].plot(y, np.full_like(y, 2.0), color=GREEN, ls="--", lw=1.2, label="状態2 ($G=1$)")
-    axes[0].set_title("条件付き期待値 $E(y_t\\mid y_{t-1})$")
+    axes[0].set_title("条件付き期待値 $E[y_t\\mid y_{t-1}]$")
     axes[0].legend(frameon=False, fontsize=10)
     axes[1].plot(y, sd, color=BLUE, lw=2)
     axes[1].set_title("条件付き標準偏差 $\\sigma_t$")

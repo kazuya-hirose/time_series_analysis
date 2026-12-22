@@ -74,9 +74,9 @@ $$
 |:--|:--|--:|
 | A | 過程の期待値 $\mu=10/(1-0.9)$ | $\hat y^{\mathrm A}_{t+1\mid t}=100$ |
 | B | 最も起こりやすい値：$10+0.9\cdot110+3$（確率 0.8） | $\hat y^{\mathrm B}_{t+1\mid t}=112$ |
-| C | $y_t=110$ を所与とした期待値：$10+0.9\cdot110+E(\varepsilon_{t+1})$ | $\hat y^{\mathrm C}_{t+1\mid t}=109$ |
+| C | $y_t=110$ を所与とした期待値：$10+0.9\cdot110+E[\varepsilon_{t+1}]$ | $\hat y^{\mathrm C}_{t+1\mid t}=109$ |
 
-どれも「自然な」予測に見える。どれが最も良いか？
+どれも自然な考え方に見えるが，値は異なる。どれが最も良いかを決めるには，予測の良さを測る基準が必要になる。
 
 ---
 
@@ -96,7 +96,7 @@ $$
 $$
 
 - 前者なら B，後者なら A が最も良い ⇒ **どの予測が最良かは $y_{t+1}$ の実現値次第**で，常に予測誤差を最小にする予測は存在しない。
-- 予測誤差は**確率変数**なので，確率変数の「大小」を比べる基準が必要になる。
+- 予測する時点では $y_{t+1}$ がまだ分からないので，予測誤差は**確率変数**である。そのため，1回ごとの誤差の大きさではなく，起こりうる誤差を平均した大きさで予測を比べる。
 - 経済・ファイナンスでは**平均2乗誤差** (MSE; mean squared error)，すなわち予測誤差の2乗の期待値を基準にすることが多い。
 
 ---
@@ -110,7 +110,7 @@ $$
 </div>
 
 - 予測誤差は正にも負にもなるので，単純な期待値では打ち消し合う ⇒ **2乗して符号の影響を除いてから**期待値をとる。
-- 絶対値をとる**平均絶対誤差** (MAE) もあるが，MSE のほうが数学的に扱いやすく，最適予測の議論ではほぼ MSE が使われる。
+- 絶対値をとる**平均絶対誤差** (MAE) もあるが，MSE のほうが微分しやすく数学的に扱いやすいので，最適予測の議論ではほぼ MSE が使われる。
 
 例の3つの予測の MSE は
 $$
@@ -128,14 +128,14 @@ $$
 
 予測 A と C はどちらも「$y_{t+1}$ の期待値」だが値が違う。違いは**使っている情報**：
 
-- 予測 A：$y_t=110$ を使わない期待値（条件なし期待値）$E(y_{t+1})=100$
-- 予測 C：$y_t=110$ を使った期待値＝**条件付き期待値** $E(y_{t+1}\mid y_t=110)=109$
+- 予測 A：$y_t=110$ を使わない期待値（条件なし期待値）$E[y_{t+1}]=100$
+- 予測 C：$y_t=110$ を使った期待値＝**条件付き期待値** $E[y_{t+1}\mid y_t=110]=109$
 
 $y_t=110$ を所与とした $y_{t+1}$ の**条件付き確率分布**は
 $$
 P(y_{t+1}=112\mid y_t=110)=0.8,\qquad P(y_{t+1}=97\mid y_t=110)=0.2
 $$
-条件付き期待値はこの分布で計算した期待値。予測値を $c$ とすると
+条件付き期待値は，この分布で計算した期待値である。MSE が最小になる予測値を求めるため，予測値を $c$ とおくと
 $$
 \mathrm{MSE}(c)=0.8(112-c)^2+0.2(97-c)^2,\qquad
 \frac{d\,\mathrm{MSE}(c)}{dc}=-1.6(112-c)-0.4(97-c)=0
@@ -164,19 +164,19 @@ $$
 
 # 3.1.2 表記と仮定
 
-- 時点 $t$ で利用可能な情報集合 $\Omega_t=\{y_t,y_{t-1},\dots,y_1\}$ を用いて，$h$ 期先の $y_{t+h}$ を予測する（$h$：予測期間）。
-- 予測を $\hat y_{t+h|t}$，予測誤差を $\hat e_{t+h|t}=y_{t+h}-\hat y_{t+h|t}$ と書く。
+- 時点 $t$ で利用可能な情報集合 $\Omega_t:=\{y_t,y_{t-1},\dots,y_1\}$ を用いて，$h$ 期先の $y_{t+h}$ を予測する（$h$：予測期間）。
+- 予測を $\hat y_{t+h|t}$，予測誤差を $\hat e_{t+h|t}:=y_{t+h}-\hat y_{t+h|t}$ と書く。
 - MSE の正確な定義は（条件付き期待値を用いて）
 $$
-\mathrm{MSE}(\hat y_{t+h|t})=E\!\left[(y_{t+h}-\hat y_{t+h|t})^2\mid\Omega_t\right]=E\!\left(\hat e_{t+h|t}^2\mid\Omega_t\right)
+\mathrm{MSE}(\hat y_{t+h|t}):=E\!\left[(y_{t+h}-\hat y_{t+h|t})^2\mid\Omega_t\right]=E\!\left[\hat e_{t+h|t}^2\mid\Omega_t\right]
 $$
 
-条件付き期待値を $\mu_{t+h|t}=E(y_{t+h}\mid\Omega_t)$ とすると，任意の予測の MSE は
+条件付き期待値を $\mu_{t+h|t}:=E[y_{t+h}\mid\Omega_t]$ とすると，任意の予測の MSE は
 $$
 E\!\left[(y_{t+h}-\hat y_{t+h|t})^2\mid\Omega_t\right]=E\!\left[(y_{t+h}-\mu_{t+h|t})^2\mid\Omega_t\right]+E\!\left[(\mu_{t+h|t}-\hat y_{t+h|t})^2\mid\Omega_t\right]
 \tag{3.4}
 $$
-右辺第2項は非負で，$\hat y_{t+h|t}=\mu_{t+h|t}$ のとき0 ⇒ **最適予測は条件付き期待値**。
+右辺第1項は予測の選び方によらず，第2項は非負で $\hat y_{t+h|t}=\mu_{t+h|t}$ のとき0になる。よって，MSE を最小にする**最適予測は条件付き期待値**である。
 
 ---
 
@@ -193,11 +193,11 @@ $$
 E\!\left[(y_{t+h}-\hat y_{t+h|t})^2\mid\Omega_t\right]=E\!\left[(y_{t+h}-\mu_{t+h|t})^2\mid\Omega_t\right]+E\!\left[(\mu_{t+h|t}-\hat y_{t+h|t})^2\mid\Omega_t\right]+2C
 $$
 $$
-C=E\!\left[(y_{t+h}-\mu_{t+h|t})(\mu_{t+h|t}-\hat y_{t+h|t})\mid\Omega_t\right]
+C:=E\!\left[(y_{t+h}-\mu_{t+h|t})(\mu_{t+h|t}-\hat y_{t+h|t})\mid\Omega_t\right]
 $$
 予測 $\hat y_{t+h|t}$ も $\mu_{t+h|t}$ も $\Omega_t$ の関数なので，$\Omega_t$ を所与とすれば**定数**として期待値の外に出せる：
 $$
-C=(\mu_{t+h|t}-\hat y_{t+h|t})\,E\!\left(y_{t+h}-\mu_{t+h|t}\mid\Omega_t\right)=(\mu_{t+h|t}-\hat y_{t+h|t})\,(\mu_{t+h|t}-\mu_{t+h|t})=0. \qquad\blacksquare
+C=(\mu_{t+h|t}-\hat y_{t+h|t})\,E\!\left[y_{t+h}-\mu_{t+h|t}\mid\Omega_t\right]=(\mu_{t+h|t}-\hat y_{t+h|t})\,(\mu_{t+h|t}-\mu_{t+h|t})=0. \qquad\blacksquare
 $$
 
 > 第2項も $\Omega_t$ の下では定数なので，$E[(\mu_{t+h|t}-\hat y_{t+h|t})^2\mid\Omega_t]=(\mu_{t+h|t}-\hat y_{t+h|t})^2$。
@@ -206,32 +206,32 @@ $$
 
 # 本章の仮定
 
-条件付き期待値を一般に求めるのは容易でないので，以下を仮定する。
+最適予測は条件付き期待値だが，どのような過程でも計算できるわけではない。計算できるように，本章では以下を仮定する。
 
 1. **$\varepsilon_t$ は正規ホワイトノイズ**（$\varepsilon_t\sim\mathrm{iid}\,N(0,\sigma^2)$）。
    - 点予測の議論は $\varepsilon_t$ が**期待値0の iid 系列**なら成り立つ。区間予測には分布の仮定が必要なので正規分布を仮定する。
    - $\varepsilon_t$ がホワイトノイズであることだけを仮定するなら，以下の点予測は（条件付き期待値ではなく）**最適線形予測**と解釈できる。
 2. $y_t$ は**定常かつ反転可能な ARMA($p,q$) 過程**で，$p,q$ と**パラメータの値は既知**。
-   - 実際はデータから推定するが，モデル選択・推定の影響は扱いが難しく，予測の本質の理解には重要でないので考えない（影響は付録の実験3で確認）。
+   - 実際はデータから推定するが，推定誤差が予測に与える影響は扱いが難しい。まず予測の仕組みを理解するため，ここでは考えない（影響は付録の実験3で確認）。
 3. $t\geqq p$，$t\geqq q$（予測に十分な観測値がある）。
 
 ---
 
 # 3.2 AR 過程の予測：2つの基本的な結果
 
-最適予測は条件付き期待値なので，その計算に帰着する。正規ホワイトノイズの仮定の下では，次の2つを使えばよい。
+最適予測を求めるには，条件付き期待値 $E[y_{t+h}\mid\Omega_t]$ を計算すればよい。正規ホワイトノイズの仮定の下では，次の2つの結果を使って計算できる。
 
 $$
-E(y_\tau\mid\Omega_t)=y_\tau,\qquad \tau\leqq t
+E[y_\tau\mid\Omega_t]=y_\tau,\qquad \tau\leqq t
 \tag{3.5}
 $$
 $$
-E(\varepsilon_{t+k}\mid\Omega_t)=0,\qquad k>0
+E[\varepsilon_{t+k}\mid\Omega_t]=0,\qquad k>0
 \tag{3.6}
 $$
 
 - (3.5)：情報集合に入っている**過去の $y$ の条件付き期待値は実際の値そのもの**（常に成立）。
-- (3.6)：**将来の $\varepsilon$ の条件付き期待値は0**。$\varepsilon_t$ が期待値0の**独立**系列なら成立するが，ホワイトノイズ（無相関）だけでは一般に成立しない。
+- (3.6)：**将来の $\varepsilon$ の条件付き期待値は0**。$\varepsilon_t$ が期待値0の**独立**系列なら成立するが，ホワイトノイズ（無相関）だけでは，過去の値から将来の $\varepsilon$ を予測できる可能性が残るので，一般に成立しない。
 
 **計算の手順**：$y_{t+h}$ を「過去の $y$」と「将来の $\varepsilon$」に分解し，過去の $y$ は実際の値，将来の $\varepsilon$ は0で置き換える。
 
@@ -243,35 +243,35 @@ $y_t=c+\phi_1y_{t-1}+\varepsilon_t$，$\varepsilon_t\sim\mathrm{iid}\,N(0,\sigma
 
 **1期先**：$y_{t+1}=c+\phi_1y_t+\varepsilon_{t+1}$ より
 $$
-\hat y_{t+1|t}=c+\phi_1y_t,\qquad \hat e_{t+1|t}=\varepsilon_{t+1},\qquad \mathrm{MSE}(\hat y_{t+1|t})=E(\varepsilon_{t+1}^2)=\sigma^2
+\hat y_{t+1|t}=c+\phi_1y_t,\qquad \hat e_{t+1|t}=\varepsilon_{t+1},\qquad \mathrm{MSE}(\hat y_{t+1|t})=E[\varepsilon_{t+1}^2]=\sigma^2
 $$
-（$\varepsilon_t$ が独立なので，MSE は $\Omega_t$ に依存しない。）
+（$\varepsilon_{t+1}$ は過去と独立なので，$\Omega_t$ を条件としても期待値は変わらない。）
 
-**2期先**：$y_{t+1}$ を代入すると
+**2期先**：$y_{t+2}$ の式に含まれる $y_{t+1}$ はまだ観測されていないので，上の式を代入して $y_t$ で表すと
 $$
 y_{t+2}=c+\phi_1y_{t+1}+\varepsilon_{t+2}=(1+\phi_1)c+\phi_1^2y_t+\varepsilon_{t+2}+\phi_1\varepsilon_{t+1}
 $$
 $$
 \hat y_{t+2|t}=(1+\phi_1)c+\phi_1^2y_t,\qquad
-\mathrm{MSE}(\hat y_{t+2|t})=E(\varepsilon_{t+2}+\phi_1\varepsilon_{t+1})^2=(1+\phi_1^2)\sigma^2
+\mathrm{MSE}(\hat y_{t+2|t})=E[(\varepsilon_{t+2}+\phi_1\varepsilon_{t+1})^2]=(1+\phi_1^2)\sigma^2
 $$
-$\phi_1^2\geqq0$ なので $\mathrm{MSE}(\hat y_{t+2|t})\geqq\mathrm{MSE}(\hat y_{t+1|t})$。
+予測できない撹乱項が1つ増える分だけ，2期先予測の MSE は1期先以上になる。
 
 ---
 
 # AR(1) 過程の $h$ 期先予測
 
-同様に代入を繰り返すと
+$y_{t+h}$ の式に $y_{t+h-1},y_{t+h-2},\dots,y_{t+1}$ の式を順に代入し，観測された $y_t$ と将来の $\varepsilon$ だけで表すと
 $$
 y_{t+h}=c\sum_{k=1}^{h}\phi_1^{k-1}+\phi_1^hy_t+\sum_{k=0}^{h-1}\phi_1^k\varepsilon_{t+h-k}
 $$
-したがって
+将来の $\varepsilon$ を0で置き換えたものが最適予測，残った $\varepsilon$ の項が予測誤差なので
 $$
 \hat y_{t+h|t}=c\sum_{k=1}^{h}\phi_1^{k-1}+\phi_1^hy_t=\frac{(1-\phi_1^h)c}{1-\phi_1}+\phi_1^hy_t
 \tag{3.7}
 $$
 $$
-\mathrm{MSE}(\hat y_{t+h|t})=E\!\left(\sum_{k=0}^{h-1}\phi_1^k\varepsilon_{t+h-k}\right)^{\!2}=\sigma^2\sum_{k=0}^{h-1}\phi_1^{2k}=\frac{(1-\phi_1^{2h})\sigma^2}{1-\phi_1^2}
+\mathrm{MSE}(\hat y_{t+h|t})=E\!\left[\left(\sum_{k=0}^{h-1}\phi_1^k\varepsilon_{t+h-k}\right)^2\right]=\sigma^2\sum_{k=0}^{h-1}\phi_1^{2k}=\frac{(1-\phi_1^{2h})\sigma^2}{1-\phi_1^2}
 \tag{3.8}
 $$
 
@@ -309,8 +309,8 @@ $$
 
 <img src="assets/ts3-1-ar1-forecast.svg" width="1080" />
 
-- $\phi_1=0.5$ では予測が数期で $\mu$ に戻り，区間もすぐに $\pm1.96\sqrt{\gamma_0}$ に達する
-- $\phi_1=0.9$ では戻りが遅い（乖離の半減期は $\log0.5/\log0.9\approx6.6$ 期）
+- 網かけは95%区間予測（3.3節）を表す。$\phi_1=0.5$ では予測が数期で $\mu$ に戻り，区間もすぐに $\pm1.96\sqrt{\gamma_0}$ に達する
+- $\phi_1=0.9$ では戻りが遅く，$\mu$ からの乖離が半分になるまでに $\log0.5/\log0.9\approx6.6$ 期かかる
 
 ---
 
@@ -324,7 +324,7 @@ $$
 **1期先**：$y_{t+1}=c+\phi_1y_t+\phi_2y_{t-1}+\cdots+\phi_py_{t-p+1}+\varepsilon_{t+1}$ (3.10) より
 $$
 \hat y_{t+1|t}=c+\phi_1y_t+\phi_2y_{t-1}+\cdots+\phi_py_{t-p+1},\qquad
-\mathrm{MSE}(\hat y_{t+1|t})=E(\varepsilon_{t+1}^2)=\sigma^2
+\mathrm{MSE}(\hat y_{t+1|t})=E[\varepsilon_{t+1}^2]=\sigma^2
 \tag{3.11}
 $$
 （MSE が (3.12)。）
@@ -340,13 +340,13 @@ $$
 \hat y_{t+2|t}=(1+\phi_1)c+(\phi_1^2+\phi_2)y_t+(\phi_1\phi_2+\phi_3)y_{t-1}+\cdots+\phi_1\phi_py_{t-p+1}
 \tag{3.13}
 $$
-MSE は $E(\varepsilon_{t+2}+\phi_1\varepsilon_{t+1})^2=(1+\phi_1^2)\sigma^2$（教科書の左辺 $\hat y_{t+1|t}$ は $\hat y_{t+2|t}$ の誤植）。
+MSE は $E[(\varepsilon_{t+2}+\phi_1\varepsilon_{t+1})^2]=(1+\phi_1^2)\sigma^2$。
 
 ---
 
 # 逐次予測
 
-3期先以降を同じように展開するのは煩雑。そこで**逐次予測**を使う：1期先予測から始め，予測に必要な将来の $y$ を**その予測値で置き換えていく**。
+3期先以降も過去の $y$ だけの式に直していくと，係数がどんどん複雑になる。そこで，1期先から順に予測し，式に現れる将来の $y$ を**すでに求めた予測値で置き換える**。これを**逐次予測**という。2期先なら
 $$
 \hat y_{t+2|t}=c+\phi_1\hat y_{t+1|t}+\phi_2y_t+\cdots+\phi_py_{t-p+2}
 \tag{3.14}
@@ -356,9 +356,9 @@ $$
 \hat y_{t+h|t}=c+\phi_1\hat y_{t+h-1|t}+\phi_2\hat y_{t+h-2|t}+\cdots+\phi_p\hat y_{t+h-p|t},\qquad \hat y_{\tau|t}=y_\tau\ (\tau\leqq t)
 $$
 
-- **なぜ正しいか**：条件付き期待値は線形なので，$y_{t+h}=c+\sum\phi_iy_{t+h-i}+\varepsilon_{t+h}$ の両辺の $E(\cdot\mid\Omega_t)$ をとれば，そのまま上式になる（$E(\varepsilon_{t+h}\mid\Omega_t)=0$）。
+- **なぜ正しいか**：条件付き期待値は線形なので，$y_{t+h}=c+\sum\phi_iy_{t+h-i}+\varepsilon_{t+h}$ の両辺の $E[\cdot\mid\Omega_t]$ をとれば，そのまま上式になる（$E[\varepsilon_{t+h}\mid\Omega_t]=0$）。
 - コンピュータなら $h$ が大きくても簡単に計算できる。
-- ただし逐次予測だけでは **MSE の計算は難しい** ⇒ 後の【補足】で MA($\infty$) 表現を使って解決する。
+- ただし，逐次予測で求まるのは予測値だけで，予測誤差に含まれる $\varepsilon$ の係数は分からないので，**MSE は計算できない**。MSE は，後の【補足】で MA($\infty$) 表現を使って求める。
 
 ---
 
@@ -397,8 +397,8 @@ $$
 
 </div>
 
-- 教科書では証明が省略されている。(1) は逐次予測の形から明らか。(2)(3) は次の【補足】で示す。
-- 性質 (2) は AR($p$) 過程が**平均回帰的**であることを示しており，定常 AR 過程の重要な性質。
+- (1) は，1期先予測が直近 $p$ 期の値だけで決まり，2期先以降もその値と予測値だけから計算されることから分かる。(2)(3) は次の【補足】で示す。
+- 性質 (2) は，現在の値が期待値から離れていても，将来は期待値の方向へ戻ると予測されること，つまり AR($p$) 過程が**平均回帰的**であることを示している。
 
 ---
 
@@ -426,10 +426,10 @@ $$
 
 **区間予測の利点**
 - 連続確率変数では，点予測が実際の値と一致する確率は0。区間予測なら**正しい値を含む確率**を評価できる。
-- 不確実性が**区間の長さ**で表されるので，MSE よりわかりやすい。
+- 予測の不確実性が，$y$ と同じ単位の**区間の長さ**で表されるので，2乗した単位をもつ MSE よりわかりやすい。
 - 政策や戦略では「良い・普通・悪い」のシナリオを考えることが多い。点予測を普通，区間の上限と下限を良い・悪いシナリオに使える。
 
-区間予測を作るには，$\Omega_t$ を所与としたときの $y_{t+h}$ の**条件付き分布**が必要。
+$y_{t+h}$ が区間に入る確率を計算するので，区間予測には期待値だけでなく，$\Omega_t$ を所与としたときの $y_{t+h}$ の**条件付き分布**が必要になる。
 
 ---
 
@@ -439,7 +439,7 @@ AR($p$) では (3.10) より，$\Omega_t$ を所与とすると確率的なの�
 $$
 y_{t+1}\mid\Omega_t\ \sim\ N\!\left(\hat y_{t+1|t},\ \mathrm{MSE}(\hat y_{t+1|t})\right)
 $$
-（条件付き期待値＝最適予測 (3.11)，条件付き分散 $\mathrm{Var}(\varepsilon_{t+1})=\sigma^2$＝MSE）。
+（条件付き期待値＝最適予測 (3.11)，条件付き分散 $\mathrm{Var}[\varepsilon_{t+1}]=\sigma^2$＝MSE）。
 
 $y\sim N(\mu,\sigma^2)$ なら $P(-1.96\leqq(y-\mu)/\sigma\leqq1.96)=0.95$，つまり $P(\mu-1.96\sigma\leqq y\leqq\mu+1.96\sigma)=0.95$ なので，**1期先95%区間予測**は
 $$
@@ -447,7 +447,7 @@ $$
 \tag{3.15}
 $$
 
-> 他の信頼水準では 1.96 を標準正規分布の両側点に置き換える（99%：2.58，90%：1.64）。教科書の脚注は 90% に 1.68 としているが，正しくは $z_{0.05}\approx1.645$。
+> 他の信頼水準では 1.96 を標準正規分布の両側点に置き換える（99%：2.58，90%：1.645）。
 
 ---
 
@@ -478,12 +478,12 @@ $$
 
 # $h$ 期先区間予測とシミュレーション
 
-$h$ 期先でも $y_{t+h}\mid\Omega_t$ は正規分布なので，**$h$ 期先95%区間予測**は
+$h$ 期先の予測誤差は正規分布に従う $\varepsilon_{t+1},\dots,\varepsilon_{t+h}$ の線形和で，$y_{t+h}\mid\Omega_t$ も正規分布なので，**$h$ 期先95%区間予測**は
 $$
 \left(\hat y_{t+h|t}-1.96\sqrt{\mathrm{MSE}(\hat y_{t+h|t})},\ \ \hat y_{t+h|t}+1.96\sqrt{\mathrm{MSE}(\hat y_{t+h|t})}\right)
 \tag{3.16}
 $$
-教科書は「AR($p$) の $h$ 期先 MSE は求めにくい」として（厳密にはカルマンフィルター；Hamilton (1994)），**シミュレーションによる近似**を紹介している：
+AR($p$) の $h$ 期先 MSE は式の形では求めにくいので（厳密にはカルマンフィルター；Hamilton (1994)），**シミュレーションによる近似**を用いる：
 
 1. 逐次予測で点予測 $\hat y_{t+1|t},\dots,\hat y_{t+h|t}$ を計算する
 2. $\varepsilon^{(k)}_{t+1},\dots,\varepsilon^{(k)}_{t+h}\sim N(0,\sigma^2)$ を発生させ，$y_t,\dots,y_{t-p+1}$ を初期値にモデルを逐次シミュレートして $y^{(k)}_{t+h|t}$ を得る
@@ -532,14 +532,14 @@ $$
 
 # 3.4 MA 過程の予測
 
-反転可能な MA 過程を考える。最適予測が条件付き期待値であることは変わらないが，MA 過程は**観測できない $\varepsilon$ の線形和**なので，予測はやや複雑になる。
+反転可能な MA 過程を考える。最適予測が条件付き期待値であることは変わらない。しかし，MA 過程は**観測できない $\varepsilon$ の線形和**なので，まず過去の $\varepsilon$ の値を観測された $y$ から求める必要があり，その分だけ手順が増える。
 
 **3.4.1 無限個の観測値がある場合**：反転可能な MA 過程は AR($\infty$) 表現 $y_t=\sum_{k=1}^{\infty}\eta_ky_{t-k}+\varepsilon_t$ をもつので，$\Omega_t=\{y_t,y_{t-1},\dots\}$ なら
 $$
 \varepsilon_t=y_t-\sum_{k=1}^{\infty}\eta_ky_{t-k}
 \tag{3.17}
 $$
-として**過去の $\varepsilon$ を復元できる**。
+として**過去の $\varepsilon$ を復元できる**。無限個の観測値は現実には得られないが，この場合は $\varepsilon$ を正確に復元できるので，まずここで予測の考え方を確かめ，有限個の場合は 3.4.2 項で扱う。
 
 ---
 
@@ -547,7 +547,7 @@ $$
 
 $\{y_t,y_{t-1},\dots\}$ と $\{\varepsilon_t,\varepsilon_{t-1},\dots\}$ は同じ情報をもつので，(3.5)(3.6) に加えて
 $$
-E(\varepsilon_\tau\mid\Omega_t)=\varepsilon_\tau,\qquad \tau\leqq t
+E[\varepsilon_\tau\mid\Omega_t]=\varepsilon_\tau,\qquad \tau\leqq t
 \tag{3.18}
 $$
 が使える。MA 過程の $y_{t+h}$ は将来か過去の $\varepsilon$ しか含まないので，(3.6)(3.18) だけで最適予測が求まる。
@@ -571,7 +571,7 @@ $$
 | 2 | $\mu+\varepsilon_{t+2}+\theta_1\varepsilon_{t+1}+\theta_2\varepsilon_t$ | $\mu+\theta_2\varepsilon_t$ | $(1+\theta_1^2)\sigma^2$ |
 | 3 | $\mu+\varepsilon_{t+3}+\theta_1\varepsilon_{t+2}+\theta_2\varepsilon_{t+1}$ (3.22) | $\mu$ | $(1+\theta_1^2+\theta_2^2)\sigma^2=\gamma_0$ |
 
-- 将来の $\varepsilon$ を0，過去の $\varepsilon$ を (3.17) で求めた値に置き換えるだけ。
+- 最適予測は，$y_{t+h}$ の式で将来の $\varepsilon$ を0，過去の $\varepsilon$ を (3.17) で求めた値に置き換えたものである。
 - $\varepsilon_t,\varepsilon_{t-1}$ は (3.17) で求めるので，1・2期先予測は**過去のすべての観測値に依存する**（AR とは対照的）。
 - 3期先以降は将来の $\varepsilon$ しか含まないので，予測は**過程の期待値 $\mu$**，MSE は**過程の分散 $\gamma_0$** になる。区間予測は AR と同様に (3.16) で作れる。
 
@@ -615,7 +615,7 @@ $h\geqq q+1$ では第1式の和が空になり $\hat y=\mu$，MSE は $\sigma^2
 実際には $\Omega_t=\{y_t,y_{t-1},\dots,y_1\}$ しかない。MA(2) 過程 (3.19) で考える。
 
 - **3期先以降**：将来の $\varepsilon$ しか含まないので，無限個の場合と同じく $\hat y=\mu$，MSE $=\gamma_0$。
-- **1期先・2期先**：$\varepsilon_t,\varepsilon_{t-1}$ が必要。**$\varepsilon$ の初期値を0として**，$\varepsilon_t=y_t-\mu-\theta_1\varepsilon_{t-1}-\theta_2\varepsilon_{t-2}$ から逐次的に近似値を計算する：
+- **1期先・2期先**：$\varepsilon_t,\varepsilon_{t-1}$ が必要だが，$y_1$ より前の観測値がないので正確には求まらない。そこで，**標本期間以前の $\varepsilon$ を期待値の0とみなし**，$\varepsilon_t=y_t-\mu-\theta_1\varepsilon_{t-1}-\theta_2\varepsilon_{t-2}$ から逐次的に近似値を計算する：
 $$
 \begin{aligned}
 \hat\varepsilon_1&=y_1-\mu,\qquad \hat\varepsilon_2=y_2-\mu-\theta_1\hat\varepsilon_1\\
@@ -638,7 +638,7 @@ d_t=-\theta_1d_{t-1},\quad d_0=-\varepsilon_0\qquad\Longrightarrow\qquad d_t=-(-
 $$
 - 反転可能（$|\theta_1|<1$）なら誤差は**指数的に0に近づく**。
 - $|\theta_1|$ が1に近いと誤差がなかなか消えない（付録の実験2）。$|\theta_1|>1$ なら誤差は発散する ⇒ **反転可能な表現を選ぶ理由**の1つ。
-- 1期先予測 $\hat y_{t+1|t}=\theta_1\hat\varepsilon_t$ の誤差も $\theta_1d_t$ で，MSE は $\sigma^2+\theta_1^2E(d_t^2)\geqq\sigma^2$。初期値の影響の分だけ近似の $\sigma^2$ より大きい。
+- 1期先予測 $\hat y_{t+1|t}=\theta_1\hat\varepsilon_t$ の誤差も $\theta_1d_t$ で，MSE は $\sigma^2+\theta_1^2E[d_t^2]\geqq\sigma^2$。初期値の影響の分だけ近似の $\sigma^2$ より大きい。
 - **カルマンフィルター**を使うと，有限個の観測値の下での厳密な条件付き期待値と MSE が計算できる（Hamilton (1994)；statsmodels の `ARIMA` もこれを用いる）。
 
 ---
@@ -681,7 +681,7 @@ $y_1=0.3$ に変えると $\hat\varepsilon_1=0.2$ となり，その後の $\hat
 
 # 3.5 ARMA 過程の予測
 
-AR と MA の予測を組み合わせればよい：$y_{t+h}$ を過去の $y$ と $\varepsilon$ で表し，(3.5)(3.6)(3.18) を使う。有限個の観測値なら，$\varepsilon$ の初期値を0として近似値を逐次的に求める。
+$y_{t+h}$ を過去の $y$，過去の $\varepsilon$，将来の $\varepsilon$ で表し，将来の $\varepsilon$ だけを0で置き換える。過去の $\varepsilon$ は，MA 過程と同様に初期値を0として逐次的に求める。
 
 **ARMA(1,1)**：$y_t=c+\phi_1y_{t-1}+\varepsilon_t+\theta_1\varepsilon_{t-1}$，$\varepsilon_t\sim\mathrm{iid}\,N(0,\sigma^2)$
 $$
@@ -691,7 +691,7 @@ $y_{t+1}=c+\phi_1y_t+\varepsilon_{t+1}+\theta_1\varepsilon_t$ より，1期先�
 $$
 \hat y_{t+1|t}=c+\phi_1y_t+\theta_1\hat\varepsilon_t,\qquad \mathrm{MSE}\approx\sigma^2
 $$
-2期先以降は MA 部分の影響がなくなるので，逐次的に
+$h\geqq2$ では，$\varepsilon_{t+h},\varepsilon_{t+h-1}$ がどちらも将来の値で0に置き換わるので，AR(1) と同じ形で
 $$
 \hat y_{t+h|t}=c+\phi_1\hat y_{t+h-1|t}\qquad(h\geqq2)
 \tag{3.23}
@@ -717,13 +717,13 @@ $$
 \mathrm{MSE}(\hat y_{t+h|t})=\sigma^2\left[1+(\phi_1+\theta_1)^2\frac{1-\phi_1^{2(h-1)}}{1-\phi_1^2}\right]
 \ \xrightarrow{h\to\infty}\ \frac{1+2\phi_1\theta_1+\theta_1^2}{1-\phi_1^2}\sigma^2=\gamma_0
 $$
-（極限は問題2.4(4) の $\gamma_0$ と一致）。シミュレーションなしで区間予測 (3.16) が作れる。
+（極限は問題2.4(4) の $\gamma_0$ と一致）。この MSE を (3.16) に代入すれば，シミュレーションをしなくても区間予測が作れる。
 
 ---
 
 # 第3章のまとめ
 
-- **最適予測**：MSE を基準とすると，最適予測は**条件付き期待値** $E(y_{t+h}\mid\Omega_t)$（(3.4)，問題3.1）。基準を MAE にすると条件付き中央値になる。
+- **最適予測**：MSE を基準とすると，最適予測は**条件付き期待値** $E[y_{t+h}\mid\Omega_t]$（(3.4)，問題3.1）。基準を MAE にすると条件付き中央値になる。
 - **計算の原則**：$y_{t+h}$ を過去の $y,\varepsilon$ と将来の $\varepsilon$ に分け，過去は実際の値，将来の $\varepsilon$ は0とする。AR は**逐次予測**が便利。
 - **AR($p$)**：予測は直近 $p$ 期のみに依存し，指数的に $\mu$ に戻る（**平均回帰**）。MSE は単調増加して $\gamma_0$ に収束。
 - **MA($q$)**：予測はすべての観測値に依存し，$q+1$ 期先以降は $\mu$，MSE は $\gamma_0$。有限標本では $\varepsilon$ の初期値を0として近似。

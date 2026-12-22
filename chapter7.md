@@ -51,7 +51,7 @@ style: |
 
 - ファイナンスでは標準偏差を**ボラティリティ**と呼ぶ
 - 収益率が大きく変動する時期が集中して現れる：**ボラティリティクラスタリング**
-- ⇒ 分散の**自己相関**をモデル化するのがボラティリティ変動モデル。代表が **GARCH モデル**
+- ⇒ 変動の大きさは過去のデータから予測できる。これをモデル化する代表が **GARCH モデル**
 
 構成：
 - **7.1** ボラティリティのモデル化の重要性
@@ -71,14 +71,14 @@ $$
 y_t=\mu+u_t,\qquad u_t\sim\mathrm{W.N.}(\sigma^2)
 \tag{7.1}
 $$
-とモデル化できる。教科書の図7.1（日英米の MSCI 日次収益率）では：
+とモデル化できる。日英米の MSCI 日次収益率では：
 
-- $u_t$ のコレログラム：英米で1次の弱い負の自己相関がある以外，目立った自己相関なし ⇒ **条件付き期待値**のモデルとしては悪くない
+- $u_t$ のコレログラム：英米で1次の弱い負の自己相関がある以外，目立った自己相関なし ⇒ 過去の収益率から次の収益率の**期待値**は予測できず，(7.1) はその点では適切
 - $u_t^2=(y_t-\mu)^2$ のコレログラム：どの国でも**比較的高い自己相関が長期にわたって**観察される
 
-効率的市場仮説は $u_t^2$ の予測可能性を排除しない ⇒ (7.1) は**条件付き分散の変動**を捉えておらず，
+効率的市場仮説がいうのは，収益率の値が予測できないことであり，変動の大きさ $u_t^2$ が予測できることとは矛盾しない。(7.1) は分散を一定としているので，この**条件付き分散の変動**を捉えられない。そこで，
 $$
-h_t=E(u_t^2\mid u_{t-1},u_{t-2},\dots)
+h_t:=E[u_t^2\mid u_{t-1},u_{t-2},\dots]
 $$
 をモデル化する必要がある（同じ現象のシミュレーションは問題7.4 の解答を参照）。
 
@@ -86,13 +86,13 @@ $$
 
 # 条件付きボラティリティのモデル化の重要性
 
-ボラティリティは平均的な挙動に影響しないが，それでも重要である：
+ボラティリティが変わっても収益率の期待値は変わらない。しかし，期待値からどれだけ外れうるかが変わるので，次のような場面で重要になる：
 
 1. **区間予測**：ボラティリティは予測の不確実性。変動をモデル化すると，より正確な区間予測が得られる
 2. **リスクの指標**：ボラティリティの変動のモデル化は，リスクの変動のモデル化そのもの
-3. **ポートフォリオ選択**で大きな役割を果たす
+3. **ポートフォリオ選択**：同じ期待収益率ならリスクの小さい組み合わせを選ぶので，各資産のボラティリティの予測が必要
 4. **バリューアットリスク (VaR)**：保有資産が確率1%で起こしうる最大損失額が 99% VaR。条件付き期待値が同じでも，ボラティリティが大きいほど VaR は大きい
-5. **オプション価格**：ヨーロピアンコールオプションは権利なので損失を考える必要がない ⇒ ボラティリティが大きいほど期待収益が高く，価格も高い
+5. **オプション価格**：コールオプション（買う権利）は，値下がりしたら行使しなければよく，値上がりしたときだけ利益になる ⇒ ボラティリティが大きいほど期待収益が高く，価格も高い
 
 ---
 
@@ -105,15 +105,15 @@ $$
 $\mu_t$：条件付き期待値のモデル（AR, ARMA など）。$h_t$ と $v_t$ が（条件付き）独立なら
 $$
 \begin{aligned}
-E[(y_t-\mu_t)^2\mid y_{t-1},\dots]&=E(h_t\mid y_{t-1},\dots)\times E(v_t^2\mid y_{t-1},\dots)\\
-&=E(h_t\mid y_{t-1},\dots)
+E[(y_t-\mu_t)^2\mid y_{t-1},\dots]&=E[h_t\mid y_{t-1},\dots]\times E[v_t^2\mid y_{t-1},\dots]\\
+&=E[h_t\mid y_{t-1},\dots]
 \end{aligned}
 \tag{7.3}
 $$
 $h_t$ のモデルは2つのタイプに大別される：
 
-- **GARCH 型**：$h_t$ は情報集合 $\Omega_{t-1}=\{y_{t-1},y_{t-2},\dots\}$ の**確定的な関数**。このとき $E[(y_t-\mu_t)^2\mid\Omega_{t-1}]=h_t$ で，$h_t$ は条件付き分散そのもの
-- **確率的ボラティリティ (SV) モデル**：$h_t$ が $\Omega_{t-1}$ に含まれない確率変数（独自のショック）を含む
+- **GARCH 型**：$h_t$ は情報集合 $\Omega_{t-1}:=\{y_{t-1},y_{t-2},\dots\}$ の**確定的な関数**。このとき $E[(y_t-\mu_t)^2\mid\Omega_{t-1}]=h_t$ で，$h_t$ は条件付き分散そのもの
+- **確率的ボラティリティ (SV) モデル**：$h_t$ が $\Omega_{t-1}$ に含まれない確率変数（独自のショック）を含む。$h_t$ を過去のデータから計算できず，推定が難しい
 
 ---
 
@@ -124,16 +124,16 @@ $$
 h_t=\omega+\alpha_1u_{t-1}^2+\alpha_2u_{t-2}^2+\cdots+\alpha_mu_{t-m}^2
 \tag{7.4}
 $$
-とモデル化。$w_t=u_t^2-h_t=u_t^2-E(u_t^2\mid u_{t-1},\dots)$ とすると
+とモデル化。$w_t:=u_t^2-h_t=u_t^2-E[u_t^2\mid u_{t-1},\dots]$ とすると
 $$
 u_t^2=\omega+\alpha_1u_{t-1}^2+\cdots+\alpha_mu_{t-m}^2+w_t
 $$
-⇒ ARCH($m$) は **$u_t^2$ を AR($m$) でモデル化**したものと見なせる。
+$w_t$ は過去から予測できない誤差なので，ARCH($m$) は **$u_t^2$ を AR($m$) でモデル化**したものと見なせる。
 
 - $h_t$ は $h_1$ から逐次計算。$u^2$ の初期値には $y_t-\mu_t$ の標本分散を使うことが多い
-- $h_t>0$ のため，制約 $\omega>0,\ \alpha_j\ge0$ を課すのが普通
+- $h_t$ は分散なので正でなければならない。そのため，制約 $\omega>0,\ \alpha_j\ge0$ を課すのが普通
 
-**【補足】** $w_t$ は $E(w_t\mid\Omega_{t-1})=0$ を満たすマルチンゲール差分だが，分散 $E(w_t^2)=2E(h_t^2)$ は $u_t$ の4次モーメントに依存する（iid ではない）。AR として扱うには4次モーメントの存在が必要。
+**【補足】** $w_t$ は $E[w_t\mid\Omega_{t-1}]=0$ を満たすマルチンゲール差分だが，分散 $E[w_t^2]=2E[h_t^2]$ は $u_t$ の4次モーメントに依存する（iid ではない）。AR として扱うには4次モーメントの存在が必要。
 
 ---
 
@@ -145,7 +145,7 @@ $$
 $$
 と同値。このとき AR 過程の期待値の公式 (2.10) より
 $$
-E(u_t^2)=\frac{\omega}{1-\alpha_1-\cdots-\alpha_m}
+E[u_t^2]=\frac{\omega}{1-\alpha_1-\cdots-\alpha_m}
 $$
 
 **4次モーメント**：存在にはさらに条件が必要。ARCH(1) では $\alpha_1^2<1/3$（次スライドで導出）。
@@ -156,14 +156,14 @@ $$
 
 # 【補足】ARCH(1) の4次モーメントと尖度
 
-$u_t=\sqrt{h_t}v_t$，$h_t=\omega+\alpha u_{t-1}^2$，$\mu_2=E(u_t^2)=\omega/(1-\alpha)$ とする。$E(v_t^4)=3$ より
+$u_t=\sqrt{h_t}v_t$，$h_t=\omega+\alpha u_{t-1}^2$，$\mu_2:=E[u_t^2]=\omega/(1-\alpha)$ とする。$E[v_t^4]=3$ より
 $$
-E(u_t^4)=3E(h_t^2)=3\left(\omega^2+2\omega\alpha\mu_2+\alpha^2E(u_{t-1}^4)\right)
+E[u_t^4]=3E[h_t^2]=3\left(\omega^2+2\omega\alpha\mu_2+\alpha^2E[u_{t-1}^4]\right)
 $$
-定常性 $E(u_t^4)=E(u_{t-1}^4)$ を使って解くと
+定常性 $E[u_t^4]=E[u_{t-1}^4]$ を使って解くと
 $$
-E(u_t^4)=\frac{3\omega^2(1+\alpha)}{(1-\alpha)(1-3\alpha^2)}\quad(3\alpha^2<1),\qquad
-\kappa=\frac{E(u_t^4)}{\mu_2^2}=3\,\frac{1-\alpha^2}{1-3\alpha^2}>3
+E[u_t^4]=\frac{3\omega^2(1+\alpha)}{(1-\alpha)(1-3\alpha^2)}\quad(3\alpha^2<1),\qquad
+\kappa:=\frac{E[u_t^4]}{\mu_2^2}=3\,\frac{1-\alpha^2}{1-3\alpha^2}>3
 $$
 - $v_t$ が正規分布でも，$u_t$ の**条件なし分布はファットテイル**（尖度 $>3$）
 - $3\alpha^2\ge1$（$\alpha\ge0.577$）では4次モーメントが存在しない
@@ -173,9 +173,9 @@ $$
 
 # ARCH(1) の例：区間予測と1%分位点
 
-$y_t=u_t=\sqrt{h_t}v_t$，$h_t=0.5+0.5u_{t-1}^2$ とすると $E(y_t)=0$，$E(y_t^2)=0.5/(1-0.5)=1$。$y_{t+1}\mid\Omega_t\sim N(0,\ 0.5+0.5y_t^2)$ で，条件付き分散は1期先予測の MSE なので，95%区間予測は $\pm1.96\sqrt{0.5+0.5y_t^2}$，1%分位点は $-2.33\sqrt{0.5+0.5y_t^2}$：
+$y_t=u_t=\sqrt{h_t}v_t$，$h_t=0.5+0.5u_{t-1}^2$ とすると $E[y_t]=0$，$E[y_t^2]=0.5/(1-0.5)=1$。$y_{t+1}\mid\Omega_t\sim N(0,\ 0.5+0.5y_t^2)$ で，条件付き分散は1期先予測の MSE なので，95%区間予測は $\pm1.96\sqrt{0.5+0.5y_t^2}$，1%分位点は $-2.33\sqrt{0.5+0.5y_t^2}$：
 
-| $y_t$ | $\mathrm{Var}(y_{t+1}\mid\Omega_t)$ | 95%区間予測 | 1%分位点 |
+| $y_t$ | $\mathrm{Var}[y_{t+1}\mid\Omega_t]$ | 95%区間予測 | 1%分位点 |
 |:-:|:-:|:-:|:-:|
 | 情報なし | 1 | $(-1.96,\ 1.96)$ | $-2.33$ |
 | $0$ | 0.5 | $(-1.39,\ 1.39)$ | $-1.65$ |
@@ -188,7 +188,7 @@ $y_t=u_t=\sqrt{h_t}v_t$，$h_t=0.5+0.5u_{t-1}^2$ とすると $E(y_t)=0$，$E(y_
 
 # ARCH(1)：$\alpha_1$ とボラティリティクラスタリング
 
-$h_t=1-\alpha_1+\alpha_1u_{t-1}^2$（$E(u_t^2)=1$ にそろえた (7.5)）から発生させたデータ（教科書の図7.2 の再現）：
+$h_t=1-\alpha_1+\alpha_1u_{t-1}^2$（$E[u_t^2]=1$ にそろえた (7.5)）から発生させたデータ：
 
 <img src="assets/ts7-1-arch-sim.svg" width="740" />
 
@@ -198,14 +198,14 @@ $\alpha_1$ が大きいほど持続性が強く，クラスタリングが顕著
 
 # 7.2.2 GARCH モデル
 
-ボラティリティは長期にわたって大きな正の自己相関をもつ ⇒ ARCH では次数が大きくなり，解釈や推定精度に問題が出る。
+ボラティリティは長期にわたって正の自己相関をもつ。これを ARCH で表すには多くの過去の $u^2$ が必要になり，パラメータが増えて推定精度が下がる。そこで，過去の情報をまとめてもつ $h_{t-1}$ を式に加える。
 
 **GARCH($r,m$) モデル**（Bollerslev, 1986）：
 $$
 h_t=\omega+\beta_1h_{t-1}+\cdots+\beta_rh_{t-r}+\alpha_1u_{t-1}^2+\cdots+\alpha_mu_{t-m}^2
 \tag{7.6}
 $$
-- 前期のショックの大きさだけでなく，**前期の条件付き分散**も今期に影響 ⇒ 少ないパラメータで長期の自己相関を記述
+- $h_{t-1}$ はそれ以前のすべてのショックの影響を含むので，**前期の条件付き分散**を加えるだけで，少ないパラメータで長期の自己相関を記述できる
 - $h$ と $u^2$ の両方の初期値が必要（$y_t-\mu_t$ の標本分散を使うことが多い）
 - $h_t>0$ のため $\omega>0,\ \alpha_j\ge0,\ \beta_j\ge0$ を仮定することが多い
 
@@ -213,7 +213,7 @@ $$
 
 # GARCH と ARMA の関係
 
-$w_t=u_t^2-h_t$ を (7.6) に代入（$h_{t-j}=u_{t-j}^2-w_{t-j}$）すると，$p=\max\{r,m\}$ として
+ARCH が $u_t^2$ の AR だったように，GARCH も $u_t^2$ の式に直すと性質が分かりやすい。$w_t=u_t^2-h_t$ を使い，(7.6) に $h_{t-j}=u_{t-j}^2-w_{t-j}$ を代入すると，$p:=\max\{r,m\}$ として
 $$
 \begin{aligned}
 u_t^2=\omega&+(\alpha_1+\beta_1)u_{t-1}^2+\cdots+(\alpha_p+\beta_p)u_{t-p}^2\\
@@ -237,19 +237,23 @@ $$
 
 # GARCH(1,1) の性質
 
-(7.7) より AR 係数は $\alpha+\beta$ ⇒ **定常条件 $\alpha+\beta<1$**。$\alpha+\beta$ が大きいほど分散の持続性が大きい。
+(7.7) より AR 係数は $\alpha+\beta$ ⇒ **定常条件 $\alpha+\beta<1$**。$\alpha+\beta$ が1に近いほど，一度高くなった分散が元に戻るまでに時間がかかる（持続性が大きい）。
 $$
-E(u_t^2)=\sigma^2=\frac{\omega}{1-\alpha-\beta}
+E[u_t^2]=\sigma^2=\frac{\omega}{1-\alpha-\beta}
 $$
-- $\alpha+\beta=1$：条件付き分散が恒久的な持続性をもつ **IGARCH モデル**（Engle and Bollerslev, 1986）。教科書 p.156 の「IGRACH」は誤植
+- $\alpha+\beta=1$：条件付き分散が恒久的な持続性をもつ **IGARCH モデル**（Engle and Bollerslev, 1986）
 
-**【補足】ARCH($\infty$) 表現と多期先予測**：(7.8) を逐次代入すると
+---
+
+# 【補足】GARCH(1,1) の ARCH($\infty$) 表現と多期先予測
+
+(7.8) の $h_{t-1}$ に1期前の式を代入し，これを繰り返すと
 $$
 h_t=\frac{\omega}{1-\beta}+\alpha\sum_{j=1}^\infty\beta^{j-1}u_{t-j}^2
 $$
-で，過去のショックの影響が幾何的に減衰する。また $E(u_{t+k}^2\mid\Omega_t)=\omega+(\alpha+\beta)E(u_{t+k-1}^2\mid\Omega_t)$ より
+で，過去のショックの影響が幾何的に減衰する。また $E[u_{t+k}^2\mid\Omega_t]=\omega+(\alpha+\beta)E[u_{t+k-1}^2\mid\Omega_t]$ より
 $$
-E(h_{t+k}\mid\Omega_t)=\sigma^2+(\alpha+\beta)^{k-1}(h_{t+1}-\sigma^2)
+E[h_{t+k}\mid\Omega_t]=\sigma^2+(\alpha+\beta)^{k-1}(h_{t+1}-\sigma^2)
 $$
 ⇒ 予測は速度 $\alpha+\beta$ で条件なし分散 $\sigma^2$ に戻る（IGARCH では戻らない）。
 
@@ -257,9 +261,9 @@ $$
 
 # 【補足】GARCH(1,1) の4次モーメント
 
-ARCH(1) と同様に $E(u_t^4)=3E(h_t^2)$ を使う。$h_t=\omega+(\beta+\alpha v_{t-1}^2)h_{t-1}$ と書けるので
+ARCH(1) と同様に $E[u_t^4]=3E[h_t^2]$ を使う。$h_t=\omega+(\beta+\alpha v_{t-1}^2)h_{t-1}$ と書けるので
 $$
-E(h_t^2)=\omega^2+2\omega(\alpha+\beta)\sigma^2+\left(\beta^2+2\alpha\beta+3\alpha^2\right)E(h_{t-1}^2)
+E[h_t^2]=\omega^2+2\omega(\alpha+\beta)\sigma^2+\left(\beta^2+2\alpha\beta+3\alpha^2\right)E[h_{t-1}^2]
 $$
 よって4次モーメントが存在する条件と尖度は
 $$
@@ -275,10 +279,10 @@ $$
 # GARCH 効果の確認
 
 $$
-h_t=0.1+0.6h_{t-1}+0.3u_{t-1}^2,\qquad E(u_t^2)=\frac{0.1}{1-0.3-0.6}=1
+h_t=0.1+0.6h_{t-1}+0.3u_{t-1}^2,\qquad E[u_t^2]=\frac{0.1}{1-0.3-0.6}=1
 \tag{7.9}
 $$
-平均的な $h_t$ は1。様々な $h_{t-1},u_{t-1}$ に対する $h_t$（教科書の表7.1）：
+平均的な $h_t$ は1。様々な $h_{t-1},u_{t-1}$ に対する $h_t$（表7.1）：
 
 | $h_{t-1}\backslash u_{t-1}$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
 |:-:|:-:|:-:|:-:|:-:|:-:|
@@ -296,7 +300,7 @@ $$
 
 多くの株式市場では**負のショックのほうが大きな影響**をもつ：**レバレッジ効果**
 
-- 株価下落 → 企業のレバレッジ上昇 → 株式がより危険な資産に。投資家が負のショックに反応しやすいという心理的要因も
+- 株価が下がると，企業の自己資本に対する負債の比率（レバレッジ）が上がり，株式がより危険な資産になるため。投資家が損失に敏感に反応するという心理的な要因も考えられる
 
 **GJR モデル**（Glosten, Jagannathan and Runkle, 1993）：
 $$
@@ -308,7 +312,7 @@ $I_{t-1}$：$u_{t-1}<0$ なら1，$u_{t-1}\ge0$ なら0。
 - 正のショックの影響は $\alpha$，負のショックの影響は $\alpha+\gamma$ ⇒ $\gamma>0$ で負のショックの影響が大きい
 - $h_t>0$ の十分条件：$\omega>0,\ \alpha\ge0,\ \beta\ge0,\ \alpha+\gamma\ge0$
 
-**【補足】** $v_t$ が対称分布なら $E(I_{t-1}u_{t-1}^2\mid\Omega_{t-2})=h_{t-1}/2$ なので，定常条件は $\alpha+\beta+\gamma/2<1$，$E(u_t^2)=\omega/(1-\alpha-\beta-\gamma/2)$。
+**【補足】** $v_t$ が対称分布なら $E[I_{t-1}u_{t-1}^2\mid\Omega_{t-2}]=h_{t-1}/2$ なので，定常条件は $\alpha+\beta+\gamma/2<1$，$E[u_t^2]=\omega/(1-\alpha-\beta-\gamma/2)$。
 
 ---
 
@@ -345,7 +349,7 @@ $$
 
 </div>
 
-**解答**：ショックは $y_t$ ではなく $u_t=y_t-E(y_t\mid\Omega_{t-1})=y_t-(0.4+0.5\times1.2)=y_t-1$。
+**解答**：ショックは $y_t$ ではなく $u_t=y_t-E[y_t\mid\Omega_{t-1}]=y_t-(0.4+0.5\times1.2)=y_t-1$。
 $$
 \hat y_{t+1\mid t}=0.4+0.5y_t,\qquad h_{t+1}=1.0+0.3u_t^2+0.2u_t^2I(u_t<0)
 $$
@@ -371,15 +375,15 @@ $$
 
 **EGARCH(1,1) モデル**（Nelson, 1991）：
 $$
-\log h_t=\omega+\beta\log h_{t-1}+\gamma v_{t-1}+\delta\left(\lvert v_{t-1}\rvert-E\lvert v_{t-1}\rvert\right)
+\log h_t=\omega+\beta\log h_{t-1}+\gamma v_{t-1}+\delta\left(\lvert v_{t-1}\rvert-E[\lvert v_{t-1}\rvert]\right)
 \tag{7.12}
 $$
-- $h_t$ の**対数**をモデル化 ⇒ 必ず $h_t>0$ で，パラメータに制約が不要
-- ショックとして $u_{t-1}$ ではなく $v_{t-1}$ を使い，2乗ではなく**絶対値**の形
+- $h_t$ の**対数**をモデル化する。右辺が負になっても $h_t=\exp(\cdot)$ は必ず正なので，パラメータに符号の制約が不要
+- ショックとして $u_{t-1}$ ではなく，標準偏差で割って大きさをそろえた $v_{t-1}$ を使い，2乗ではなく**絶対値**の形で入れる
 - $\delta>0$：大きなショックが分散を増大させる（GARCH と同じ）
 - $\gamma$ がレバレッジ効果のパラメータ。$\gamma<0$ なら負のショックの影響が大きい
 
-**【補足】** $v_{t-1}\sim N(0,1)$ なら $E\lvert v_{t-1}\rvert=\sqrt{2/\pi}\approx0.798$。$\log h_t$ に対する $v_{t-1}$ の傾きは
+**【補足】** $v_{t-1}\sim N(0,1)$ なら $E[\lvert v_{t-1}\rvert]=\sqrt{2/\pi}\approx0.798$。$\log h_t$ に対する $v_{t-1}$ の傾きは
 $$
 v_{t-1}>0:\ \gamma+\delta,\qquad v_{t-1}<0:\ \gamma-\delta\ \ (\text{影響の大きさは }\delta-\gamma)
 $$
@@ -416,7 +420,7 @@ $$
 
 # 7.3.1 GARCH モデルの推定
 
-ほとんどの場合（条件付き）最尤法。同時密度を条件付き密度に分解した (2.34) で尤度を計算するので，問題は $f_{Y_t\mid\Omega_{t-1}}(y_t\mid\Omega_{t-1};\boldsymbol\theta)$ の形。
+$h_t$ は観測できず，OLS をそのまま使えないので，ほとんどの場合（条件付き）最尤法を用いる。尤度は (2.34) のように条件付き密度の積なので，$f_{Y_t\mid\Omega_{t-1}}(y_t\mid\Omega_{t-1};\boldsymbol\theta)$ が分かれば計算できる。
 
 **正規分布**：$v_t\sim\mathrm{iid}\,N(0,1)$ なら $y_t\mid\Omega_{t-1}\sim N(\mu_t,h_t)$ で
 $$
@@ -430,18 +434,18 @@ $h_t$ は $\boldsymbol\theta$ と過去のデータから逐次的に計算で�
 
 # ファットテイルな誤差分布
 
-正規誤差でも GARCH 効果で条件なし分布はファットテイルになるが，それでも不十分な場合が多い ⇒ $v_t$ に $t$ 分布や GED を使う。
+正規誤差でも，分散が変動するので条件なし分布の裾は厚くなる（**ファットテイル**）。しかし実際の収益率の裾はさらに厚いことが多いので，$v_t$ 自体にも裾の厚い $t$ 分布や GED（一般化誤差分布）を使う。
 
 **$t$ 分布**：$t(\nu)$ の分散は $\nu/(\nu-2)$ なので，$\sqrt\nu\,v_t/\sqrt{\nu-2}\sim\mathrm{iid}\,t(\nu)$ と基準化（$y_t$ の条件付き分散が $h_t$ に等しくなる）：
 $$
 f=\frac{\Gamma[(\nu+1)/2]}{\pi^{1/2}\Gamma(\nu/2)}(\nu-2)^{-1/2}h_t^{-1/2}\left[1+\frac{(y_t-\mu_t)^2}{h_t(\nu-2)}\right]^{-(\nu+1)/2}
 $$
 
-**GED**：$v_t\sim\mathrm{GED}(\nu)$ のとき（教科書は左辺を $f$ と書いているが，正しくは**対数密度** $\log f$）
+**GED**：$v_t\sim\mathrm{GED}(\nu)$ のときの**対数密度**は
 $$
 \log f=\log\frac{\nu}{\lambda}-(1+\nu^{-1})\log2-\log\Gamma(1/\nu)-\frac12\left\lvert\frac{y_t-\mu_t}{\lambda\sqrt{h_t}}\right\rvert^\nu-\frac12\log h_t
 $$
-$\lambda=\{2^{-2/\nu}\Gamma(1/\nu)/\Gamma(3/\nu)\}^{1/2}$。$t(\infty)$ と GED(2) が標準正規分布に一致（GED は $\nu<2$ でファットテイル）。
+$\lambda:=\{2^{-2/\nu}\Gamma(1/\nu)/\Gamma(3/\nu)\}^{1/2}$。$t(\infty)$ と GED(2) が標準正規分布に一致（GED は $\nu<2$ でファットテイル）。
 
 ---
 
@@ -454,10 +458,10 @@ $\lambda=\{2^{-2/\nu}\Gamma(1/\nu)/\Gamma(3/\nu)\}^{1/2}$。$t(\infty)$ と GED(
 - 慣例として使われることも多いが，予測精度の比較や診断で補足するのがよい
 
 **診断**：真の GARCH モデルでは $v_t$ は iid ⇒ $v_t$ と $v_t^2$ は自己相関をもたない。
-標準化残差 $\hat v_t=\hat u_t/\sqrt{\hat h_t}$ と $\hat v_t^2$ の自己相関を 1.3 節の方法（Ljung–Box 検定）で検定する。
+標準化残差 $\hat v_t:=\hat u_t/\sqrt{\hat h_t}$ と $\hat v_t^2$ の自己相関を 1.3 節の方法（Ljung–Box 検定）で検定する。
 
-- 推定値を使った検定なので，ARMA の診断と同様の修正（自由度の調整）が必要
-- $\hat v_t^2$ に自己相関が残れば，条件付き分散のモデルを修正する
+- 推定したモデルの残差は真の $v_t$ より自己相関が小さめに出るので，ARMA の診断と同様に検定の自由度を調整する
+- $\hat v_t^2$ に自己相関が残れば，分散の変動を捉えきれていないので，次数を増やすなどして $h_t$ のモデルを修正する
 
 ---
 
@@ -469,7 +473,7 @@ $$
 $$
 を回帰し，$TR^2\xrightarrow{L}\chi^2(q)$ で $H_0:c_1=\cdots=c_q=0$ を検定。
 
-**符号バイアス検定**（Engle and Ng, 1993）：非対称性を取り込めているかの検定。$S_{t-1}=I(\hat v_{t-1}<0)$ として
+**符号バイアス検定**（Engle and Ng, 1993）：非対称性を取り込めているかの検定。$S_{t-1}:=I(\hat v_{t-1}<0)$ として
 $$
 \hat v_t^2=b_0+b_1S_{t-1}+b_2S_{t-1}\hat v_{t-1}+b_3(1-S_{t-1})\hat v_{t-1}+e_t
 $$
@@ -501,7 +505,7 @@ $$
 <img src="assets/ts7-2-acf.svg" width="900" />
 
 - (1) $y_t$ の自己相関は小さい（$\hat\rho_1=-0.107$ のみ目立つ）。Ljung–Box の $Q(10)$ は棄却されるが，ほぼ1次の負の自己相関による
-- (2) $y_t^2$ には $0.13$〜$0.16$ 程度の正の自己相関が長く続き，$Q(10)$ の P 値は $10^{-130}$ ⇒ **強い ARCH 効果**。教科書の図7.1 と同じパターン
+- (2) $y_t^2$ には $0.13$〜$0.16$ 程度の正の自己相関が長く続き，$Q(10)$ の P 値は $10^{-130}$ ⇒ **強い ARCH 効果**。日英米の MSCI 日次収益率と同じパターン
 
 ---
 
@@ -537,7 +541,7 @@ $$
 
 # 7.4 多変量 GARCH モデル
 
-$n$ 変量 GARCH モデルは一般に
+複数の資産を同時に扱うには，各資産の分散だけでなく，資産間の共分散の変動もモデル化する必要がある。$n$ 変量 GARCH モデルは一般に
 $$
 \mathbf y_t=\boldsymbol\mu_t+\mathbf u_t=\boldsymbol\mu_t+\mathbf H_t^{1/2}\mathbf v_t,\qquad \mathbf v_t\sim\mathrm{iid}\,N(\mathbf 0,\mathbf I_n)
 \tag{7.13}
@@ -547,7 +551,7 @@ $$
 
 $\mathbf H_t$ を $\Omega_{t-1}$ に含まれる変数でモデル化すると
 $$
-E[(\mathbf y_t-\boldsymbol\mu_t)(\mathbf y_t-\boldsymbol\mu_t)'\mid\Omega_{t-1}]=E(\mathbf u_t\mathbf u_t'\mid\Omega_{t-1})=\mathbf H_t
+E[(\mathbf y_t-\boldsymbol\mu_t)(\mathbf y_t-\boldsymbol\mu_t)'\mid\Omega_{t-1}]=E[\mathbf u_t\mathbf u_t'\mid\Omega_{t-1}]=\mathbf H_t
 $$
 ⇒ $\mathbf H_t$ は条件付き分散共分散行列。独立な成分は $n(n+1)/2$ 個。
 
@@ -562,7 +566,7 @@ $$
 \mathrm{vech}(\mathbf H_t)=\mathbf c+\mathbf B\,\mathrm{vech}(\mathbf H_{t-1})+\mathbf A\,\mathrm{vech}(\mathbf u_{t-1}\mathbf u_{t-1}')
 \tag{7.14}
 $$
-vech は下三角部分を列ごとに並べる作用素：$3\times3$ なら $\mathrm{vech}(\mathbf H)=(h_{11},h_{21},h_{31},h_{22},h_{32},h_{33})'$。
+vech は下三角部分を列ごとに並べる作用素：$3\times3$ なら $\mathrm{vech}(\mathbf H):=(h_{11},h_{21},h_{31},h_{22},h_{32},h_{33})'$。
 $\mathbf c$ は $n(n+1)/2\times1$，$\mathbf A,\mathbf B$ は $n(n+1)/2\times n(n+1)/2$ ⇒ $n=3$ でも78個。
 
 **DVEC モデル**：$\mathbf A,\mathbf B$ を対角行列に限定し，各成分に1変量 GARCH を当てはめる：
@@ -571,7 +575,7 @@ h_{ij,t}=c_{ij}+b_{ij}h_{ij,t-1}+a_{ij}u_{i,t-1}u_{j,t-1},\qquad
 \mathbf H_t=\mathbf C+\mathbf B\odot\mathbf H_{t-1}+\mathbf A\odot(\mathbf u_{t-1}\mathbf u_{t-1}')
 \tag{7.15}
 $$
-$\odot$：アダマール積。$\mathbf C$ が正定値，$\mathbf A,\mathbf B$ が半正定値なら $\mathbf H_t$ は正定値。$n=3$ で18個に減るが，**条件付き分散間の相互依存関係がなくなる**。
+$\odot$：アダマール積。$\mathbf C$ が正定値，$\mathbf A,\mathbf B$ が半正定値なら $\mathbf H_t$ は正定値。$n=3$ で18個に減るが，ある資産のショックが**他の資産の分散に与える影響は表せなくなる**。
 
 ---
 
@@ -586,14 +590,14 @@ $\mathbf A,\mathbf B$：$n\times n$，$\mathbf C$：対称。$\mathbf C$ が正�
 
 **CCC モデル**（Bollerslev, 1990）：**条件付き相関が一定**と仮定。対角成分を1変量 GARCH でモデル化し
 $$
-\mathbf D_t=\mathrm{diag}(h_{11,t},\dots,h_{nn,t})^{1/2}
+\mathbf D_t:=\mathrm{diag}(h_{11,t},\dots,h_{nn,t})^{1/2}
 \tag{7.17}
 $$
 $$
 h_{ij,t}=\rho_{ij}\sqrt{h_{ii,t}h_{jj,t}},\qquad \mathbf H_t=\mathbf D_t\mathbf R\mathbf D_t
 \tag{7.18}
 $$
-$n=3$ で12個と非常に倹約的。$\mathbf R$ が正定値なら $\mathbf H_t$ も正定値。
+$n=3$ で12個と少ないパラメータで済む。$\mathbf R$ が正定値なら $\mathbf H_t$ も正定値。
 
 ---
 
@@ -605,7 +609,7 @@ $n=3$ で12個と非常に倹約的。$\mathbf R$ が正定値なら $\mathbf H_
 
 </div>
 
-**解答**：$N=n(n+1)/2$ とおく（すべて (1,1) 次，CCC・DCC の各成分は GARCH(1,1)）。
+**解答**：$N:=n(n+1)/2$ とおく（すべて (1,1) 次，CCC・DCC の各成分は GARCH(1,1)）。
 
 | モデル | 内訳 | パラメータ数 | $n=3$ | $n=10$ |
 |:--|:--|:--|:-:|:-:|
@@ -634,7 +638,7 @@ $$
 - (1) DVEC：(7.15) で $\mathbf H_t$ を逐次計算し，$\boldsymbol\mu$ と $\mathbf A,\mathbf B,\mathbf C$ の 21 個を同時に最大化
 - (2) DBEKK：(7.16) で $\mathbf A=\mathrm{diag}(a_i),\mathbf B=\mathrm{diag}(b_i)$ とすると $h_{ij,t}=c_{ij}+b_ib_jh_{ij,t-1}+a_ia_ju_{i,t-1}u_{j,t-1}$。$3+6+3+3=15$ 個
 - (3) CCC：$\log\lvert\mathbf H_t\rvert=2\log\lvert\mathbf D_t\rvert+\log\lvert\mathbf R\rvert$ より尤度が分解できるので，**2段階推定**が可能
-  1. 各国に1変量 GARCH(1,1) を推定し，標準化残差 $\boldsymbol\varepsilon_t=\mathbf D_t^{-1}\mathbf u_t$ を作る
+  1. 各国に1変量 GARCH(1,1) を推定し，標準化残差 $\boldsymbol\varepsilon_t:=\mathbf D_t^{-1}\mathbf u_t$ を作る
   2. $\hat{\mathbf R}$ = $\boldsymbol\varepsilon_t$ の標本相関行列
 
 ---
@@ -655,11 +659,11 @@ $$
 
 # 7.5 相関変動モデル
 
-多変量モデルの主な目的は変数間の**動学的関係**の分析で，重要な役割を果たすのは**相関係数**。
+多変量モデルの主な目的は，変数間の関係が時間とともにどう変わるかを調べることである。関係の強さは**相関係数**で測ることが多い。
 
-- CCC 以外の多変量 GARCH は，分散・共分散のモデルから**間接的に**相関が変化する
-- ⇒ ショックが相関に与える影響の分析や，相関に関する検定が難しい
-- 条件付き相関を**直接**モデル化すれば，パラメータが相関の変動を直接決めるので，自然な形で動学的関係を分析できる
+- CCC 以外の多変量 GARCH では，分散と共分散を別々にモデル化し，相関はその比として**間接的に**決まる
+- そのため，「ショックで相関がどれだけ上がるか」「相関は一定か」といった問いに対応するパラメータがなく，分析や検定が難しい
+- 条件付き相関を**直接**モデル化すれば，相関の変動を決めるパラメータを推定し，検定できる
 
 本節では，相関係数や，より一般に**コピュラのパラメータ**の変動を直接モデル化したモデルを紹介する。
 
@@ -667,7 +671,7 @@ $$
 
 # 7.5.1 DCC モデル
 
-CCC の相関行列 $\mathbf R$ に時変性を許す：
+CCC では相関行列 $\mathbf R$ が一定だった。これを時点ごとに変わる $\mathbf R_t$ に置き換える：
 $$
 \mathbf H_t=\mathbf D_t\mathbf R_t\mathbf D_t
 \tag{7.19}
@@ -681,7 +685,7 @@ $$
 \mathbf Q_t=(1-a-b)\bar{\mathbf Q}+b\mathbf Q_{t-1}+a\boldsymbol\varepsilon_{t-1}\boldsymbol\varepsilon_{t-1}'
 \tag{7.21}
 $$
-- $\boldsymbol\varepsilon_t=\mathbf D_t^{-1}\mathbf u_t$：標準化残差，$\bar{\mathbf Q}$：$\boldsymbol\varepsilon_t$ の条件なし相関行列
+- $\boldsymbol\varepsilon_t:=\mathbf D_t^{-1}\mathbf u_t$：標準化残差，$\bar{\mathbf Q}$：$\boldsymbol\varepsilon_t$ の条件なし相関行列
 - $a\ge0,\ b\ge0,\ a+b<1$ なら $\mathbf Q_t$ は正定値 ⇒ $\mathbf R_t$ は相関行列
 - (7.20) は $\mathbf Q_t$ の対角成分を1にそろえる基準化（$q_{ij,t}/\sqrt{q_{ii,t}q_{jj,t}}$）
 
@@ -697,7 +701,7 @@ $$
 $$
 $\boldsymbol\Psi_{t-1}$ の $(i,j)$ 成分は，過去 $M$ 個の標準化残差の標本相関：
 $$
-\psi_{ij,t-1}=\frac{\sum_{m=1}^M\varepsilon_{i,t-m}\varepsilon_{j,t-m}}{\sqrt{\left(\sum_{m=1}^M\varepsilon_{i,t-m}^2\right)\left(\sum_{m=1}^M\varepsilon_{j,t-m}^2\right)}}
+\psi_{ij,t-1}:=\frac{\sum_{m=1}^M\varepsilon_{i,t-m}\varepsilon_{j,t-m}}{\sqrt{\left(\sum_{m=1}^M\varepsilon_{i,t-m}^2\right)\left(\sum_{m=1}^M\varepsilon_{j,t-m}^2\right)}}
 $$
 - $\boldsymbol\Psi_{t-1}$ が相関行列になるには $M\ge n$ が必要（Tse and Tsui は $M=n$）
 - $\mathbf R_t$ が相関行列になるよう $a\ge0,\ b\ge0,\ a+b<1$ を仮定することが多い
@@ -709,11 +713,11 @@ $$
 
 DCC では依存構造がすべて**相関**を通じて変化する。しかし相関は依存関係の指標として完全ではない（Embrechts et al., 2002）：
 
-1. 相関は**線形**依存の程度を測る指標で，非線形な依存関係を捉えられない（クロスモーメント $E(XY)$ による依存しか見ていない）
+1. 相関は**線形**依存の程度を測る指標で，非線形な依存関係を捉えられない（クロスモーメント $E[XY]$ による依存しか見ていない）
 2. 相関は**対称**な依存関係しか記述できない：両市場で株価が下がるときと上がるときの依存関係が同一と仮定してしまう
    - 金融市場では，レバレッジ効果や心理的影響から**負のショックの依存関係のほうが強い**ことも十分考えられる
 
-⇒ 相関より一般的な依存構造を分析する研究で中心的な役割を果たすのが**コピュラ**（Joe, 1997；Nelsen, 2006）。
+そこで，相関だけでは表せない依存関係も扱うために，**コピュラ**（Joe, 1997；Nelsen, 2006）を用いる。
 
 ---
 
@@ -733,7 +737,7 @@ $$
 と**一意に**書ける（$F_i$：$X_i$ の周辺分布）。逆に，任意の連続周辺分布と任意のコピュラから (7.23) で作った $F$ は必ず同時分布関数になる。
 
 - 同時分布 = 周辺分布（各変数の動き）+ コピュラ（**依存構造**）に分割できる
-- **【補足】** $U_i=F_i(X_i)\sim U(0,1)$（確率積分変換）なので，$C$ は $(U_1,\dots,U_n)$ の同時分布。$X_i$ を単調増加変換しても $C$ は変わらない ⇒ コピュラは周辺分布に依存しない依存構造の指標
+- **【補足】** $U_i:=F_i(X_i)\sim U(0,1)$（確率積分変換）なので，$C$ は $(U_1,\dots,U_n)$ の同時分布。$X_i$ を単調増加変換しても $C$ は変わらない ⇒ コピュラは周辺分布に依存しない依存構造の指標
 
 ---
 
@@ -747,7 +751,7 @@ $$
 \mathbf y_t=\boldsymbol\mu_t+\mathbf u_t=\boldsymbol\mu_t+\mathbf D_t\boldsymbol\varepsilon_t,\qquad \boldsymbol\varepsilon_t\sim\mathrm{iid}\,C(F_1,F_2)
 \tag{7.24}
 $$
-- 標準化残差 $\boldsymbol\varepsilon_t=\mathbf D_t^{-1}\mathbf u_t$ の同時分布をコピュラでモデル化し，コピュラのパラメータを GARCH と同様にモデル化
+- 標準化残差 $\boldsymbol\varepsilon_t:=\mathbf D_t^{-1}\mathbf u_t$ の同時分布をコピュラでモデル化し，コピュラのパラメータを GARCH と同様にモデル化
 - 課題：3変量以上に柔軟に拡張できるコピュラが少ない。**アルキメデス型コピュラ**は $n$ 変量でもパラメータ数が一定（強い制約）。例外は**楕円コピュラ**（パラメータが相関行列）⇒ 一般的なコピュラの分析はほとんどが2変量（Patton, 2009）
 
 ---
@@ -756,11 +760,11 @@ $$
 
 **上側テイル依存係数**：正の極値間の依存関係
 $$
-\tau^U=\lim_{u\uparrow1}P[X>F_X^{-1}(u)\mid Y>F_Y^{-1}(u)]=\lim_{u\uparrow1}\frac{1-2u+C(u,u)}{1-u}
+\tau^U:=\lim_{u\uparrow1}P[X>F_X^{-1}(u)\mid Y>F_Y^{-1}(u)]=\lim_{u\uparrow1}\frac{1-2u+C(u,u)}{1-u}
 $$
 **下側テイル依存係数**：負の極値間の依存関係
 $$
-\tau^L=\lim_{u\downarrow0}P[X<F_X^{-1}(u)\mid Y<F_Y^{-1}(u)]=\lim_{u\downarrow0}\frac{C(u,u)}{u}
+\tau^L:=\lim_{u\downarrow0}P[X<F_X^{-1}(u)\mid Y<F_Y^{-1}(u)]=\lim_{u\downarrow0}\frac{C(u,u)}{u}
 $$
 **【補足】** $P(U>u,V>u)=1-2u+C(u,u)$（包除原理）を $P(V>u)=1-u$ で割ったもの。
 
@@ -775,7 +779,7 @@ $$
 | $t$（$\rho,\nu$） | $2t_{\nu+1}\!\left(-\sqrt{(\nu+1)(1-\rho)/(1+\rho)}\right)$ | 同左 |
 | Clayton（$\theta>0$） | $2^{-1/\theta}$ | 0 |
 
-正規コピュラは相関が高くても**同時暴落の依存がない** ⇒ 金融データには不向きなことが多い（付録の実験4）。
+正規コピュラでは相関が高くても $\tau^L=0$，つまり一方が極端に下落しても，もう一方が極端に下落する確率は0に近づく。市場が**同時に暴落する**ことのある金融データには合わないことが多い（付録の実験4）。
 
 ---
 
@@ -785,15 +789,15 @@ $$
 $$
 C_{JC}(u,v;\tau^U,\tau^L)=1-\left(1-\left\{\left[1-(1-u)^\kappa\right]^{-\gamma}+\left[1-(1-v)^\kappa\right]^{-\gamma}-1\right\}^{-1/\gamma}\right)^{1/\kappa}
 $$
-$\kappa=1/\log_2(2-\tau^U)$，$\gamma=-1/\log_2(\tau^L)$，$\tau^U,\tau^L\in(0,1)$。パラメータがそのまま上側・下側テイル依存係数。
+$\kappa:=1/\log_2(2-\tau^U)$，$\gamma:=-1/\log_2(\tau^L)$，$\tau^U,\tau^L\in(0,1)$。パラメータがそのまま上側・下側テイル依存係数。
 
-> **誤植**：教科書は $\gamma=1/\log_2(\tau^L)$ だが，$\tau^L<1$ では $\log_2\tau^L<0$ となり $\gamma<0$。Clayton 部分の下側テイル依存は $2^{-1/\gamma}$ なので，$2^{-1/\gamma}=\tau^L$ を解くと $\gamma=-1/\log_2\tau^L>0$。同様に上側は $2-2^{1/\kappa}=\tau^U$。
+> **$\gamma$ の符号**：Clayton 部分の下側テイル依存は $2^{-1/\gamma}$ なので，$2^{-1/\gamma}=\tau^L$ を解くと $\gamma=-1/\log_2\tau^L>0$。同様に上側は $2-2^{1/\kappa}=\tau^U$。
 
 - 問題点：$\tau^U=\tau^L$ でも依存構造が非対称になる ⇒ 実データの非対称性かモデルの構造によるものか区別しにくい
 
 ---
 
-# 対称化 JC コピュラと DCD の変動式
+# 対称化 JC コピュラ
 
 **対称化 JC (SJC) コピュラ**（Patton, 2006）：
 $$
@@ -801,7 +805,11 @@ C_{SJC}(u,v;\tau^U,\tau^L)=0.5\left\{C_{JC}(u,v;\tau^U,\tau^L)+C_{JC}(1-u,1-v;\t
 $$
 （$C_{JC}(1-u,1-v;\cdot)+u+v-1$ は JC を180°回転させた**生存コピュラ**で，上下のテイルが入れ替わる。平均をとると $\tau^U=\tau^L$ のとき対称）
 
-DCD の変動式：コピュラパラメータの「標本」にあたるものを作るのが難しい。Patton は
+---
+
+# DCD の変動式
+
+GARCH では $u_{t-1}^2$ が前期の分散の手がかりになったが，テイル依存係数にはそのような手がかりがない。Patton は，2変数の確率積分変換の値がどれだけ近いかを使う式
 $$
 \tau_t^k=\Lambda\left(\omega_k+\beta_k\tau_{t-1}^k+\alpha_k\frac1M\sum_{m=1}^M\left\lvert F_1(\varepsilon_{1,t-m})-F_2(\varepsilon_{2,t-m})\right\rvert\right),\quad k=U,L
 $$
@@ -933,4 +941,4 @@ print(fc.variance.iloc[-1])
 
 # 擬似最尤法の頑健な標準誤差（デフォルト）: cov_type="robust"
 ```
-- `arch` の EGARCH は $\log\sigma_t^2=\omega+\alpha(\lvert e_{t-1}\rvert-\sqrt{2/\pi})+\gamma e_{t-1}+\beta\log\sigma_{t-1}^2$ ⇒ 教科書の $\delta$ が `alpha`
+- `arch` の EGARCH は $\log\sigma_t^2=\omega+\alpha(\lvert e_{t-1}\rvert-\sqrt{2/\pi})+\gamma e_{t-1}+\beta\log\sigma_{t-1}^2$ ⇒ (7.12) の $\delta$ が `alpha`

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="849.6pt" height="345.6pt" viewBox="0 0 849.6 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-22T15:28:55.405026</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 849.6 345.6 
+L 849.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 8.64 161.28 
+L 185.76 161.28 
+Q 191.52 161.28 191.52 155.52 
+L 191.52 103.68 
+Q 191.52 97.92 185.76 97.92 
+L 8.64 97.92 
+Q 2.88 97.92 2.88 103.68 
+L 2.88 155.52 
+Q 2.88 161.28 8.64 161.28 
+z
+" clip-path="url(#p2300176d0c)" style="fill: #2f5597; fill-opacity: 0.094118; stroke: #2f5597; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 226.08 161.28 
+L 403.2 161.28 
+Q 408.96 161.28 408.96 155.52 
+L 408.96 103.68 
+Q 408.96 97.92 403.2 97.92 
+L 226.08 97.92 
+Q 220.32 97.92 220.32 103.68 
+L 220.32 155.52 
+Q 220.32 161.28 226.08 161.28 
+z
+" clip-path="url(#p2300176d0c)" style="fill: #2f5597; fill-opacity: 0.094118; stroke: #2f5597; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 226.08 283.68 
+L 403.2 283.68 
+Q 408.96 283.68 408.96 277.92 
+L 408.96 226.08 
+Q 408.96 220.32 403.2 220.32 
+L 226.08 220.32 
+Q 220.32 220.32 220.32 226.08 
+L 220.32 277.92 
+Q 220.32 283.68 226.08 283.68 
+z
+" clip-path="url(#p2300176d0c)" style="fill: #2f5597; fill-opacity: 0.094118; stroke: #2f5597; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 446.4 67.68 
+L 623.52 67.68 
+Q 629.28 67.68 629.28 61.92 
+L 629.28 10.08 
+Q 629.28 4.32 623.52 4.32 
+L 446.4 4.32 
+Q 440.64 4.32 440.64 10.08 
+L 440.64 61.92 
+Q 440.64 67.68 446.4 67.68 
+z
+" clip-path="url(#p2300176d0c)" style="fill: #2e7d32; fill-opacity: 0.094118; stroke: #2e7d32; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 446.4 157.68 
+L 623.52 157.68 
+Q 629.28 157.68 629.28 151.92 
+L 629.28 100.08 
+Q 629.28 94.32 623.52 94.32 
+L 446.4 94.32 
+Q 440.64 94.32 440.64 100.08 
+L 440.64 151.92 
+Q 440.64 157.68 446.4 157.68 
+z
+" clip-path="url(#p2300176d0c)" style="fill: #8a2b2b; fill-opacity: 0.094118; stroke: #8a2b2b; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 663.84 113.04 
+L 840.96 113.04 
+Q 846.72 113.04 846.72 107.28 
+L 846.72 55.44 
+Q 846.72 49.68 840.96 49.68 
+L 663.84 49.68 
+Q 658.08 49.68 658.08 55.44 
+L 658.08 107.28 
+Q 658.08 113.04 663.84 113.04 
+z
+" clip-path="url(#p2300176d0c)" style="fill: #8a2b2b; fill-opacity: 0.094118; stroke: #8a2b2b; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 446.4 247.68 
+L 623.52 247.68 
+Q 629.28 247.68 629.28 241.92 
+L 629.28 190.08 
+Q 629.28 184.32 623.52 184.32 
+L 446.4 184.32 
+Q 440.64 184.32 440.64 190.08 
+L 440.64 241.92 
+Q 440.64 247.68 446.4 247.68 
+z
+" clip-path="url(#p2300176d0c)" style="fill: #e67e22; fill-opacity: 0.094118; stroke: #e67e22; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 446.4 337.68 
+L 623.52 337.68 
+Q 629.28 337.68 629.28 331.92 
+L 629.28 280.08 
+Q 629.28 274.32 623.52 274.32 
+L 446.4 274.32 
+Q 440.64 274.32 440.64 280.08 
+L 440.64 331.92 
+Q 440.64 337.68 446.4 337.68 
+z
+" clip-path="url(#p2300176d0c)" style="fill: #e67e22; fill-opacity: 0.094118; stroke: #e67e22; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #2f5597; font: 700 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="97.2" y="121.732266" transform="rotate(-0 97.2 121.732266)">第1章 基礎概念</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #222222; font: 12.5px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="97.2" y="146.817109" transform="rotate(-0 97.2 146.817109)">定常性・自己相関</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #2f5597; font: 700 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="314.64" y="121.732266" transform="rotate(-0 314.64 121.732266)">第2章 ARMA 過程</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #222222; font: 12.5px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="314.64" y="146.817109" transform="rotate(-0 314.64 146.817109)">基本となるモデル</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #2f5597; font: 700 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="314.64" y="244.132266" transform="rotate(-0 314.64 244.132266)">第3章 予測</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #222222; font: 12.5px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="314.64" y="269.217109" transform="rotate(-0 314.64 269.217109)">モデルを使って将来を予測</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #2e7d32; font: 700 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="534.96" y="28.132266" transform="rotate(-0 534.96 28.132266)">第4章 VAR モデル</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #222222; font: 12.5px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="534.96" y="53.217109" transform="rotate(-0 534.96 53.217109)">① 1変数 → 複数の変数</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #8a2b2b; font: 700 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="534.96" y="118.132266" transform="rotate(-0 534.96 118.132266)">第5章 単位根過程</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #222222; font: 12.5px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="534.96" y="143.217109" transform="rotate(-0 534.96 143.217109)">② 定常 → 非定常</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #8a2b2b; font: 700 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="752.4" y="73.492266" transform="rotate(-0 752.4 73.492266)">第6章 共和分</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #222222; font: 12.5px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="752.4" y="98.577109" transform="rotate(-0 752.4 98.577109)">非定常な変数どうしの関係</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #e67e22; font: 700 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="534.96" y="208.132266" transform="rotate(-0 534.96 208.132266)">第7章 GARCH モデル</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #222222; font: 12.5px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="534.96" y="233.217109" transform="rotate(-0 534.96 233.217109)">③ 分散が一定 → 変動</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #e67e22; font: 700 15px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="534.96" y="298.132266" transform="rotate(-0 534.96 298.132266)">第8章 状態変化モデル</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #222222; font: 12.5px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="534.96" y="323.217109" transform="rotate(-0 534.96 323.217109)">④ 係数が一定 → 状態で変化</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 193.520391 129.6 
+Q 205.920771 129.6 216.308691 129.6 
+" style="fill: none; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 209.908691 126.4 
+L 216.308691 129.6 
+L 209.908691 132.8 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 314.64 163.279951 
+Q 314.64 190.799059 314.64 216.305706 
+" style="fill: none; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 317.84 209.905706 
+L 314.64 216.305706 
+L 311.44 209.905706 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 409.600986 127.706177 
+Q 424.799854 82.800432 439.353534 39.800922 
+" style="fill: none; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 434.270628 44.837196 
+L 439.353534 39.800922 
+L 440.33281 46.889012 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 410.943867 129.374561 
+Q 424.796867 127.800356 436.650274 126.453378 
+" style="fill: none; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 429.929889 123.996463 
+L 436.650274 126.453378 
+L 430.652511 130.355537 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 409.649326 131.47998 
+Q 424.800879 172.802398 439.259633 212.235363 
+" style="fill: none; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 440.060808 205.12494 
+L 439.259633 212.235363 
+L 434.051999 207.32817 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 409.313364 131.567596 
+Q 424.800059 217.800327 439.931023 302.052286 
+" style="fill: none; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 441.949345 295.187421 
+L 439.931023 302.052286 
+L 435.650124 296.318709 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 630.607148 37.493042 
+Q 643.678719 52.198559 655.413283 65.399944 
+" style="fill: none; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 653.553065 58.49056 
+L 655.413283 65.399944 
+L 648.769645 62.742488 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 630.624727 124.520801 
+Q 643.680393 110.159568 655.382331 97.287436 
+" style="fill: none; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 648.709417 99.870499 
+L 655.382331 97.287436 
+L 653.445033 104.175605 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2300176d0c">
+   <rect x="0" y="0" width="849.6" height="345.6"/>
+  </clipPath>
+ </defs>
+</svg>

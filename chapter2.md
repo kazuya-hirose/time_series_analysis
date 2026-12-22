@@ -64,13 +64,13 @@ style: |
 
 第1章で見たように，経済・ファイナンスデータには自己相関をもつものが多い。1次の自己相関（$y_t$ と $y_{t-1}$ の相関）を例に，モデル化の方法を2つ考える。
 
-**方法1：共通の成分を含める**
+**方法1：共通の成分を含める**（$a,b,c$ は互いに無相関な確率変数）
 $$
 \begin{cases} y_t=a+b\\ y_{t-1}=b+c\end{cases}
 \qquad\Rightarrow\quad \text{共通の成分 } b \text{ を通じて相関が生じる}
 $$
 
-**方法2：$y_t$ のモデルに $y_{t-1}$ を含める**
+**方法2：$y_t$ のモデルに $y_{t-1}$ を含める**（$a$ は係数，$b$ は確率変数）
 $$
 y_t=ay_{t-1}+b
 \qquad\Rightarrow\quad y_t \text{ と } y_{t-1} \text{ が相関をもつのは明らか}
@@ -119,7 +119,7 @@ y_1=1+\varepsilon_1+0.5\varepsilon_0=1-2.1+0.25=-0.85,\qquad
 y_8=1+2.2+0.5\cdot0.8=3.6
 $$
 
-> MA 過程では $y_0$ のような**初期値は不要**だが，$\varepsilon_0$ が必要になる。
+> $y_1$ の計算には1期前の撹乱項 $\varepsilon_0$ が必要になる。一方，$y_t$ の式に $y_{t-1}$ は含まれないので，次項の AR 過程で必要になる $y_0$ は，MA 過程では不要である。
 
 ---
 
@@ -128,7 +128,7 @@ $$
 <img src="assets/ts2-1-ma1-sim.svg" width="1080" />
 
 - すべての場合で，系列は $\mu$ の周りを変動している
-- $\theta_1$ が大きいほど（(f)→(a) の順に）グラフが**滑らか**になる
+- $\theta_1$ が大きいほど（(f)→(a) の順に）隣り合う値が近くなりやすく，グラフが**滑らか**になる
 
 ---
 
@@ -136,13 +136,13 @@ $$
 
 **期待値**：ホワイトノイズの性質 (1.6) より
 $$
-E(y_t)=E(\mu)+E(\varepsilon_t)+\theta_1E(\varepsilon_{t-1})=\mu
+E[y_t]=E[\mu]+E[\varepsilon_t]+\theta_1E[\varepsilon_{t-1}]=\mu
 $$
 
-**分散**：ホワイトノイズの性質 (1.7)（$\mathrm{Cov}(\varepsilon_t,\varepsilon_{t-1})=0$）より
+**分散**：ホワイトノイズの性質 (1.7)（$\mathrm{Cov}[\varepsilon_t,\varepsilon_{t-1}]=0$）より
 $$
 \begin{aligned}
-\gamma_0=\mathrm{Var}(y_t)&=\mathrm{Var}(\varepsilon_t)+\theta_1^2\mathrm{Var}(\varepsilon_{t-1})+2\theta_1\mathrm{Cov}(\varepsilon_t,\varepsilon_{t-1})\\
+\gamma_0=\mathrm{Var}[y_t]&=\mathrm{Var}[\varepsilon_t]+\theta_1^2\mathrm{Var}[\varepsilon_{t-1}]+2\theta_1\mathrm{Cov}[\varepsilon_t,\varepsilon_{t-1}]\\
 &=(1+\theta_1^2)\sigma^2
 \end{aligned}
 $$
@@ -156,8 +156,8 @@ MA(1) 過程の分散は，撹乱項の分散より $\theta_1^2\sigma^2$ だけ*
 **1次自己共分散**：$\varepsilon$ の自己共分散が0であることを使うと
 $$
 \begin{aligned}
-\gamma_1&=\mathrm{Cov}(\mu+\varepsilon_t+\theta_1\varepsilon_{t-1},\ \mu+\varepsilon_{t-1}+\theta_1\varepsilon_{t-2})\\
-&=\underbrace{\mathrm{Cov}(\varepsilon_t,\varepsilon_{t-1})}_{0}+\underbrace{\mathrm{Cov}(\varepsilon_t,\theta_1\varepsilon_{t-2})}_{0}+\theta_1\underbrace{\mathrm{Cov}(\varepsilon_{t-1},\varepsilon_{t-1})}_{\sigma^2}+\underbrace{\mathrm{Cov}(\theta_1\varepsilon_{t-1},\theta_1\varepsilon_{t-2})}_{0}=\theta_1\sigma^2
+\gamma_1&=\mathrm{Cov}[\mu+\varepsilon_t+\theta_1\varepsilon_{t-1},\ \mu+\varepsilon_{t-1}+\theta_1\varepsilon_{t-2}]\\
+&=\underbrace{\mathrm{Cov}[\varepsilon_t,\varepsilon_{t-1}]}_{0}+\underbrace{\mathrm{Cov}[\varepsilon_t,\theta_1\varepsilon_{t-2}]}_{0}+\theta_1\underbrace{\mathrm{Cov}[\varepsilon_{t-1},\varepsilon_{t-1}]}_{\sigma^2}+\underbrace{\mathrm{Cov}[\theta_1\varepsilon_{t-1},\theta_1\varepsilon_{t-2}]}_{0}=\theta_1\sigma^2
 \end{aligned}
 $$
 よって MA(1) 過程の1次自己相関は
@@ -193,7 +193,7 @@ $$
 
 # MA($q$) 過程
 
-MA(1) 過程は1次の自己相関しかモデル化できないが，一般化は容易である。
+$q$ 期前までのホワイトノイズを含めれば，$q$ 次までの自己相関を表せる。
 
 <div class="def">
 
@@ -207,10 +207,10 @@ $$
 
 <div class="thm">
 
-**定理2.1（MA($q$) 過程の性質）**：$\theta_0=1$ とおくと，MA($q$) 過程 (2.3) は
+**定理2.1（MA($q$) 過程の性質）**：$\theta_0:=1$ とおくと，MA($q$) 過程 (2.3) は
 
-1. $E(y_t)=\mu$
-2. $\gamma_0=\mathrm{Var}(y_t)=(1+\theta_1^2+\theta_2^2+\cdots+\theta_q^2)\sigma^2$
+1. $E[y_t]=\mu$
+2. $\gamma_0=\mathrm{Var}[y_t]=(1+\theta_1^2+\theta_2^2+\cdots+\theta_q^2)\sigma^2$
 3. $\gamma_k=(\theta_k+\theta_1\theta_{k+1}+\cdots+\theta_{q-k}\theta_q)\sigma^2\ (1\leqq k\leqq q)$，$\ \gamma_k=0\ (k\geqq q+1)$
 4. MA 過程は**常に定常**である
 5. $\rho_k=\dfrac{\theta_k+\theta_1\theta_{k+1}+\cdots+\theta_{q-k}\theta_q}{1+\theta_1^2+\cdots+\theta_q^2}\ (1\leqq k\leqq q)$，$\ \rho_k=0\ (k\geqq q+1)$
@@ -221,11 +221,11 @@ $$
 
 # 【補足】定理2.1の証明
 
-$\theta_0=1$ とおくと $y_t-\mu=\sum_{i=0}^{q}\theta_i\varepsilon_{t-i}$。期待値は $E(\varepsilon_{t-i})=0$ より $\mu$。
+$\theta_0:=1$ とおくと $y_t-\mu=\sum_{i=0}^{q}\theta_i\varepsilon_{t-i}$。期待値は $E[\varepsilon_{t-i}]=0$ より $\mu$。
 
 $k\geqq0$ について，共分散の双線形性とホワイトノイズの性質 (1.7) より
 $$
-\gamma_k=\sum_{i=0}^{q}\sum_{j=0}^{q}\theta_i\theta_j\,E(\varepsilon_{t-i}\varepsilon_{t-k-j})
+\gamma_k=\sum_{i=0}^{q}\sum_{j=0}^{q}\theta_i\theta_j\,E[\varepsilon_{t-i}\varepsilon_{t-k-j}]
 $$
 期待値が $0$ でないのは $t-i=t-k-j$，すなわち $i=j+k$ のときだけで，その値は $\sigma^2$。$i=j+k\leqq q$ より $j=0,\dots,q-k$ なので
 $$
@@ -240,16 +240,16 @@ $$
 
 <div class="prob">
 
-**問題2.3**：MA(2) 過程 $y_t=\mu+\varepsilon_t+\theta_1\varepsilon_{t-1}+\theta_2\varepsilon_{t-2}$，$\varepsilon_t\sim\mathrm{W.N.}(\sigma^2)$ について，(1) $E(y_t)$，(2) $\gamma_0$，(3) $\gamma_1$，(4) $\gamma_2$ を求め，(5) $k\geqq3$ で $\gamma_k=0$ を確認せよ。
+**問題2.3**：MA(2) 過程 $y_t=\mu+\varepsilon_t+\theta_1\varepsilon_{t-1}+\theta_2\varepsilon_{t-2}$，$\varepsilon_t\sim\mathrm{W.N.}(\sigma^2)$ について，(1) $E[y_t]$，(2) $\gamma_0$，(3) $\gamma_1$，(4) $\gamma_2$ を求め，(5) $k\geqq3$ で $\gamma_k=0$ を確認せよ。
 
 </div>
 
 **解答**：定理2.1で $q=2$ とした場合。$\varepsilon$ の異時点の共分散が0であることだけを使う。
 
-1. $E(y_t)=\mu$
+1. $E[y_t]=\mu$
 2. $\gamma_0=(1+\theta_1^2+\theta_2^2)\sigma^2$
-3. $\gamma_1=\mathrm{Cov}(\theta_1\varepsilon_{t-1}+\theta_2\varepsilon_{t-2},\ \varepsilon_{t-1}+\theta_1\varepsilon_{t-2})=(\theta_1+\theta_1\theta_2)\sigma^2$
-4. $\gamma_2=\mathrm{Cov}(\theta_2\varepsilon_{t-2},\ \varepsilon_{t-2})=\theta_2\sigma^2$
+3. $\gamma_1=\mathrm{Cov}[\theta_1\varepsilon_{t-1}+\theta_2\varepsilon_{t-2},\ \varepsilon_{t-1}+\theta_1\varepsilon_{t-2}]=(\theta_1+\theta_1\theta_2)\sigma^2$
+4. $\gamma_2=\mathrm{Cov}[\theta_2\varepsilon_{t-2},\ \varepsilon_{t-2}]=\theta_2\sigma^2$
 5. $k\geqq3$ では $y_t$ は $\varepsilon_t,\varepsilon_{t-1},\varepsilon_{t-2}$，$y_{t-k}$ は $\varepsilon_{t-k},\dots,\varepsilon_{t-k-2}$ からなり，共通の項がないので $\gamma_k=0$ $\blacksquare$
 
 ---
@@ -269,17 +269,17 @@ $$
 
 一方で，次のような問題もある。
 
-- $q$ 次の自己相関をモデル化するには $q$ 個のパラメータが必要。**長期間にわたる自己相関**をモデル化するには多くのパラメータが必要で，推定の観点から望ましくない。
-- 観測できないホワイトノイズの線形和で表されるため，**モデルの解釈が難しい**。
-- 同じ理由で，**推定や予測が複雑**になる。
+- $q$ 次までの自己相関を表すには $q$ 個のパラメータが必要である。**長期間にわたる自己相関**を表そうとするとパラメータが多くなり，限られたデータでは1つ1つの推定精度が下がる。
+- 現在の値が，観測できないホワイトノイズの線形和で表される。そのため，何が $y_t$ を動かしているのかを，観測できるデータと結びつけて**解釈するのが難しい**。
+- 推定や予測の際に，観測できない $\varepsilon_t$ の値をデータから計算し直す必要があり，**手順が複雑**になる。
 
-これらが大きな問題となる場合には，次の**自己回帰過程**を用いることで回避できる可能性がある。
+これらが大きな問題となる場合には，観測できる過去の値そのもので現在の値を説明する，次の**自己回帰過程**を用いればよいことがある。
 
 ---
 
 # 2.1.2 AR 過程：AR(1) 過程の定義
 
-**自己回帰 (AR) 過程** (autoregressive process) は，過程が自身の過去に回帰された形で表現される過程である。
+**自己回帰 (AR) 過程** (autoregressive process) は，現在の値を**自分自身の過去の値**で説明する（過去の値に回帰する）形の過程である。
 
 <div class="def">
 
@@ -294,7 +294,7 @@ $$
 
 - (1.8) のモデルに $\phi_1y_{t-1}$ を加えた形。$\phi_1$ が**定常性**や**自己相関の強さ**を決める。
 - 確率的変動は撹乱項 $\varepsilon_t$ で決まる点は MA 過程と同じ。
-- ただし AR 過程には**初期値 $y_0$ の問題**がある。$y$ の条件なし分布が定まっていればその分布に従う確率変数，定まっていなければ定数とすることが多い。過程が定常なら初期値の影響は時間とともに消えるので，大きな問題にはならない。
+- ただし，$y_1$ の計算に $y_0$ が必要なので，**初期値 $y_0$ をどう決めるか**が問題になる。$y$ の条件なし分布が定まっていればその分布に従う確率変数，定まっていなければ定数とすることが多い。過程が定常なら初期値の影響は時間とともに消えるので，大きな問題にはならない。
 
 ---
 
@@ -322,13 +322,13 @@ $$
 
 <img src="assets/ts2-3-ar1-sim.svg" width="1080" />
 
-(a) $\phi_1=0.8$，(e) $\phi_1=1$，(f) $\phi_1=1.1$ は $\phi_1$ だけが違うのに，(e)(f) は全く異なる振る舞いをする。
+(a) $\phi_1=0.8$，(e) $\phi_1=1$，(f) $\phi_1=1.1$ は $\phi_1$ だけが違う。しかし，(a) は一定の水準の周りを変動するのに対し，(e)(f) は水準が上昇し続ける。
 
 ---
 
 # AR(1) 過程の定常性
 
-違いを生むのは**定常性**である。
+前ページの (a) と (e)(f) の違いは，過程が**定常**かどうかである。モデルは順に
 
 $$
 y_t=2+0.8y_{t-1}+\varepsilon_t \tag{2.5}
@@ -339,28 +339,28 @@ $$
 $$
 y_t=2+1.1y_{t-1}+\varepsilon_t \tag{2.7}
 $$
-（いずれも $\varepsilon_t\sim\mathrm{iid}\,N(0,1)$）のうち，(2.5) は定常だが (2.6)(2.7) は定常ではない。
+（いずれも $\varepsilon_t\sim\mathrm{iid}\,N(0,1)$）であり，(2.5) は定常だが (2.6)(2.7) は定常ではない。
 
 - MA 過程と異なり，**AR 過程が定常かどうかはパラメータの値に依存する**。AR(1) 過程は $|\phi_1|<1$ のとき定常（一般の条件は 2.2.1 項）。
 - (2.6) は**単位根過程**（第5章），(2.7) のように指数的に上昇する過程は**爆発的** (explosive) といい，バブルのモデルに使われることがある。
 
-以下では $|\phi_1|<1$ を仮定する。
+定常でないと期待値や分散が時点によって変わってしまうので，以下では $|\phi_1|<1$ を仮定する。
 
 ---
 
 # AR(1) 過程の期待値と分散
 
-**期待値**：(2.4) の両辺の期待値をとると $E(y_t)=c+\phi_1E(y_{t-1})$。定常なら $\mu=E(y_t)=E(y_{t-1})$ なので
+**期待値**：(2.4) の両辺の期待値をとると $E[y_t]=c+\phi_1E[y_{t-1}]$。定常なら $\mu=E[y_t]=E[y_{t-1}]$ なので
 $$
 \mu=c+\phi_1\mu\quad\Longrightarrow\quad \mu=\frac{c}{1-\phi_1}
 $$
 図2.3(a) は定数項が2でも $\mu=2/(1-0.8)=10$ の周りを変動する。**期待値は定数項 $c$ と一致しない**。
 
-**分散**：撹乱項 $\varepsilon_t$ は過去の $y$ と無相関なので $\mathrm{Cov}(y_{t-1},\varepsilon_t)=0$。よって
+**分散**：撹乱項 $\varepsilon_t$ は過去の $y$ と無相関なので $\mathrm{Cov}[y_{t-1},\varepsilon_t]=0$。よって
 $$
-\mathrm{Var}(y_t)=\phi_1^2\mathrm{Var}(y_{t-1})+\sigma^2
+\mathrm{Var}[y_t]=\phi_1^2\mathrm{Var}[y_{t-1}]+\sigma^2
 $$
-定常なら $\gamma_0=\mathrm{Var}(y_t)=\mathrm{Var}(y_{t-1})$ なので
+定常なら $\gamma_0=\mathrm{Var}[y_t]=\mathrm{Var}[y_{t-1}]$ なので
 $$
 \gamma_0=\frac{\sigma^2}{1-\phi_1^2}
 $$
@@ -371,7 +371,7 @@ $$
 
 $k\geqq1$ のとき，$\varepsilon_t$ は $y_{t-k}$ と無相関なので
 $$
-\gamma_k=\mathrm{Cov}(\phi_1y_{t-1}+\varepsilon_t,\ y_{t-k})=\phi_1\mathrm{Cov}(y_{t-1},y_{t-k})+\mathrm{Cov}(\varepsilon_t,y_{t-k})=\phi_1\gamma_{k-1}
+\gamma_k=\mathrm{Cov}[\phi_1y_{t-1}+\varepsilon_t,\ y_{t-k}]=\phi_1\mathrm{Cov}[y_{t-1},y_{t-k}]+\mathrm{Cov}[\varepsilon_t,y_{t-k}]=\phi_1\gamma_{k-1}
 $$
 両辺を $\gamma_0$ で割ると**ユール・ウォーカー方程式** (Yule-Walker equation)
 $$
@@ -383,9 +383,9 @@ $$
 \rho_k=\phi_1\rho_{k-1}=\phi_1^2\rho_{k-2}=\cdots=\phi_1^k\rho_0=\phi_1^k
 $$
 
-- **自己相関は AR 過程と同じ係数の差分方程式に従う**。
+- **自己相関は，AR 過程と同じ係数 $\phi_1$ の差分方程式**（現在の値を過去の値で表す式）**に従う**。
 - $|\phi_1|<1$ なので自己相関の絶対値は**指数的に減衰**。$\phi_1>0$ なら単調に，$\phi_1<0$ なら符号を変えながら（振動しながら）減衰する。
-- $\theta_1=\phi_1=0.8$ のとき，$\rho_1$ は AR(1) が $0.8$，MA(1) が $0.49$。さらに AR(1) は2次以降も正 ⇒ AR(1) のグラフのほうが滑らか。
+- $\theta_1=\phi_1=0.8$ のとき，$\rho_1$ は AR(1) が $0.8$，MA(1) が $0.49$。AR(1) は2次以降の自己相関も正で，離れた時点の値も近くなりやすいので，グラフがより滑らかになる。
 
 ---
 
@@ -393,7 +393,7 @@ $$
 
 <div class="def">
 
-**定義（AR($p$) 過程）**：AR(1) のコレログラム $\rho_k=\phi_1^k$ は非常に制約的なので一般化する。
+**定義（AR($p$) 過程）**：AR(1) の自己相関は $\rho_k=\phi_1^k$ という形に限られる。より多様な形を表せるように，$p$ 期前までの値を含めたものを **AR($p$) 過程**という。
 $$
 y_t=c+\phi_1y_{t-1}+\phi_2y_{t-2}+\cdots+\phi_py_{t-p}+\varepsilon_t,\qquad \varepsilon_t\sim\mathrm{W.N.}(\sigma^2)
 \tag{2.9}
@@ -405,8 +405,8 @@ $$
 
 **定理2.2（定常 AR($p$) 過程の性質）**：
 
-1. $\mu=E(y_t)=\dfrac{c}{1-\phi_1-\phi_2-\cdots-\phi_p}$ $\qquad(2.10)$
-2. $\gamma_0=\mathrm{Var}(y_t)=\dfrac{\sigma^2}{1-\phi_1\rho_1-\phi_2\rho_2-\cdots-\phi_p\rho_p}$
+1. $\mu=E[y_t]=\dfrac{c}{1-\phi_1-\phi_2-\cdots-\phi_p}$ $\qquad(2.10)$
+2. $\gamma_0=\mathrm{Var}[y_t]=\dfrac{\sigma^2}{1-\phi_1\rho_1-\phi_2\rho_2-\cdots-\phi_p\rho_p}$
 3. $\gamma_k,\rho_k$ は AR と同じ係数の $p$ 次差分方程式（**ユール・ウォーカー方程式**）に従う：$\gamma_k=\phi_1\gamma_{k-1}+\cdots+\phi_p\gamma_{k-p}$ (2.11)，$\rho_k=\phi_1\rho_{k-1}+\cdots+\phi_p\rho_{k-p}$ (2.12)，$k\geqq1$
 4. AR 過程の自己相関は指数的に減衰する
 
@@ -416,7 +416,7 @@ $$
 
 # 【補足】定理2.2 (1)〜(3) の証明
 
-**(1)**：(2.9) の期待値をとり $E(y_{t-i})=\mu$ を使うと $\mu=c+(\phi_1+\cdots+\phi_p)\mu$。**(3)**：(1) より $c=\mu(1-\sum\phi_i)$ なので，(2.9) は偏差の形で
+**(1)**：(2.9) の期待値をとり $E[y_{t-i}]=\mu$ を使うと $\mu=c+(\phi_1+\cdots+\phi_p)\mu$。**(3)**：(1) より $c=\mu(1-\sum\phi_i)$ なので，(2.9) は偏差の形で
 $$
 y_t-\mu=\phi_1(y_{t-1}-\mu)+\cdots+\phi_p(y_{t-p}-\mu)+\varepsilon_t
 $$
@@ -462,7 +462,7 @@ $$
 A=\frac{\lambda_1(1-\lambda_2^2)}{(\lambda_1-\lambda_2)(1+\lambda_1\lambda_2)},\qquad
 B=-\frac{\lambda_2(1-\lambda_1^2)}{(\lambda_1-\lambda_2)(1+\lambda_1\lambda_2)}
 $$
-したがって（教科書に結果のみ記載されている式）
+したがって
 $$
 \rho_k=\frac{(1-\lambda_2^2)\lambda_1^{k+1}-(1-\lambda_1^2)\lambda_2^{k+1}}{(\lambda_1-\lambda_2)(1+\lambda_1\lambda_2)}
 $$
@@ -481,7 +481,7 @@ $|\lambda_1|,|\lambda_2|<1$（定常）なら $\rho_k$ は指数的に減衰す�
 
 # AR 過程と循環
 
-方程式 (2.14) が共役な複素数 $a\pm bi$ を解にもつとき，AR(2) 過程の自己相関は循環的になり，その周期は
+方程式 (2.14) が共役な複素数 $a\pm bi$ を解にもつとき，AR(2) 過程の自己相関は一定の周期で増減を繰り返し（**循環**し），その周期は
 $$
 \frac{2\pi}{\cos^{-1}\!\left[a/\sqrt{a^2+b^2}\right]}
 $$
@@ -490,7 +490,7 @@ $$
 1-\phi_1z-\cdots-\phi_pz^p=0
 \tag{2.15}
 $$
-が共役な複素数解 $a\pm bi$ をもつとき，自己相関は同じ周期の循環成分をもつ。AR($p$) 過程の自己相関は最大 $p/2$ 個の循環成分をもてる。
+が共役な複素数解 $a\pm bi$ をもつとき，自己相関は同じ周期の循環成分をもつ。共役な解は2つで1組なので，AR($p$) 過程の自己相関は最大 $p/2$ 個の循環成分をもてる。
 
 > 景気循環のように経済データは循環的な変動を示すことが多いので，AR 過程が循環を記述できることは非常に魅力的である。
 
@@ -500,7 +500,7 @@ $$
 
 解 $z=a\pm bi$ を極形式で $z=\dfrac1r e^{\mp i\omega}$（$\cos\omega=a/\sqrt{a^2+b^2}$）と書くと，その逆数は $\lambda=re^{\pm i\omega}$。
 
-前スライドの一般形 $\rho_k=A\lambda_1^k+B\lambda_2^k$ で $\lambda_1,\lambda_2$ が共役なら $A,B$ も共役になり，$A=\frac{C}{2}e^{i\delta}$ とおくと
+前スライドの一般形 $\rho_k=A\lambda_1^k+B\lambda_2^k$ で $\lambda_1,\lambda_2$ が共役なら $A,B$ も共役になり，$A=:\frac{C}{2}e^{i\delta}$ とおくと
 $$
 \rho_k=2\,\mathrm{Re}\!\left(A\lambda_1^k\right)=C\,r^k\cos(\omega k+\delta)
 $$
@@ -525,13 +525,19 @@ $$
 
 </div>
 
-ARMA 過程は AR と MA の性質を併せもち，**強いほうの性質が残る**。例えば MA は常に定常だが AR は定常とは限らないので，ARMA も定常とは限らない（条件は 2.2.3 項）。
+ARMA 過程では，AR 部分と MA 部分のうち**影響が強いほうの性質が過程全体に現れる**。例えば，MA 部分は常に定常だが，AR 部分が定常でなければ過程全体も定常にならない（条件は 2.2.3 項）。
+
+自己相関についても同じことがいえる。MA 部分だけなら自己相関は $q$ 次で途切れるが，AR 部分があると減衰しながら続くので，ARMA 過程の自己相関も減衰しながら続く。
+
+---
+
+# 定常 ARMA 過程の性質
 
 <div class="thm">
 
 **定理2.3（定常 ARMA($p,q$) 過程の性質）**：
 
-1. $\mu=E(y_t)=\dfrac{c}{1-\phi_1-\cdots-\phi_p}$
+1. $\mu=E[y_t]=\dfrac{c}{1-\phi_1-\cdots-\phi_p}$
 2. **$q+1$ 次以降**の自己共分散と自己相関は，AR 部分と同一の係数をもつ $p$ 次差分方程式（ユール・ウォーカー方程式）に従う
 3. ARMA 過程の自己相関は指数的に減衰する
 
@@ -559,7 +565,7 @@ $$
 
 <div class="prob">
 
-**問題2.4**：ARMA(1,1) 過程 $y_t=c+\phi_1y_{t-1}+\varepsilon_t+\theta_1\varepsilon_{t-1}$，$\varepsilon_t\sim\mathrm{W.N.}(\sigma^2)$ について，(3) $\mu$，(4) $\gamma_0$，(5) $\gamma_1$，(6) $\rho_1$，(7) $k\geqq2$ の $\rho_k$ を求めよ（(1)(2) は 2.2.3 項で扱う）。ヒント：$\mathrm{Cov}(y_{t-1},\varepsilon_t)=0$，$\mathrm{Cov}(y_{t-1},\varepsilon_{t-1})=\sigma^2$。
+**問題2.4**：ARMA(1,1) 過程 $y_t=c+\phi_1y_{t-1}+\varepsilon_t+\theta_1\varepsilon_{t-1}$，$\varepsilon_t\sim\mathrm{W.N.}(\sigma^2)$ について，(3) $\mu$，(4) $\gamma_0$，(5) $\gamma_1$，(6) $\rho_1$，(7) $k\geqq2$ の $\rho_k$ を求めよ（(1)(2) は 2.2.3 項で扱う）。ヒント：$\mathrm{Cov}[y_{t-1},\varepsilon_t]=0$，$\mathrm{Cov}[y_{t-1},\varepsilon_{t-1}]=\sigma^2$。
 
 </div>
 
@@ -567,7 +573,7 @@ $$
 
 **(3)** 定理2.3(1) より $\mu=c/(1-\phi_1)$。
 
-**ヒントの確認**：$\mathrm{Cov}(y_{t-1},\varepsilon_{t-1})=\mathrm{Cov}(\phi_1y_{t-2}+\varepsilon_{t-1}+\theta_1\varepsilon_{t-2},\ \varepsilon_{t-1})=\sigma^2$（$y_{t-2}$ と $\varepsilon_{t-2}$ は $\varepsilon_{t-1}$ と無相関）。
+**ヒントの確認**：$\mathrm{Cov}[y_{t-1},\varepsilon_{t-1}]=\mathrm{Cov}[\phi_1y_{t-2}+\varepsilon_{t-1}+\theta_1\varepsilon_{t-2},\ \varepsilon_{t-1}]=\sigma^2$（$y_{t-2}$ と $\varepsilon_{t-2}$ は $\varepsilon_{t-1}$ と無相関）。
 
 ---
 
@@ -575,11 +581,11 @@ $$
 
 **(4)** $\mathrm{Var}$ をとり，ヒントを使うと
 $$
-\gamma_0=\phi_1^2\gamma_0+\sigma^2+\theta_1^2\sigma^2+2\phi_1\theta_1\underbrace{\mathrm{Cov}(y_{t-1},\varepsilon_{t-1})}_{\sigma^2}
+\gamma_0=\phi_1^2\gamma_0+\sigma^2+\theta_1^2\sigma^2+2\phi_1\theta_1\underbrace{\mathrm{Cov}[y_{t-1},\varepsilon_{t-1}]}_{\sigma^2}
 \quad\Longrightarrow\quad
 \gamma_0=\frac{1+2\phi_1\theta_1+\theta_1^2}{1-\phi_1^2}\sigma^2
 $$
-**(5)** $\gamma_1=\mathrm{Cov}(\phi_1y_{t-1}+\varepsilon_t+\theta_1\varepsilon_{t-1},\ y_{t-1})=\phi_1\gamma_0+\theta_1\sigma^2=\dfrac{(\phi_1+\theta_1)(1+\phi_1\theta_1)}{1-\phi_1^2}\sigma^2$
+**(5)** $\gamma_1=\mathrm{Cov}[\phi_1y_{t-1}+\varepsilon_t+\theta_1\varepsilon_{t-1},\ y_{t-1}]=\phi_1\gamma_0+\theta_1\sigma^2=\dfrac{(\phi_1+\theta_1)(1+\phi_1\theta_1)}{1-\phi_1^2}\sigma^2$
 
 **(6)** $\rho_1=\dfrac{\gamma_1}{\gamma_0}=\dfrac{(\phi_1+\theta_1)(1+\phi_1\theta_1)}{1+2\phi_1\theta_1+\theta_1^2}$
 
@@ -594,9 +600,9 @@ $$
 # 2.2 ARMA 過程の定常性と反転可能性
 
 - **AR 過程**は定常であるとは限らない ⇒ どのような条件で定常になるか（2.2.1 項）
-- **MA 過程**は常に定常だが，**同一の期待値と自己相関構造をもつ異なる MA 過程が複数存在する** ⇒ 自己相関のモデル化という観点からはどれを選べばよいか定かでない（2.2.2 項）
+- **MA 過程**は常に定常だが，**同一の期待値と自己相関構造をもつ異なる MA 過程が複数存在する** ⇒ データの期待値と自己相関をいくら調べても，そのうちのどれを使えばよいかは決まらない（2.2.2 項）
 
-MA モデルを選ぶ基準として用いられるのが**反転可能性**という概念である。
+そこで，同じ自己相関をもつ複数の MA 過程から1つを選ぶ基準として，**反転可能性**という概念を用いる。
 
 本節では ARMA 過程の**定常条件**と**反転可能条件**を簡単に述べる。
 
@@ -604,7 +610,7 @@ MA モデルを選ぶ基準として用いられるのが**反転可能性**と�
 
 # 2.2.1 AR 過程の定常性
 
-AR 過程の定常性は**差分方程式の理論**と密接に関連しており，AR 過程と同一の係数をもつ差分方程式が安定的になる場合に，AR 過程は定常となる。
+AR 過程の定常性は**差分方程式の理論**と密接に関連しており，AR 過程と同一の係数をもつ差分方程式が安定的である（撹乱項がなければ，どこから始めても一定の値に収束する）場合に，AR 過程は定常となる。
 
 <div class="thm">
 
@@ -627,11 +633,11 @@ AR 特性方程式 $1-\phi_1z=0$ の解は $z=\phi_1^{-1}$。よって $|z|>1\if
 
 # 【補足】なぜ「解の絶対値が1より大きい」なのか
 
-**ラグオペレータ** $L$（$Ly_t=y_{t-1}$）を使うと，AR($p$) 過程は
+**ラグオペレータ** $L$（$Ly_t:=y_{t-1}$）を使うと，AR($p$) 過程は
 $$
-\Phi(L)y_t=c+\varepsilon_t,\qquad \Phi(z)=1-\phi_1z-\cdots-\phi_pz^p
+\Phi(L)y_t=c+\varepsilon_t,\qquad \Phi(z):=1-\phi_1z-\cdots-\phi_pz^p
 $$
-と書ける。AR 特性方程式の解を $z_1,\dots,z_p$，$\lambda_i=1/z_i$ とすると，因数分解
+と書ける。AR 特性方程式の解を $z_1,\dots,z_p$，$\lambda_i:=1/z_i$ とすると，因数分解
 $$
 \Phi(z)=(1-\lambda_1z)(1-\lambda_2z)\cdots(1-\lambda_pz)
 $$
@@ -641,7 +647,7 @@ $$
 $$
 が意味をもち，係数が指数的に減衰する。これを順に掛けると $y_t=\mu+\sum_{j\geqq0}\psi_j\varepsilon_{t-j}$（**MA($\infty$) 表現**）が得られ，これは定常である。
 
-> 1つでも $|\lambda_i|\geqq1$ だと，その因子の逆が発散してしまい MA 表現ができない。
+> 1つでも $|\lambda_i|\geqq1$ だと，展開の係数 $\lambda_i^j$ が減衰せず無限和が収束しないので，MA 表現ができない。
 
 ---
 
@@ -678,7 +684,7 @@ $$
 
 </div>
 
-**解答**：$\lambda=1/z$ とすると，「(2.14) の解の絶対値がすべて1より大きい」$\iff$「$f(\lambda)=\lambda^2-\phi_1\lambda-\phi_2=0$ の解 $\lambda_1,\lambda_2$ がすべて単位円の内側」。解と係数の関係は $\lambda_1+\lambda_2=\phi_1$，$\lambda_1\lambda_2=-\phi_2$。
+**解答**：$\lambda:=1/z$ とすると，「(2.14) の解の絶対値がすべて1より大きい」$\iff$「$f(\lambda)=\lambda^2-\phi_1\lambda-\phi_2=0$ の解 $\lambda_1,\lambda_2$ がすべて単位円の内側」。解と係数の関係は $\lambda_1+\lambda_2=\phi_1$，$\lambda_1\lambda_2=-\phi_2$。
 
 **(i) 複素数解（$\phi_1^2+4\phi_2<0$）**：$|\lambda_1|^2=\lambda_1\bar\lambda_1=-\phi_2$ なので，定常 $\iff\phi_2>-1$。このとき $|\phi_1|<2\sqrt{-\phi_2}\leqq1-\phi_2$（相加相乗平均）より，$\phi_2<1\pm\phi_1$ は自動的に成り立つ。よって (2.19) と同値。
 
@@ -714,7 +720,7 @@ $$
 y_t=\phi_1y_{t-1}+\varepsilon_t,\qquad \varepsilon_t\sim\mathrm{W.N.}(\sigma^2)
 \tag{2.20}
 $$
-を繰り返し代入すると
+の $y_{t-1}$ に1期前の式を代入し，これを繰り返すと
 $$
 y_t=\phi_1(\phi_1y_{t-2}+\varepsilon_{t-1})+\varepsilon_t=\cdots=\phi_1^my_{t-m}+\sum_{k=0}^{m-1}\phi_1^k\varepsilon_{t-k}
 $$
@@ -722,7 +728,7 @@ $|\phi_1|<1$ なら $m\to\infty$ で $\phi_1^my_{t-m}\to0$（平均2乗収束）
 $$
 y_t=\sum_{k=0}^{\infty}\phi_1^k\varepsilon_{t-k}
 $$
-- $|\phi_1|\geqq1$ なら MA 表現できない ⇒ **定常条件と MA 表現できる条件は同じ**
+- $|\phi_1|\geqq1$ なら $\phi_1^my_{t-m}$ が0に近づかない ⇒ **定常条件と MA 表現できる条件は同じ**
 - MA 係数 $\phi_1^k$ は**指数的に減衰**する（定常 AR 過程の MA($\infty$) 表現の重要な性質）
 
 ---
@@ -731,9 +737,9 @@ $$
 
 「$\phi_1^my_{t-m}\to0$」は，確率変数列の収束として**平均2乗収束**の意味で成り立つ：
 $$
-E\!\left[\left(y_t-\sum_{k=0}^{m-1}\phi_1^k\varepsilon_{t-k}\right)^2\right]=E\!\left[(\phi_1^my_{t-m})^2\right]=\phi_1^{2m}E(y_{t-m}^2)\ \xrightarrow{m\to\infty}\ 0
+E\!\left[\left(y_t-\sum_{k=0}^{m-1}\phi_1^k\varepsilon_{t-k}\right)^2\right]=E\!\left[(\phi_1^my_{t-m})^2\right]=\phi_1^{2m}E[y_{t-m}^2]\ \xrightarrow{m\to\infty}\ 0
 $$
-（定常なら $E(y_{t-m}^2)=\gamma_0$ は $m$ によらず一定）。
+（定常なら $E[y_{t-m}^2]=\gamma_0$ は $m$ によらず一定）。
 
 MA($\infty$) 表現から，第1章の結果を確かめ直すこともできる：
 $$
@@ -753,7 +759,7 @@ y_t=\varepsilon_t+\theta\varepsilon_{t-1},\qquad \varepsilon_t\sim\mathrm{W.N.}(
 $$
 の期待値と自己共分散は
 $$
-E(y_t)=0,\quad \gamma_0=(1+\theta^2)\sigma^2,\quad \gamma_1=\theta\sigma^2,\quad \gamma_k=0\ (k\geqq2)
+E[y_t]=0,\quad \gamma_0=(1+\theta^2)\sigma^2,\quad \gamma_1=\theta\sigma^2,\quad \gamma_k=0\ (k\geqq2)
 \tag{2.22}
 $$
 一方，別の MA(1) 過程
@@ -763,7 +769,7 @@ y_t=\tilde\varepsilon_t+\frac1\theta\tilde\varepsilon_{t-1},\qquad \tilde\vareps
 $$
 では $\gamma_0=\left(1+\frac1{\theta^2}\right)\theta^2\sigma^2=(1+\theta^2)\sigma^2$，$\gamma_1=\frac1\theta\cdot\theta^2\sigma^2=\theta\sigma^2$，$\gamma_k=0\ (k\geqq2)$。
 
-⇒ (2.21) と (2.23) は**同一の期待値と自己相関関数**をもつ。どちらを使うべきか？
+⇒ (2.21) と (2.23) は**同一の期待値と自己相関関数**をもつので，データの自己相関からは区別できない。どちらを使うべきか？
 
 ---
 
@@ -776,7 +782,7 @@ $$
 </div>
 
 - 反転可能なとき，撹乱項 $\varepsilon_t$ は**過去の $y_t$ の関数**として表現でき，過去の $y$ を用いて $y_t$ を予測したときの**予測誤差**と解釈できる。
-- このため反転可能表現に伴う $\varepsilon_t$ を $y_t$ の**本源的な撹乱項** (fundamental innovation) と呼ぶ。本源的な撹乱項を使うと，推定や予測を自然な形で行える。
+- このため反転可能表現に伴う $\varepsilon_t$ を $y_t$ の**本源的な撹乱項** (fundamental innovation) と呼ぶ。本源的な撹乱項は観測できる過去の $y$ から計算できるので，推定や予測に使いやすい。
 - 同一の期待値と自己相関構造をもつ MA($q$) 過程は一般に $2^q$ 個存在するが，**反転可能なものは1つしかない** ⇒ 反転可能な過程を選ぶ。
 
 ---
@@ -794,8 +800,6 @@ $$
 
 </div>
 
-> 教科書の (2.24) は $\theta_pz^p$ と書かれているが，MA($q$) の最高次は $\theta_qz^q$ である。
-
 **例2.6（MA(1) 過程の反転可能条件）**：(2.21) の MA 特性方程式は $1+\theta z=0$。反転可能条件は $|z|=|\theta^{-1}|>1$，つまり **$|\theta|<1$**。
 
 ⇒ (2.21) と (2.23) は，$|\theta|<1$ なら (2.21) が，$|\theta|>1$ なら (2.23) が反転可能。$|\theta|=1$ ではどちらも反転可能でない。
@@ -804,7 +808,7 @@ $$
 
 # MA(1) 過程の AR($\infty$) 表現
 
-定常 AR(1) の MA($\infty$) 表現と同様に，$\varepsilon_t$ について繰り返し代入すると
+(2.21) を $\varepsilon_t=-\theta\varepsilon_{t-1}+y_t$ と書き，右辺の $\varepsilon_{t-1}$ に1期前の式を代入することを繰り返すと
 $$
 \varepsilon_t=-\theta\varepsilon_{t-1}+y_t=(-\theta)^m\varepsilon_{t-m}+\sum_{k=0}^{m-1}(-\theta)^ky_{t-k}
 \ \longrightarrow\ \sum_{k=0}^{\infty}(-\theta)^ky_{t-k}
@@ -815,14 +819,14 @@ y_t=-\sum_{k=1}^{\infty}(-\theta)^ky_{t-k}+\varepsilon_t
 $$
 という **AR($\infty$) 過程**で書き直せる。
 
-- 反転可能な MA 過程を AR($\infty$) で書き直したときの **AR 係数は指数的に減衰**する（MA 過程の予測を考える際に重要；第3章）
+- 反転可能な MA 過程を AR($\infty$) で書き直したときの **AR 係数は指数的に減衰**する。古い $y$ ほど影響が小さいので，過去の $y$ から MA 過程を予測するときに重要になる（第3章）
 - AR と MA が「双対」の関係にあることに注意：**AR の定常性 ⇔ MA($\infty$) 表現**，**MA の反転可能性 ⇔ AR($\infty$) 表現**
 
 ---
 
 # 2.2.3 ARMA 過程の定常・反転可能性
 
-**定常性**：MA 部分は常に定常で，**定常過程に定常過程を加えても定常**である。よって AR 部分が定常なら ARMA 過程は定常。言い換えると，ARMA 過程を MA($\infty$) で書き直すには AR 部分を MA 表現できればよい。
+**定常性**：MA 部分は常に定常で，**定常過程に定常過程を加えても定常**である。よって AR 部分が定常なら ARMA 過程は定常。つまり，AR 部分を MA 表現できればよい。
 
 <div class="thm">
 
@@ -830,7 +834,7 @@ ARMA 過程が**定常** $\iff$ AR 部分の AR 特性方程式 (2.15) のすべ
 
 </div>
 
-**反転可能性**：AR 部分はすでに AR 表現されているので，MA 部分が反転可能であればよい。
+**反転可能性**：AR 部分は過去の $y$ で表されているので，MA 部分が反転可能ならよい。
 
 <div class="thm">
 
@@ -917,10 +921,10 @@ $$
 
 任意の推定量 $\tilde c,\tilde\phi$ に対する**残差** $e_t=y_t-\tilde c-\tilde\phi y_{t-1}$ の**残差平方和** (SSR)
 $$
-\mathrm{SSR}=\sum_{t=1}^{T}e_t^2=\sum_{t=1}^{T}(y_t-\tilde c-\tilde\phi y_{t-1})^2
+\mathrm{SSR}:=\sum_{t=1}^{T}e_t^2=\sum_{t=1}^{T}(y_t-\tilde c-\tilde\phi y_{t-1})^2
 \tag{2.26}
 $$
-を最小にするように $\tilde c,\tilde\phi$ を選ぶ。
+を最小にするように $\tilde c,\tilde\phi$ を選ぶ。残差はモデルで説明できなかった部分なので，データに最もよく当てはまる係数を選ぶことになる。
 
 ---
 
@@ -932,7 +936,7 @@ $$
 \frac{\partial\mathrm{SSR}}{\partial\tilde\phi}=-2\sum_{t=1}^{T}y_{t-1}(y_t-\tilde c-\tilde\phi y_{t-1})
 \tag{2.27}
 $$
-OLS 推定量 $\hat c,\hat\phi$ は両者を0にする（**正規方程式** normal equations）。解くと
+SSR が最小になる点では偏微分が0になるので，(2.27) の2式を0とおいた連立方程式（**正規方程式** normal equations）を解くと，OLS 推定量 $\hat c,\hat\phi$ が得られる：
 $$
 \hat c=\bar y_t-\hat\phi\bar y_{t-1}
 \tag{2.28}
@@ -941,7 +945,7 @@ $$
 \hat\phi=\frac{\sum_{t=1}^{T}(y_t-\bar y_t)(y_{t-1}-\bar y_{t-1})}{\sum_{t=1}^{T}(y_{t-1}-\bar y_{t-1})^2}
 \tag{2.29}
 $$
-ここで $\bar y_t=\frac1T\sum_{t=1}^{T}y_t$，$\bar y_{t-1}=\frac1T\sum_{t=1}^{T}y_{t-1}$。計算には**初期値 $y_0$ が必要**（AR($p$) なら $p$ 個）。
+ここで $\bar y_t:=\frac1T\sum_{t=1}^{T}y_t$，$\bar y_{t-1}:=\frac1T\sum_{t=1}^{T}y_{t-1}$。$t=1$ の説明変数は $y_0$ なので，計算には**初期値 $y_0$ が必要**である（AR($p$) なら $p$ 個）。
 
 ---
 
@@ -967,17 +971,17 @@ $$
 
 撹乱項の分散 $\sigma^2$ の OLS 推定量 $s^2$ は，OLS 残差に基づく不偏標本分散
 $$
-s^2=\frac{1}{T-2}\sum_{t=1}^{T}(y_t-\hat c-\hat\phi y_{t-1})^2
+s^2:=\frac{1}{T-2}\sum_{t=1}^{T}(y_t-\hat c-\hat\phi y_{t-1})^2
 \tag{2.30}
 $$
-で与えられる（推定したパラメータ数2で自由度を調整）。
+で与えられる。$T$ ではなく $T-2$ で割るのは，2つの係数 $c,\phi$ をデータに合わせて推定したことで，残差が真の誤差よりも小さめになる分を補うためである。
 
 <div class="thm">
 
 **定理2.4（OLS 推定量の性質）**：AR モデルにおける OLS 推定量は
 
 1. **一致推定量** (consistent estimator) である（$T\to\infty$ で真の値に収束）
-2. 基準化したものは**漸近的に正規分布**に従う（仮説検定に使える；第5章）
+2. 推定誤差を $\sqrt T$ 倍して基準化した $\sqrt T(\hat\phi-\phi)$ などは，**漸近的に正規分布**に従う（仮説検定に使える；第5章）
 3. $\varepsilon_t\sim\mathrm{iid}\,N(0,\sigma^2)$ のとき，一致推定量の中で漸近的に最小の分散共分散行列をもつ（**漸近有効性**）
 
 </div>
@@ -988,17 +992,17 @@ $$
 
 回帰分析の標準的な仮定の下では，OLS 推定量は**不偏推定量**で，線形不偏推定量の中で分散が最小の**最良線形不偏推定量** (BLUE) となる（ガウス・マルコフの定理）。
 
-しかし **AR 過程では説明変数 $y_{t-1}$ が過去の誤差項と相関をもつ**ため，OLS 推定量は**不偏推定量にならない**。（したがって (2.30) の $s^2$ も不偏ではない。）
+しかし **AR 過程では，説明変数 $y_{t-1}$ が過去の誤差項 $\varepsilon_{t-1},\varepsilon_{t-2},\dots$ から作られており，それらと相関をもつ**ため，OLS 推定量は**不偏推定量にならない**。（したがって (2.30) の $s^2$ も不偏ではない。）
 
-- 実際には，小標本で $\hat\phi$ は**下方にバイアス**をもつ（$E(\hat\phi)\approx\phi-(1+3\phi)/T$；付録の実験1）。
-- それでも一致性・漸近正規性があり，統計的推測には十分。**分布を定めずに推測できる**利点もあり，OLS は時系列分析で最もよく使われる手法の1つである。
-- 一方，ARMA，GARCH，マルコフ転換モデルなど **OLS を単純に適用できないモデル**も多く，その場合は最尤法が用いられる。
+- 実際には，小標本で $\hat\phi$ は**下方にバイアス**をもつ（$E[\hat\phi]\approx\phi-(1+3\phi)/T$；付録の実験1）。
+- それでも一致性と漸近正規性があるので，標本が大きければ推定や検定に問題なく使える。**$\varepsilon_t$ の分布を定めずに使える**利点もあり，OLS は時系列分析で最もよく使われる手法の1つである。
+- 一方，ARMA，GARCH，マルコフ転換モデルは，過去の撹乱項・分散・状態といった**観測できない量を含むので，OLS を単純に適用できない**。その場合は最尤法が用いられる。
 
 ---
 
 # 2.3.2 最尤法：コインの例
 
-**最尤法**は，得られた観測値を**モデルが最も実現しやすくなる**ようにパラメータを選ぶ。
+**最尤法**は，実際に得られた観測値が**最も得られやすくなる**ように，モデルのパラメータを選ぶ方法である。
 
 表の出る確率が $p$ のコインを10回投げて表が8回出たとする。$p=0.1$ なら
 $$
@@ -1012,7 +1016,7 @@ $$
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | 尤度 | 0.000 | 0.000 | 0.001 | 0.011 | 0.044 | 0.121 | 0.233 | **0.302** | 0.194 |
 
-観測値の確率を $p$ の関数とみたものを**尤度関数**（尤度），その対数を**対数尤度**という。
+表が8回出る確率は $p=0.8$ のとき最も高いので，$p$ の推定値を $0.8$ とする。このように，観測値が得られる確率を $p$ の関数とみたものを**尤度関数**（尤度），その対数を**対数尤度**という。
 
 ---
 
@@ -1020,9 +1024,9 @@ $$
 
 <img src="assets/ts2-7-coin-likelihood.svg" width="560" />
 
-対数尤度を計算すると（$k=\log{}_{10}C_8$ は定数）
+対数をとっても最大になる $p$ は変わらず，積が和になって微分しやすいので，対数尤度を最大化する（$k=\log{}_{10}C_8$ は $p$ によらない定数）：
 $$
-\mathcal{L}(p)=\log\left[{}_{10}C_8\cdot p^8(1-p)^2\right]=k+8\log p+2\log(1-p)
+\mathcal{L}(p):=\log\left[{}_{10}C_8\cdot p^8(1-p)^2\right]=k+8\log p+2\log(1-p)
 $$
 $$
 \mathcal{L}'(p)=\frac8p-\frac{2}{1-p}=0\quad\Longrightarrow\quad\hat p=0.8
@@ -1032,9 +1036,9 @@ $$
 
 # AR(1) モデルの尤度：条件付き分布による分解
 
-最尤法では $\varepsilon_t$ の**分布を定める必要がある**（OLS との一番の違い）。ここでは $\varepsilon_t\sim\mathrm{iid}\,N(0,\sigma^2)$，推定するパラメータは $\boldsymbol\theta=(c,\phi,\sigma^2)'$。連続分布では1点の確率は0なので，**確率密度**を $\boldsymbol\theta$ の関数とみたものを尤度とする。
+最尤法では $\varepsilon_t$ の**分布を定める必要がある**（OLS との一番の違い）。ここでは $\varepsilon_t\sim\mathrm{iid}\,N(0,\sigma^2)$，推定するパラメータは $\boldsymbol\theta:=(c,\phi,\sigma^2)'$。連続分布では1点の確率は0なので，**確率密度**を $\boldsymbol\theta$ の関数とみたものを尤度とする。
 
-ベイズの法則 $f_{X,Y}(x,y)=f_{X|Y}(x|y)f_Y(y)$ と，AR(1) では条件付き分布が直前の値にしか依存しないことから
+観測値は互いに独立ではないので，同時密度を各時点の密度の単純な積にはできない。そこで，$f_{X,Y}(x,y)=f_{X|Y}(x|y)f_Y(y)$ を使って条件付き密度の積に分解する。AR(1) の条件付き分布は直前の値にしか依存しないので
 $$
 f_{Y_2,Y_1|Y_0}(y_2,y_1|y_0;\boldsymbol\theta)=f_{Y_2|Y_1}(y_2|y_1;\boldsymbol\theta)\cdot f_{Y_1|Y_0}(y_1|y_0;\boldsymbol\theta)
 $$
@@ -1057,7 +1061,7 @@ $$
 $$
 \mathcal{L}(\boldsymbol\theta)=-\frac T2\log(2\pi)-\frac T2\log(\sigma^2)-\sum_{t=1}^{T}\frac{(y_t-c-\phi y_{t-1})^2}{2\sigma^2}
 $$
-- $c,\phi$ についての最大化は $\sum(y_t-c-\phi y_{t-1})^2$ の最小化と同じ ⇒ **係数の最尤推定量は OLS 推定量 (2.28)(2.29) そのもの**
+- $c,\phi$ を含むのは第3項だけなので，$c,\phi$ についての最大化は $\sum(y_t-c-\phi y_{t-1})^2$ の最小化と同じ ⇒ **係数の最尤推定量は OLS 推定量 (2.28)(2.29) そのもの**
 - 撹乱項の分散の最尤推定量は
 $$
 \hat\sigma^2=\frac1T\sum_{t=1}^{T}(y_t-\hat c-\hat\phi y_{t-1})^2
@@ -1068,7 +1072,7 @@ $$
 
 # 【補足】$\hat\sigma^2$ の導出と OLS の $s^2$ との違い
 
-$\mathrm{SSR}=\sum(y_t-\hat c-\hat\phi y_{t-1})^2$ とおき，$\mathcal{L}$ を $\sigma^2$ で微分して0とおくと
+$\mathrm{SSR}:=\sum(y_t-\hat c-\hat\phi y_{t-1})^2$ とおき，$\mathcal{L}$ を $\sigma^2$ で微分して0とおくと
 $$
 \frac{\partial\mathcal{L}}{\partial\sigma^2}=-\frac{T}{2\sigma^2}+\frac{\mathrm{SSR}}{2(\sigma^2)^2}=0
 \quad\Longrightarrow\quad
@@ -1086,20 +1090,30 @@ $T$ が大きければ両者の差は無視できる。
 
 # 条件付き最尤法と一般の場合
 
-**初期値の扱い**：$y_0$ は**所与**として扱うことがほとんど（確率変数として扱うほうが正確だが計算が複雑で，$T$ が大きければ影響は無視できる）。これを**条件付き最尤法**という。
+**初期値の扱い**：$y_0$ は**所与**（すでに分かっている定数）として扱うことが多い。確率変数として扱うほうが正確だが，計算が複雑になるうえ，$T$ が大きければ $y_0$ の影響は無視できるからである。これを**条件付き最尤法**という。
 
-**一般化**：ARMA や GARCH モデルにも，条件付き分布を置き換えるだけで一般化できる。時点 $t-1$ までに利用可能な**情報集合**を $\Omega_{t-1}$ とすると
+**一般化**：(2.31) の条件付き分布を，それぞれのモデルから導かれる $y_t$ の条件付き分布に置き換えれば，ARMA や GARCH モデルにも同じ方法を使える。時点 $t-1$ までに利用可能な**情報集合**を $\Omega_{t-1}$ とすると
 $$
 \mathcal{L}(\boldsymbol\theta)=\sum_{t=1}^{T}\log f_{Y_t|\Omega_{t-1}}(y_t|\Omega_{t-1};\boldsymbol\theta)
 \tag{2.34}
 $$
-を最大化する $\boldsymbol\theta$ が最尤推定量。MA・ARMA では $\varepsilon$ の初期値も必要になり，期待値の0を用いればよい。
+を最大化する $\boldsymbol\theta$ が最尤推定量。MA・ARMA では，$\varepsilon_t$ を順に計算するために $\varepsilon$ の初期値も必要になるが，期待値の0を用いればよい。
+
+---
+
+# 最尤推定量の性質
 
 <div class="thm">
 
-**定理2.5（最尤推定量の性質）**：ARMA 過程の最尤推定量は (1) 一致推定量，(2) 基準化したものは漸近的に正規分布，(3) 一致推定量の中で漸近的に最小の分散共分散行列をもつ（分布の仮定が正しければ最も有効）。
+**定理2.5（最尤推定量の性質）**：ARMA 過程の最尤推定量は 
+
+1. 一致推定量である
+2. 推定誤差を $\sqrt T$ 倍して基準化したものは，漸近的に正規分布に従う
+3. 一致推定量の中で漸近的に最小の分散共分散行列をもつ
 
 </div>
+
+このうち 3 は，標本が大きいとき，最尤推定量よりばらつきの小さい一致推定量はないことを意味する。ただし，これは $\varepsilon_t$ の分布の仮定が正しい場合の性質である。
 
 ---
 
@@ -1107,7 +1121,7 @@ $$
 
 真のモデルが定常かつ反転可能な ARMA($p,q$) 過程であるとして，データに最適な ARMA モデルを決める（Box and Jenkins (1976) の考え方が基礎）。
 
-1. **モデル候補の選択**（2.4.1 項）：標本自己相関と標本偏自己相関で候補を絞る（ARMA は次数が2つあるので，最初に絞ると効率がよい）
+1. **モデル候補の選択**（2.4.1 項）：標本自己相関と標本偏自己相関で候補を絞る（次数 $p,q$ の組み合わせは多く，すべてを推定するのは手間がかかるため）
 2. **情報量規準による選択**（2.4.2 項）：候補を推定し，AIC・SIC で最適なモデルを選ぶ
 3. **モデルの診断**（2.4.3 項）：残差に自己相関が残っていないかを検定する
 
@@ -1116,7 +1130,7 @@ $$
 - AR 過程と ARMA 過程の自己相関の絶対値は**指数的に減衰**
 - MA($q$) 過程の自己相関は **$q+1$ 次以降0**
 
-⇒ 標本自己相関が $q+1$ 次で切断されていれば MA($q$) の可能性が高い。しかし**自己相関だけでは AR と ARMA の区別は難しい** ⇒ 偏自己相関
+標本自己相関が $q+1$ 次から急に0になっていれば（**切断**），MA($q$) の可能性が高い。しかし，AR と ARMA はどちらも減衰するだけなので，**自己相関だけでは区別が難しい**。そこで，次の偏自己相関も用いる。
 
 ---
 
@@ -1128,7 +1142,7 @@ $$
 
 </div>
 
-- $y_t$ と $y_{t-k}$ は $y_{t-1}$ や $y_{t-2}$ を通じて相関している可能性があるので，間のデータの影響を除いて評価する。
+- 例えば AR(1) の $y_t$ は $y_{t-2}$ を直接には含まないが，$y_{t-1}$ を通じて相関をもつ（$\rho_2=\phi_1^2$）。偏自己相関は，このような間接的な相関を除き，直接の関係だけを測る。
 - **AR($p$)**：$y_t$ から $y_{t-1},\dots,y_{t-p}$ の影響を除くと自己相関のない $\varepsilon_t$ だけが残る ⇒ **$p+1$ 次以降の偏自己相関は0**
 - **MA**：AR($\infty$) で書き直せるので無限の偏自己相関をもつが，AR 係数は指数的に減衰するので **偏自己相関も指数的に減衰**。ARMA も同様。
 
@@ -1162,7 +1176,7 @@ $$
 | MA($q$) | **$q+1$ 次以降0** | 減衰していく |
 | ARMA | 減衰していく | 減衰していく |
 
-例えば，標本自己相関が減衰していく傾向があり，標本偏自己相関が4次以降0に近ければ AR(3) の可能性が高い。ただし **MA と ARMA は偏自己相関から区別するのは難しい**。
+例えば，標本自己相関が減衰していく傾向があり，標本偏自己相関が4次以降0に近ければ AR(3) の可能性が高い。ただし，**MA と ARMA の偏自己相関はどちらも減衰するので，偏自己相関だけでは区別が難しい**。
 
 ---
 
@@ -1181,7 +1195,7 @@ $$
 2. 「減衰している」と「切断されている」の差は微妙で，**判断は主観的にならざるを得ない**。
 3. そもそも標本自己相関・標本偏自己相関だけでは **ARMA 過程の次数は決められない**。
 
-⇒ 通常は，標本自己相関や標本偏自己相関で**保守的に複数のモデル候補を選択**した後，**客観的な基準**で最良のモデルを選ぶ。その客観的な基準を与えるのが**情報量規準**である。
+⇒ 通常は，標本自己相関や標本偏自己相関で**可能性のあるモデルを多めに候補として残した**後，**客観的な基準**で最良のモデルを選ぶ。その客観的な基準を与えるのが**情報量規準**である。
 
 ---
 
@@ -1189,14 +1203,20 @@ $$
 
 **情報量規準** (information criterion) は最尤法の推定結果を基に最適なモデルを選択する客観的な基準であり，一般に
 $$
-\mathrm{IC}=-2\mathcal{L}(\hat{\boldsymbol\theta})+p(T)k
+\mathrm{IC}:=-2\mathcal{L}(\hat{\boldsymbol\theta})+p(T)k
 \tag{2.35}
 $$
-で定義される。$\mathcal{L}(\hat{\boldsymbol\theta})$ は最大対数尤度，$T$ は標本数，$p(T)$ は $T$ の関数，$k$ は推定したパラメータの数。
+で定義される。$\mathcal{L}(\hat{\boldsymbol\theta})$ は最大対数尤度，$T$ は標本数，$p(T)$ は $T$ の関数，$k$ は推定したパラメータの数。**情報量規準が最も小さいモデル**を最適なモデルとして選ぶ。
+
+---
+
+# 情報量規準の2つの項の意味
+
+(2.35) の2つの項は，それぞれ次の意味をもつ。
 
 - 第1項：**モデルの当てはまり**。モデルを複雑にすると必ず小さくなる。
-- 第2項：モデルが複雑になることへの**ペナルティー**（パラメータの推定精度が下がるため）。
-- 両者のトレードオフにより，モデルが過剰に複雑になるのを防ぐ。**情報量規準を最小にするモデルが最適**。
+- 第2項：モデルが複雑になることへの**ペナルティー**。パラメータが増えるほど，1つ1つの推定精度が下がるため。
+- 第1項だけで選ぶと，常に最も複雑なモデルが選ばれてしまう。第2項を加えることで，当てはまりの改善がパラメータの増加に見合うかを評価する。
 
 > 実際には第2項は平均対数尤度や事後確率の計算で必要になる項（AIC では平均対数尤度のバイアス補正）であり，「ペナルティー」はその解釈（小西・北川, 2004）。$T$ で割って定義する場合もある。
 
@@ -1205,10 +1225,10 @@ $$
 # AIC と SIC
 
 $$
-\mathrm{AIC}=-2\mathcal{L}(\hat{\boldsymbol\theta})+2k\qquad(\text{赤池情報量規準：}p(T)=2)
+\mathrm{AIC}:=-2\mathcal{L}(\hat{\boldsymbol\theta})+2k\qquad(\text{赤池情報量規準：}p(T)=2)
 $$
 $$
-\mathrm{SIC}=-2\mathcal{L}(\hat{\boldsymbol\theta})+\log(T)\,k\qquad(\text{Schwarz 情報量規準，BIC：}p(T)=\log T)
+\mathrm{SIC}:=-2\mathcal{L}(\hat{\boldsymbol\theta})+\log(T)\,k\qquad(\text{Schwarz 情報量規準，BIC：}p(T)=\log T)
 $$
 
 - $\log T>2$，すなわち $T\geqq8$ なら SIC のほうがペナルティーが大きい ⇒ **SIC は AIC より小さいモデルを選ぶ傾向**。2つが同じモデルを選ぶとは限らない。
@@ -1216,7 +1236,7 @@ $$
 $$
 \lim_{T\to\infty}P(\hat p<p)=0,\quad \lim_{T\to\infty}P(\hat p>p)>0,\qquad \lim_{T\to\infty}P(\tilde p=p)=1
 $$
-AIC は過少には選ばないが過大なモデルを選ぶ確率が0にならない（**一致性をもたない**）。SIC は**一致性をもつ**。
+標本数を増やすと真の次数を選ぶ確率が1に近づく性質を**一致性**という。SIC は一致性をもつが，AIC は真の次数より大きいモデルを選ぶ確率が0にならないので，一致性をもたない。
 
 ---
 
@@ -1224,7 +1244,7 @@ AIC は過少には選ばないが過大なモデルを選ぶ確率が0になら
 
 SIC が優れているように見えるが，必ずしもそうではない。
 
-- 真のモデルが AR($\infty$) の場合，**AIC はある種の漸近最適性をもつ**。
+- 真のモデルが AR($\infty$) の場合，**AIC はある種の漸近最適性をもつ**（標本数が大きいとき，予測誤差がほぼ最小になるモデルを選ぶ）。
 - AIC が過大なモデルを選んでも，標本数が大きくなれば過大な部分のパラメータの最尤推定量は真の値0に収束するので，それほど大きな問題ではない。
 - AIC と SIC が異なるモデルを選んだ場合，どちらを採用するかは難しく，**分析者に委ねられる部分が多い**。
 
@@ -1236,7 +1256,7 @@ AIC や SIC は後の章のより複雑なモデルにも適用できるが，�
 
 最適なモデルを選んだ後，そのモデルが適切かを診断する。真のモデルでは $\varepsilon_t$ はホワイトノイズなので，モデルが適切なら**残差 $\hat\varepsilon_t$ もほとんど自己相関をもたない**はず。
 
-⇒ 1.4 節の方法で**残差の自己相関を検定**する。ただし推定値 $\hat\varepsilon_t$ を使う検定なので修正が必要：
+⇒ 1.4 節の方法で**残差の自己相関を検定**する。ただし，残差はデータに合うように推定したモデルから計算した値なので，真の $\varepsilon_t$ よりも自己相関が小さめに出る。その分だけ，検定で使う分布を修正する必要がある：
 
 <div class="thm">
 
@@ -1248,7 +1268,7 @@ $$
 
 </div>
 
-$Q(m)$ が $\chi^2(m-p-q)$ の95%点より大きければ帰無仮説を棄却し，モデルはあまり良いとはいえないので，何らかの修正を考える。
+$Q(m)$ が $\chi^2(m-p-q)$ の95%点より大きければ帰無仮説を棄却し，残差に自己相関が残っていると判断する。その場合は，次数を増やすなどしてモデルを修正する。
 
 ---
 
@@ -1283,7 +1303,7 @@ AIC では **AR(4)**，SIC では **ARMA(1,2)** が選択される。両方を�
 - 残差のコレログラムでは，どちらも8期に有意な自己相関が残るが，短期の自己相関はかなり説明できている
 - 10期までのかばん検定：AR(4) は $\chi^2(10-4)=\chi^2(6)$ と比較して P 値 0.149，ARMA(1,2) は $Q(10)=11.32$ を $\chi^2(10-1-2)=\chi^2(7)$ と比較して P 値 0.125
 
-⇒ どちらも帰無仮説を棄却できず，**ともに適切なモデル**。どちらかを用いて予測などを行えばよい。
+どちらも「残差に自己相関がない」という帰無仮説を棄却できないので，**ともに適切なモデル**と判断し，どちらかを用いて予測などを行えばよい。
 
 ---
 
@@ -1299,7 +1319,7 @@ AIC では **AR(4)**，SIC では **ARMA(1,2)** が選択される。両方を�
 
 **解答の方針**：例2.7の手順（標本自己相関・偏自己相関 → 候補 → AIC/SIC → 残差のかばん検定，自由度 $m-p-q$）をそのまま適用する。
 
-> 教科書の配布データ（economicdata.xls, arma.xls）は配布ページの閉鎖により入手できない。問題2.6 と同じ手順を，ARMA 過程から発生させたデータで行ったものを**付録の実験2**に示す。
+> 問題2.6 と同じ手順を，ARMA 過程から発生させたデータで行ったものを**付録の実験2**に示す。
 
 ---
 
@@ -1346,7 +1366,7 @@ $y_t=0.9y_{t-1}+\varepsilon_t$，$\varepsilon_t\sim\mathrm{iid}\,N(0,1)$ から�
 - OLS 推定量は**下方にバイアス**をもつ（AR 過程では説明変数 $y_{t-1}$ が過去の誤差項と相関するため，不偏にならない）。
 - バイアスは $T$ が大きくなるとほぼ $1/T$ の速さで消える ⇒ **一致性**（定理2.4(1)）。
 - 分布は $\phi$ が1に近いほど左に歪む。$\phi=1$（単位根）ではさらに特殊な分布になる（第5章の DF 検定の背景）。
-- 近似式 $E(\hat\phi)\approx\phi-(1+3\phi)/T$ は定数項を推定する場合の漸近展開（Kendall, 1954）。$T=25$ のような小標本では近似の精度も落ちる。
+- 近似式 $E[\hat\phi]\approx\phi-(1+3\phi)/T$ は定数項を推定する場合の漸近展開（Kendall, 1954）。$T=25$ のような小標本では近似の精度も落ちる。
 
 ---
 

@@ -54,7 +54,7 @@ style: |
 1. 複数の変数を使って**予測精度を上げる**
 2. **変数間の動学的関係**を分析する：グレンジャー因果性・インパルス応答関数・分散分解
 
-推定も容易なので，1980年代以降マクロ経済学・ファイナンスで頻繁に使われている。
+最小2乗法で推定できる手軽さもあり，マクロ経済学・ファイナンスで頻繁に使われている。
 
 - **4.1 弱定常ベクトル過程**：期待値・自己共分散行列・ベクトルホワイトノイズ
 - **4.2 VAR モデル**：定常条件，推定，次数選択
@@ -68,32 +68,32 @@ style: |
 
 # 4.1 弱定常ベクトル過程：変数の選択
 
-VAR 解析は，動学的関係に興味のある変数からなる $n\times1$ ベクトル $\mathbf y_t=(y_{1t},\dots,y_{nt})'$ を決めることから始まる。
+VAR 解析は，動学的関係に興味のある変数からなる $n\times1$ ベクトル $\mathbf y_t:=(y_{1t},\dots,y_{nt})'$ を決めることから始まる。
 
 - 国際株式市場の関係：日本・アメリカ・イギリスの株式収益率など
 - 金融政策の効果：鉱工業生産指数・コールレート・マネタリーベース・物価など
 
 **注意点**
-- 興味のある変数はすべて含めるべきだが，**変数を増やすとモデルが大きくなり推定精度が落ちる**。
-- GDP のように四半期でしか得られないマクロデータでは，標本数とモデルの大きさのバランスが特に重要。
-- VAR 解析では**変数を並べる順序**も重要になる（4.4 節）。
+- 興味のある変数はすべて含めるべきだが，**変数を増やすと推定するパラメータが急激に増え，1つ1つの推定精度が落ちる**。
+- GDP のように四半期でしか得られないデータは，20年分でも標本数が80しかない。このような場合は，変数を絞ることが特に重要になる。
+- VAR 解析では，**変数を並べる順序**によって一部の分析結果が変わるので，順序の決め方も重要になる（4.4 節）。
 
 ---
 
 # 期待値・自己共分散行列・自己相関行列
 
-**期待値ベクトル**：$E(\mathbf y_t)=[E(y_{1t}),\dots,E(y_{nt})]'$
+**期待値ベクトル**：$E[\mathbf y_t]:=[E[y_{1t}],\dots,E[y_{nt}]]'$
 
-**$k$ 次自己共分散行列**：$(i,j)$ 成分が $\mathrm{Cov}(y_{it},y_{j,t-k})$ の $n\times n$ 行列
+**$k$ 次自己共分散行列**：$(i,j)$ 成分が $\mathrm{Cov}[y_{it},y_{j,t-k}]$ の $n\times n$ 行列
 $$
-\mathrm{Cov}(\mathbf y_t,\mathbf y_{t-k})=\big[\mathrm{Cov}(y_{it},y_{j,t-k})\big]_{ij}
+\mathrm{Cov}[\mathbf y_t,\mathbf y_{t-k}]:=\big[\mathrm{Cov}[y_{it},y_{j,t-k}]\big]_{ij}
 $$
 - 対角成分は各変数の $k$ 次自己共分散。$k=0$ なら通常の分散共分散行列（対称）。
-- $k\neq0$ では**対称行列にならない**（$y_1$ が $y_2$ を先導するなら，$\mathrm{Cov}(y_{1t},y_{2,t-k})\neq\mathrm{Cov}(y_{2t},y_{1,t-k})$）。
+- $k\neq0$ では**対称行列にならない**（$y_1$ が $y_2$ を先導するなら，$\mathrm{Cov}[y_{1t},y_{2,t-k}]\neq\mathrm{Cov}[y_{2t},y_{1,t-k}]$）。
 
 期待値と自己共分散行列が $t$ に依存しないとき**弱定常**（共分散定常）。期待値を $\boldsymbol\mu$，$k$ 次自己共分散行列を $\boldsymbol\Gamma_k$ と書く。1変量では $\gamma_k=\gamma_{-k}$ だったが，多変量では $\boldsymbol\Gamma_k=\boldsymbol\Gamma_{-k}$ **ではなく** $\boldsymbol\Gamma_k=\boldsymbol\Gamma'_{-k}$ が成り立つ（→ 問題4.1）。
 
-**$k$ 次自己相関行列**：$\boldsymbol\rho_k=[\mathrm{Corr}(y_{it},y_{j,t-k})]_{ij}=\mathbf D^{-1/2}\boldsymbol\Gamma_k\mathbf D^{-1/2}$，$\mathbf D=\mathrm{diag}(\mathrm{Var}(y_1),\dots,\mathrm{Var}(y_n))$
+**$k$ 次自己相関行列**：$\boldsymbol\rho_k:=[\mathrm{Corr}[y_{it},y_{j,t-k}]]_{ij}=\mathbf D^{-1/2}\boldsymbol\Gamma_k\mathbf D^{-1/2}$，$\mathbf D:=\mathrm{diag}(\mathrm{Var}[y_1],\dots,\mathrm{Var}[y_n])$
 
 ---
 
@@ -116,7 +116,7 @@ $$
 $$
 （$(\mathbf a\mathbf b')'=\mathbf b\mathbf a'$ を使った）。転置をとれば $\boldsymbol\Gamma_k=\boldsymbol\Gamma'_{-k}$。$\blacksquare$
 
-- 成分で書くと $\mathrm{Cov}(y_{it},y_{j,t-k})=\mathrm{Cov}(y_{jt},y_{i,t+k})$：「$y_i$ と $k$ 期前の $y_j$」は「$y_j$ と $k$ 期後の $y_i$」と同じ。
+- 成分で書くと $\mathrm{Cov}[y_{it},y_{j,t-k}]=\mathrm{Cov}[y_{jt},y_{i,t+k}]$：「$y_i$ と $k$ 期前の $y_j$」は「$y_j$ と $k$ 期後の $y_i$」と同じ。
 - 同様に $\boldsymbol\rho_k=\boldsymbol\rho'_{-k}$。$n=1$ なら転置は意味がなく $\gamma_k=\gamma_{-k}$ に戻る。
 
 ---
@@ -127,8 +127,8 @@ $$
 
 **定義（ベクトルホワイトノイズ）**：すべての時点 $t$ で
 $$
-E(\boldsymbol\varepsilon_t)=\mathbf 0,\qquad
-E(\boldsymbol\varepsilon_t\boldsymbol\varepsilon_{t-k}')=\begin{cases}\boldsymbol\Sigma,&k=0\\ \mathbf 0,&k\neq0\end{cases}
+E[\boldsymbol\varepsilon_t]=\mathbf 0,\qquad
+E[\boldsymbol\varepsilon_t\boldsymbol\varepsilon_{t-k}']=\begin{cases}\boldsymbol\Sigma,&k=0\\ \mathbf 0,&k\neq0\end{cases}
 $$
 を満たすとき，$\boldsymbol\varepsilon_t$ を**ベクトルホワイトノイズ**といい，$\boldsymbol\varepsilon_t\sim\mathrm{W.N.}(\boldsymbol\Sigma)$ と書く。
 
@@ -136,7 +136,7 @@ $$
 
 - $\boldsymbol\Sigma$ は $n\times n$ の正定値行列で，**対角行列である必要はない**。
 - つまり，**異時点ではどの成分も無相関**だが，**同時点では成分同士が相関してよい**。
-- この同時点の相関の扱いが，インパルス応答関数（4.4 節）の議論の中心になる。
+- 同時点で相関していると，ある変数だけが動いたときの影響を取り出しにくい。この相関をどう扱うかが，インパルス応答関数（4.4 節）の議論の中心になる。
 
 ---
 
@@ -161,7 +161,7 @@ y_{2t}=c_2+\phi_{21}y_{1,t-1}+\phi_{22}y_{2,t-1}+\varepsilon_{2t}
 \boldsymbol\Sigma=\begin{pmatrix}\sigma_1^2&\rho\sigma_1\sigma_2\\ \rho\sigma_1\sigma_2&\sigma_2^2\end{pmatrix}
 \tag{4.1}
 $$
-（(4.2) が $\boldsymbol\Sigma$，$\rho=\mathrm{Corr}(\varepsilon_{1t},\varepsilon_{2t})$）。$n$ 本の回帰式からなり，各式は自分の変数を**定数と全変数の $p$ 期の過去**に回帰した形。
+（(4.2) が $\boldsymbol\Sigma$，$\rho=\mathrm{Corr}[\varepsilon_{1t},\varepsilon_{2t}]$）。$n$ 本の回帰式からなり，各式は自分の変数を**定数と全変数の $p$ 期の過去**に回帰した形。
 
 ---
 
@@ -180,7 +180,7 @@ $$
 | 3 | 18 | 27 | 45 | 117 |
 | 5 | 45 | 70 | 120 | 320 |
 
-最も簡単な2変量 VAR(1) でも $2(2+1)+3=9$ 個。月次データで12期のラグをとると，3変量でも117個になる ⇒ **VAR は比較的大きなモデル**で，標本数との兼ね合いが重要。
+最も簡単な2変量 VAR(1) でも $2(2+1)+3=9$ 個。月次データで12期のラグをとると，3変量でも117個になる 。このように **VAR はパラメータの多いモデル**なので，標本数に対して $n$ や $p$ を大きくしすぎないように注意する。
 
 ---
 
@@ -252,7 +252,7 @@ $$
 
 定常 VAR の期待値は，両辺の期待値をとって $\boldsymbol\mu=\mathbf c+(\boldsymbol\Phi_1+\cdots+\boldsymbol\Phi_p)\boldsymbol\mu$ より
 $$
-\boldsymbol\mu=E(\mathbf y_t)=(\mathbf I_n-\boldsymbol\Phi_1-\cdots-\boldsymbol\Phi_p)^{-1}\mathbf c
+\boldsymbol\mu=E[\mathbf y_t]=(\mathbf I_n-\boldsymbol\Phi_1-\cdots-\boldsymbol\Phi_p)^{-1}\mathbf c
 $$
 （1変量の (2.10) の一般化）。自己共分散行列は**行列版ユール・ウォーカー方程式**
 $$
@@ -269,13 +269,13 @@ $$
 
 # VAR モデルの推定
 
-- 各方程式は同時点の他の変数を含まないので，**同時方程式モデルではない**。
+- 各方程式は同時点の他の変数を説明変数に含まないので，**同時方程式モデルではない**（説明変数と誤差項が同時点で相関する問題は起きない）。
 - ただし誤差項の相関を通じて方程式同士が関係しており，**見かけ上無関係な回帰 (SUR) モデル**と呼ばれる。SUR は一般に誤差の相関を考慮して全方程式を同時に推定（GLS）する必要がある。
 - ところが VAR は**すべての回帰式が同一の説明変数**（定数と全変数の $p$ 期の過去）をもつ。この場合（Zellner, 1962），
   - 各方程式を**個別に OLS** で推定した係数推定量は漸近有効性をもつ
   - $\boldsymbol\varepsilon_t$ が多変量正規分布なら，**最尤推定量とも一致**する
 
-⇒ VAR の推定は**各方程式を OLS で推定するだけ**でよく，非常に容易。これが VAR 解析が流行した理由の1つ。
+⇒ VAR の推定は**各方程式を OLS で推定するだけ**でよい。この手軽さが，VAR 解析が広まった理由の1つである。
 
 ---
 
@@ -283,7 +283,7 @@ $$
 
 すべての式の説明変数を共通の $T\times(np+1)$ 行列 $\mathbf X$ とし，$i$ 番目の式を $\mathbf y_i=\mathbf X\boldsymbol\beta_i+\boldsymbol\varepsilon_i$ と書く。縦に積むと
 $$
-\mathbf Y=(\mathbf I_n\otimes\mathbf X)\boldsymbol\beta+\boldsymbol\varepsilon,\qquad \mathrm{Var}(\boldsymbol\varepsilon)=\boldsymbol\Sigma\otimes\mathbf I_T
+\mathbf Y=(\mathbf I_n\otimes\mathbf X)\boldsymbol\beta+\boldsymbol\varepsilon,\qquad \mathrm{Var}[\boldsymbol\varepsilon]=\boldsymbol\Sigma\otimes\mathbf I_T
 $$
 GLS 推定量はクロネッカー積の性質 $(\mathbf A\otimes\mathbf B)(\mathbf C\otimes\mathbf D)=\mathbf{AC}\otimes\mathbf{BD}$ を使うと
 $$
@@ -304,9 +304,9 @@ $$
 
 **次数選択**：1変量と同様に情報量規準を使う。VAR は次数が1つだけなので，最大次数 $p_{\max}$ を決めて $p\leqq p_{\max}$ をすべて推定し，AIC や SIC で選ぶことが多い。
 
-- VAR はパラメータが多く，有意でないパラメータも多くなりがち ⇒ AIC・SIC が**必要以上に小さいモデル**を選ぶこともある。
-- マクロ経済変数間の影響はゆっくり伝わることが多いので，目的によっては**経験的に次数を決める**こともある。
-- 標本数が少ない場合は，推定精度を確保できる範囲でできるだけ大きな次数を選ぶこともある。
+- VAR では次数を1つ増やすとパラメータが $n^2$ 個増え，情報量規準のペナルティーが一気に大きくなる。そのため，AIC・SIC が**必要以上に小さいモデル**を選ぶこともある。
+- マクロ経済変数の間では影響がゆっくり伝わることが多い。そこで，月次データなら1年分の12期とするなど，**経験的に次数を決める**こともある。
+- 標本数が少ない場合は，推定精度を確保できる範囲でできるだけ大きな次数を選び，動学的関係の見落としを避けることもある。
 
 ---
 
@@ -323,7 +323,7 @@ $$
 
 # 4.3 グレンジャー因果性
 
-因果関係をデータだけから判断するのは難しく，通常は経済理論に基づく。Granger (1969) は理論に基づかない，**予測を基準とする因果性**を提案した。
+2つの変数が連動していても，どちらが原因かはデータだけでは決められないので，通常は経済理論に基づいて判断する。これに対して Granger (1969) は，理論がなくてもデータから判断できる，**予測を基準とする因果性**を提案した。
 
 <div class="def">
 
@@ -331,9 +331,15 @@ $$
 
 </div>
 
+---
+
+# 一般的なグレンジャー因果性
+
+3変数以上の場合や，複数の変数をまとめて扱う場合には，次のように定義する。
+
 <div class="def">
 
-**定義4.2（一般的なグレンジャー因果性）**：$\mathbf x_t,\mathbf y_t$ をベクトル過程，$\Omega_t$ を時点 $t$ の情報集合，$\tilde\Omega_t$ を $\Omega_t$ から現在と過去の $\mathbf y$ を除いたものとする。$\Omega_t$ に基づく将来の $\mathbf x$ の予測の MSE が $\tilde\Omega_t$ に基づく予測の MSE より（行列の意味で）小さいとき，$\mathbf y_t$ から $\mathbf x_t$ へのグレンジャー因果性が存在するという。
+**定義4.2（一般的なグレンジャー因果性）**：$\mathbf x_t,\mathbf y_t$ をベクトル過程，$\Omega_t$ を時点 $t$ の情報集合，$\tilde\Omega_t$ を $\Omega_t$ から現在と過去の $\mathbf y$ を除いたものとする。$\Omega_t$ に基づく将来の $\mathbf x$ の予測の MSE が $\tilde\Omega_t$ に基づく予測の MSE より小さい（後者から前者を引いた行列が0でない半正定値行列になる）とき，$\mathbf y_t$ から $\mathbf x_t$ へのグレンジャー因果性が存在するという。
 
 </div>
 
@@ -355,9 +361,9 @@ $y_{2t}$ から $y_{1t}$ へのグレンジャー因果性が存在しない $\i
 
 一般に，**$y_2$ から $y_1$ へのグレンジャー因果性がない $\iff$ VAR の $y_1$ の式で $y_2$ に関する係数がすべて0**。
 
-**【補足】なぜ同値か**：$\phi^{(l)}_{12}=0$ なら $y_1$ の式は $y_1$ の過去だけで閉じているので，$y_2$ の過去を加えても1期先予測 $E(y_{1,t+1}\mid\Omega_t)$ は変わらない。逐次予測で考えると $h$ 期先でも $y_1$ の予測に $y_2$ は入らない。逆に係数のどれかが0でなければ，1期先予測で $y_2$ の過去が効いて MSE が下がる。
+**【補足】なぜ同値か**：$\phi^{(l)}_{12}=0$ なら $y_1$ の式は $y_1$ の過去だけで閉じているので，$y_2$ の過去を加えても1期先予測 $E[y_{1,t+1}\mid\Omega_t]$ は変わらない。逐次予測で考えると $h$ 期先でも $y_1$ の予測に $y_2$ は入らない。逆に係数のどれかが0でなければ，1期先予測で $y_2$ の過去が効いて MSE が下がる。
 
-⇒ VAR の枠組みでは，グレンジャー因果性を **$F$ 検定**（係数制約の検定）で調べられる。
+⇒ グレンジャー因果性の有無は，「これらの係数がすべて0」という帰無仮説の **$F$ 検定**で調べられる。
 
 ---
 
@@ -369,7 +375,7 @@ $H_0:\phi^{(1)}_{12}=\phi^{(2)}_{12}=0$ を検定する。
 2. 制約を課した式 $y_{1t}=c_1+\phi^{(1)}_{11}y_{1,t-1}+\phi^{(2)}_{11}y_{1,t-2}+\varepsilon_{1t}$ を OLS で推定し，残差平方和を $\mathrm{SSR}_0$ とする
 3. $F$ 統計量を計算する：
 $$
-F\equiv\frac{(\mathrm{SSR}_0-\mathrm{SSR}_1)/2}{\mathrm{SSR}_1/(T-5)}
+F:=\frac{(\mathrm{SSR}_0-\mathrm{SSR}_1)/2}{\mathrm{SSR}_1/(T-5)}
 \tag{4.5}
 $$
 4. $2F$ は漸近的に $\chi^2(2)$ に従うので，$\chi^2(2)$ の95%点（5.99）より大きければ $H_0$ を棄却し，**$y_2$ は $y_1$ の予測に有用**と結論する
@@ -380,7 +386,7 @@ $$
 
 **$n$ 変量 VAR($p$) の一般形**：制約の数を $r$ として
 $$
-F\equiv\frac{(\mathrm{SSR}_0-\mathrm{SSR}_1)/r}{\mathrm{SSR}_1/(T-np-1)},\qquad rF\ \xrightarrow{d}\ \chi^2(r)
+F:=\frac{(\mathrm{SSR}_0-\mathrm{SSR}_1)/r}{\mathrm{SSR}_1/(T-np-1)},\qquad rF\ \xrightarrow{d}\ \chi^2(r)
 $$
 
 > 通常の回帰では $F$ は正確に $F(r,T-np-1)$ 分布に従うが，VAR では説明変数に過去の被説明変数が含まれるので，**漸近的にのみ**正当化される。
@@ -389,7 +395,7 @@ $$
 
 # 【補足】$F$ 統計量の意味と自由度
 
-- $\mathrm{SSR}_0\geqq\mathrm{SSR}_1$（制約を課すと当てはまりは悪くなる）。**$y_2$ の過去を除いたときの当てはまりの悪化**を，誤差分散の推定値 $\mathrm{SSR}_1/(T-np-1)$ で基準化して測っている。
+- $\mathrm{SSR}_0\geqq\mathrm{SSR}_1$（制約を課すと当てはまりは悪くなる）。**$y_2$ の過去を除いたときの当てはまりの悪化**を，誤差分散の推定値 $\mathrm{SSR}_1/(T-np-1)$ で割り，データの単位や誤差の大きさによらない値にして測っている。
 - 分母の $T-np-1$：$y_1$ の式の係数は定数を含めて $np+1$ 個（2変量 VAR(2) なら $2\cdot2+1=5$ で，(4.5) の $T-5$ に一致）。
 - 分子の $r$：$y_2$ から $y_1$ への因果性なら，$y_2$ のラグ $p$ 個の係数が0という $r=p$ 個の制約。
 - $rF$ はワルド統計量に（漸近的に）一致し，$\chi^2(r)$ に従う。
@@ -428,7 +434,7 @@ $$
 
 時系列 $y_t$ が別の時系列 $x_t$ と期待値0の誤差 $\varepsilon_t$ を使って
 $$
-y_t=c+\sum_{k=0}^{\infty}b_kx_{t-k}+\varepsilon_t,\qquad \mathrm{Cov}(x_t,\varepsilon_s)=0\quad\forall t,s
+y_t=c+\sum_{k=0}^{\infty}b_kx_{t-k}+\varepsilon_t,\qquad \mathrm{Cov}[x_t,\varepsilon_s]=0\quad\forall t,s
 $$
 と書けるとき，$y_t$ は $x_t$ の**分布ラグモデル**に従うという。
 
@@ -439,7 +445,7 @@ $$
 y_t\text{ から }x_t\text{ へのグレンジャー因果性がない}\iff y_t\text{ が }x_t\text{ の分布ラグモデルで表現できる}
 $$
 
-（右から左は上の議論から，左から右も示せる。）「$x$ は $y$ に対して外生的」という概念と結びつく。
+（右から左は上の議論から，左から右も示せる。）このとき $x$ の動きは $y$ の影響を受けずに決まるので，「$x$ は $y$ に対して外生的」という概念と結びつく。
 
 ---
 
@@ -467,7 +473,7 @@ $$
 **短所**
 - **通常の因果性とは異なる**。グレンジャー因果性は通常の因果性が存在するための必要条件ではあるが，十分条件ではない。
 - **向きが逆になることもある**：通常の因果性は $x\to y$ なのに，グレンジャー因果性は $y\to x$ の向きにだけ存在することもありうる（付録の実験2：株価が将来の配当を先取りする例）。
-- **定性的概念**であり，関係の強さが測れない。
+- 因果性が**あるかないか**だけを表す概念であり，影響がどのくらい大きいかは測れない。
 
 ⇒ 経済理論などで因果の向きがはっきりしている場合を除き，**「予測に有用かどうか」という定義どおりの意味で解釈する**のがよい。強さを測るには次のインパルス応答関数・分散分解を使う。
 
@@ -477,7 +483,7 @@ $$
 
 **インパルス応答関数** (IRF; impulse response function)：ある変数へのショックが，その変数や他の変数の値に与える影響を**定量的に**分析する。
 
-注意：VAR では**ショックの識別の仕方によって，複数の IRF が存在する**。
+注意：撹乱項は同時点で相関しうるので，「ある変数だけのショック」の定め方は1つではない。**ショックをどう定めるか（識別）によって，複数の IRF が存在する**。
 
 - 4.4.1 **非直交化** IRF：撹乱項 $\varepsilon_{jt}$ そのものにショックを与える（問題点あり）
 - 4.4.2 **直交化** IRF：撹乱項を互いに無相関な成分に分解してからショックを与える
@@ -489,14 +495,14 @@ $$
 </div>
 
 $$
-\mathrm{IRF}_{ij}(k)=\frac{\partial y_{i,t+k}}{\partial\varepsilon_{jt}},\qquad k=0,1,2,\dots
+\mathrm{IRF}_{ij}(k):=\frac{\partial y_{i,t+k}}{\partial\varepsilon_{jt}},\qquad k=0,1,2,\dots
 $$
 
 ---
 
 # 非直交化 IRF の計算例
 
-$\varepsilon$ の確定的な変化に対する $y$ の確定的な変化を調べる（1標準偏差なら $\sqrt{\mathrm{Var}(\varepsilon_{jt})}$ を掛ける）。
+ある時点の $\varepsilon$ だけを1動かしたときの $y$ の変化を計算する。
 $$
 \begin{cases}
 y_{1t}=-1+0.6y_{1,t-1}+0.3y_{2,t-1}+\varepsilon_{1t}\\
@@ -545,7 +551,7 @@ $$
 
 非直交化 IRF は，$\varepsilon_{jt}$ **だけ**にショックを与えたときの反応を調べる。しかし撹乱項は同時点で互いに相関している。(4.7) より
 $$
-\mathrm{Corr}(\varepsilon_{1t},\varepsilon_{2t})=\frac{1.2}{\sqrt{4\times1}}=0.6
+\mathrm{Corr}[\varepsilon_{1t},\varepsilon_{2t}]=\frac{1.2}{\sqrt{4\times1}}=0.6
 $$
 と比較的強い正の相関があり，$\varepsilon_{1t}$ が上昇すれば $\varepsilon_{2t}$ も上昇する可能性が高い。
 
@@ -572,12 +578,12 @@ $$
 $$
 （$\mathbf A$：対角成分が1の下三角行列，$\mathbf D$：対角行列）と三角分解できる。直交化撹乱項を
 $$
-\mathbf u_t=\mathbf A^{-1}\boldsymbol\varepsilon_t
+\mathbf u_t:=\mathbf A^{-1}\boldsymbol\varepsilon_t
 \tag{4.10}
 $$
-とすると $\mathrm{Var}(\mathbf u_t)=\mathbf A^{-1}\boldsymbol\Sigma(\mathbf A')^{-1}=\mathbf D$ で無相関。$u_{jt}$ は**各変数固有の変動**とみなされ，
+とすると $\mathrm{Var}[\mathbf u_t]=\mathbf A^{-1}\boldsymbol\Sigma(\mathbf A')^{-1}=\mathbf D$ で無相関。$u_{jt}$ は**各変数固有の変動**とみなされ，
 $$
-\mathrm{IRF}_{ij}(k)=\frac{\partial y_{i,t+k}}{\partial u_{jt}},\qquad k=0,1,2,\dots
+\mathrm{IRF}_{ij}(k):=\frac{\partial y_{i,t+k}}{\partial u_{jt}},\qquad k=0,1,2,\dots
 \tag{4.11}
 $$
 
@@ -585,18 +591,18 @@ $$
 
 # コレスキー分解と1標準偏差のショック
 
-1標準偏差のショックを与えたいときは (4.11) に $\sqrt{\mathrm{Var}(u_{jt})}$ を掛ければよいが，**コレスキー分解**を使って直接計算することもできる。$\mathbf D^{1/2}$ を $u_{jt}$ の標準偏差を並べた対角行列とすると，$\mathbf P\equiv\mathbf{AD}^{1/2}$ として
+1標準偏差のショックを与えたいときは (4.11) に $\sqrt{\mathrm{Var}[u_{jt}]}$ を掛ければよいが，**コレスキー分解**を使って直接計算することもできる。$\mathbf D^{1/2}$ を $u_{jt}$ の標準偏差を並べた対角行列とすると，$\mathbf P:=\mathbf{AD}^{1/2}$ として
 $$
 \boldsymbol\Sigma=\mathbf{AD}^{1/2}\mathbf D^{1/2}\mathbf A'=\mathbf{PP}'
 \tag{4.12}
 $$
 これは $\boldsymbol\Sigma$ のコレスキー分解で，$\mathbf P$ を**コレスキー因子**という。
 $$
-\mathbf v_t=\mathbf P^{-1}\boldsymbol\varepsilon_t=\mathbf D^{-1/2}\mathbf A^{-1}\boldsymbol\varepsilon_t=\mathbf D^{-1/2}\mathbf u_t
+\mathbf v_t:=\mathbf P^{-1}\boldsymbol\varepsilon_t=\mathbf D^{-1/2}\mathbf A^{-1}\boldsymbol\varepsilon_t=\mathbf D^{-1/2}\mathbf u_t
 $$
 $v_{jt}$ は $u_{jt}$ をその標準偏差で割ったもの（分散1）なので，**$v_{jt}$ に1単位のショック＝$u_{jt}$ に1標準偏差のショック**。
 
-計量分析ソフトのデフォルト出力は1標準偏差のショックの IRF であることが多く，多くのソフトでコレスキー分解が使われているのはこのため。VMA 表現を使うと，1標準偏差の直交化 IRF は $\boldsymbol\Psi_k\mathbf P$ の $(i,j)$ 成分。
+計量分析ソフトは標準で1標準偏差のショックの IRF を出力することが多く，それを直接計算できるコレスキー分解が使われている。VMA 表現を使うと，1標準偏差の直交化 IRF は $\boldsymbol\Psi_k\mathbf P$ の $(i,j)$ 成分。
 
 ---
 
@@ -612,7 +618,7 @@ $$
 \begin{cases}
 y_{1t}=-1+0.6y_{1,t-1}+0.3y_{2,t-1}+u_{1t}\\
 y_{2t}=1+0.1y_{1,t-1}+0.8y_{2,t-1}+0.3u_{1t}+u_{2t}
-\end{cases},\qquad \mathbf D=\mathrm{Var}(\mathbf u_t)=\begin{pmatrix}4&0\\0&0.64\end{pmatrix}
+\end{cases},\qquad \mathbf D=\mathrm{Var}[\mathbf u_t]=\begin{pmatrix}4&0\\0&0.64\end{pmatrix}
 $$
 $u_1$ に1単位のショック：$\mathrm{IRF}_{11}(0)=1$，$\mathrm{IRF}_{21}(0)=0.3$（**非直交化との大きな違い**）。以降は (4.8) と同じ漸化式で
 $$
@@ -640,9 +646,9 @@ $$
 
 - $k<m$ なら，$u_{kt}$ は $\varepsilon_{mt}$ に影響するが，$\varepsilon_{kt}$ は $u_{mt}$ の影響を受けない。
 - つまり **$y_k$ 固有のショックは同時点の $y_m$ に影響するが，$y_m$ 固有のショックは同時点の $y_k$ に影響しない**。
-- これは**変数が外生性の高い順に並んでいる**ことを意味する。
+- これは，他の変数から同時点の影響を受けにくい変数ほど前にある，つまり**変数が外生性の高い順に並んでいる**ことを意味する。
 
-⇒ IRF を計算するときは再帰的構造を仮定していることに注意し，**その仮定ができるだけ自然になるように変数を並べる**必要がある。
+⇒ 直交化 IRF は再帰的構造を仮定して計算される。そのため，**「前の変数は後の変数のショックに同時点では反応しない」といえる順に変数を並べる**必要がある。
 
 ---
 
@@ -663,18 +669,18 @@ $$
 # 変数の順序に関する注意
 
 - 外生性の高い順序が見つかっても，**再帰的構造はさらに強い仮定**である。週次データで「アメリカが最も外生的」と仮定すると，日本やイギリスのショックが**1週間アメリカ市場にまったく影響しない**ことまで仮定してしまう。
-- それでも IRF を使う限りこの仮定は必要 ⇒ 強い仮定を課していることを認識し，できるだけ妥当な順序を探す。
+- それでも，直交化 IRF を計算するにはこの仮定が必要である。結果は仮定に左右されることを意識し，できるだけ妥当な順序を探す。
 - 複数の順序が考えられる場合は，**複数の順序で試して主要な結果が変わらないことを確認**することが重要。
 
 **順序が影響するもの・しないもの**
-- 変数の順序は**係数や $\boldsymbol\Sigma$ の推定には影響しない** ⇒ 情報量規準やグレンジャー因果性検定の結果は変わらない
+- 変数の順序は**係数や $\boldsymbol\Sigma$ の推定には影響しない** （方程式を並べ替えるだけなので）⇒ 情報量規準やグレンジャー因果性検定の結果は変わらない
 - 変わるのは直交化撹乱項の計算を使う **IRF と分散分解だけ**
 
 ---
 
 # 例4.5：国際株式市場の IRF 分析
 
-例4.3 のデータで，日本・イギリス・アメリカの順（外生性の高い順）の VAR(3) から1標準偏差の IRF を計算（教科書の図4.1）。
+例4.3 のデータで，日本・イギリス・アメリカの順（外生性の高い順）の VAR(3) から1標準偏差の IRF を計算。
 
 - 株式市場のショックの影響は**3日後にはほぼ消滅**する（金融市場の情報伝達の速さから自然）
 - 再帰的構造より，同日には日本は英米のショックに，イギリスはアメリカのショックに反応しない
@@ -690,7 +696,7 @@ $$
 
 # 4.5 分散分解
 
-**分散分解**も変数間の動学的関係を定量的に分析する：**予測の MSE を各変数固有の撹乱項の寄与に分解**し，ある変数の予測できない変動を説明するのにどの変数が重要かを明らかにする。直交化撹乱項を使うので，**再帰的構造の仮定**が必要。
+**分散分解**も変数間の動学的関係を定量的に分析する：**予測の MSE を各変数固有の撹乱項の寄与に分解**し，ある変数の予測できない変動を説明するのにどの変数が重要かを明らかにする。撹乱項が互いに無相関でないと MSE を各変数の分に分けられないので，直交化撹乱項を使う。したがって，ここでも**再帰的構造の仮定**が必要になる。
 
 <div class="def">
 
@@ -699,7 +705,7 @@ $$
 </div>
 
 $$
-\mathrm{RVC}_{ij}(k)=\frac{\mathrm{MSE}(\hat y_{i,t+k|t})\text{ のうち }y_j\text{ が寄与する部分}}{\mathrm{MSE}(\hat y_{i,t+k|t})}
+\mathrm{RVC}_{ij}(k):=\frac{\mathrm{MSE}(\hat y_{i,t+k|t})\text{ のうち }y_j\text{ が寄与する部分}}{\mathrm{MSE}(\hat y_{i,t+k|t})}
 $$
 
 - 複数の $k$ で求めれば，短期的に重要な変動要因と長期的に重要な変動要因を比べられる
@@ -753,13 +759,13 @@ $$
 \hat e_{i,t+k|t}=\sum_{h=1}^{k}\omega^i_{1,t+h}u_{1,t+h}+\cdots+\sum_{h=1}^{k}\omega^i_{n,t+h}u_{n,t+h}
 \tag{4.16}
 $$
-で書ける。$\sigma_l^2=E(u_{lt}^2)$ とすると，無相関性より
+で書ける。$\sigma_l^2:=E[u_{lt}^2]$ とすると，無相関性より
 $$
 \mathrm{MSE}(\hat y_{i,t+k|t})=\sum_{l=1}^{n}\sigma_l^2\sum_{h=1}^{k}\big(\omega^i_{l,t+h}\big)^2,\qquad
 \mathrm{RVC}_{ij}(k)=\frac{\sigma_j^2\sum_{h=1}^{k}(\omega^i_{j,t+h})^2}{\sum_{l=1}^{n}\sigma_l^2\sum_{h=1}^{k}(\omega^i_{l,t+h})^2}
 $$
 
-**【補足】VMA 表現による $\omega$**：$\hat{\mathbf e}_{t+k|t}=\sum_{h=0}^{k-1}\boldsymbol\Psi_h\mathbf A\mathbf u_{t+k-h}$ なので，係数 $\omega$ は $\boldsymbol\Psi_h\mathbf A$（＝1単位の直交化 IRF）の成分。1標準偏差の IRF $\boldsymbol\Theta_h=\boldsymbol\Psi_h\mathbf P$ を使えば
+**【補足】VMA 表現による $\omega$**：$\hat{\mathbf e}_{t+k|t}=\sum_{h=0}^{k-1}\boldsymbol\Psi_h\mathbf A\mathbf u_{t+k-h}$ なので，係数 $\omega$ は $\boldsymbol\Psi_h\mathbf A$（＝1単位の直交化 IRF）の成分。1標準偏差の IRF $\boldsymbol\Theta_h:=\boldsymbol\Psi_h\mathbf P$ を使えば
 $$
 \mathrm{RVC}_{ij}(k)=\frac{\sum_{h=0}^{k-1}[\boldsymbol\Theta_h]_{ij}^2}{\sum_{l=1}^{n}\sum_{h=0}^{k-1}[\boldsymbol\Theta_h]_{il}^2}
 $$
@@ -778,7 +784,7 @@ $$
 
 # 例4.6：国際株式市場の分散分解
 
-日本・イギリス・アメリカの順に並べた VAR(3) に基づく分散分解（教科書の図4.2）：
+日本・イギリス・アメリカの順に並べた VAR(3) に基づく分散分解：
 
 - 結果は，再帰的構造による部分を除いて**ほぼ水平**で，予測期間にほとんど依存しない。株式市場は予測が難しく，2期先以降の予測は条件なし期待値とほぼ同じになるため
 - **日本**の予期できない変動：イギリスが10.2%，アメリカが9.9%，約80%は日本独自の要因
@@ -844,7 +850,7 @@ $\blacksquare$
 
 # 問題4.4 (9)：順序を入れ替えた場合
 
-$(y_2,y_1)$ の順では $\boldsymbol\Sigma=\begin{pmatrix}1&1.2\\1.2&4\end{pmatrix}$ となり，**(3)** $\mathbf A=\begin{pmatrix}1&0\\1.2&1\end{pmatrix}$，$\mathbf D=\mathrm{diag}(1,\ 2.56)$（$\mathrm{Var}(u_1)=4-1.2^2=2.56$）
+$(y_2,y_1)$ の順では $\boldsymbol\Sigma=\begin{pmatrix}1&1.2\\1.2&4\end{pmatrix}$ となり，**(3)** $\mathbf A=\begin{pmatrix}1&0\\1.2&1\end{pmatrix}$，$\mathbf D=\mathrm{diag}(1,\ 2.56)$（$\mathrm{Var}[u_1]=4-1.2^2=2.56$）
 
 | 問 | 元の順序 $(y_1,y_2)$ | 入れ替え $(y_2,y_1)$ |
 |:--|--:|--:|
@@ -869,7 +875,7 @@ $(y_2,y_1)$ の順では $\boldsymbol\Sigma=\begin{pmatrix}1&1.2\\1.2&4\end{pmat
 
 # 4.6 構造 VAR モデル
 
-VAR では各方程式は全変数の**過去**だけを含み，同時点の変数同士が影響し合うことはない（強い仮定）。**構造 VAR モデル**は同時点の関係を明示的に考える：
+VAR の各方程式は全変数の**過去**だけを含み，同時点の変数同士の影響は撹乱項の相関に隠れて見えない。**構造 VAR モデル**は同時点の関係も式に含める：
 $$
 \mathbf B_0\mathbf y_t=\mathbf c+\mathbf B_1\mathbf y_{t-1}+\cdots+\mathbf B_p\mathbf y_{t-p}+\mathbf u_t,\qquad \mathbf u_t\sim\mathrm{W.N.}(\mathbf D)
 \tag{4.17}
@@ -877,19 +883,19 @@ $$
 - $\mathbf B_0$：対角成分が1の $n\times n$ 行列（同時点の関係を捉える），$\mathbf D$：対角行列
 - $\mathbf u_t$：**構造撹乱項**（互いに無相関）。(4.17) を**構造形**という
 
-**問題**：構造形は同時方程式モデルなので，説明変数と誤差項が相関し，OLS では**同時方程式バイアス**が生じる。⇒ 各式が過去の値だけを含むように変形した**誘導形**を推定する：
+**問題**：構造形は同時方程式モデルなので，説明変数と誤差項が相関し，OLS では**同時方程式バイアス**が生じる。そこで，(4.17) の両辺に $\mathbf B_0^{-1}$ を掛け，右辺が過去の値だけになるようにした**誘導形**を推定する：
 $$
 \mathbf y_t=\mathbf B_0^{-1}\mathbf c+\mathbf B_0^{-1}\mathbf B_1\mathbf y_{t-1}+\cdots+\mathbf B_0^{-1}\mathbf u_t
 =\boldsymbol\phi_0+\boldsymbol\Phi_1\mathbf y_{t-1}+\cdots+\boldsymbol\Phi_p\mathbf y_{t-p}+\boldsymbol\varepsilon_t
 \tag{4.18}
 $$
-$\mathrm{Var}(\boldsymbol\varepsilon_t)=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-1})'$ なので，$\boldsymbol\varepsilon_t$ の成分は一般に相関する。誘導形は通常の VAR そのもので，OLS で推定できる。
+$\mathrm{Var}[\boldsymbol\varepsilon_t]=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-1})'$ なので，$\boldsymbol\varepsilon_t$ の成分は一般に相関する。誘導形は通常の VAR そのもので，OLS で推定できる。
 
 ---
 
 # 識別の問題
 
-実際に知りたいのは構造形 (4.17) だが，**誘導形から構造形が必ず復元できるとは限らない**（**識別性**の問題）。パラメータの数を数えると
+知りたいのは構造形 (4.17) だが，推定できるのは誘導形であり，**誘導形から構造形が1つに決まるとは限らない**（**識別性**の問題）。パラメータの数を比べると
 
 | | パラメータ | 個数 |
 |:--|:--|:--|
@@ -898,7 +904,11 @@ $\mathrm{Var}(\boldsymbol\varepsilon_t)=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-
 
 **【補足】差の計算**：$n(n-1)+n-\dfrac{n(n+1)}{2}=n^2-\dfrac{n^2+n}{2}=\dfrac{n(n-1)}{2}$
 
-⇒ 構造形のほうが $n(n-1)/2$ 個多い。識別には**$n(n-1)/2$ 個の制約**が必要。
+構造形のほうが $n(n-1)/2$ 個多く，誘導形だけでは値が決まらない。1つに決めるには，少なくとも **$n(n-1)/2$ 個の制約**が必要になる。
+
+---
+
+# 識別の問題：何が決まらないのか
 
 - 係数 $\mathbf B_l$ は $\boldsymbol\Phi_l$ と $\mathbf B_0$ から $\mathbf B_l=\mathbf B_0\boldsymbol\Phi_l$ で決まるので，本質的な問題は **$\boldsymbol\Sigma=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-1})'$ から $\mathbf B_0$ と $\mathbf D$ を決めること**
 - $\boldsymbol\Sigma$ の独立な成分は $n(n+1)/2$ 個，$\mathbf B_0$（非対角）と $\mathbf D$ は $n(n-1)+n$ 個 ⇒ 差は同じく $n(n-1)/2$
@@ -912,7 +922,7 @@ $\mathrm{Var}(\boldsymbol\varepsilon_t)=\mathbf B_0^{-1}\mathbf D(\mathbf B_0^{-
 - このとき $\mathbf B_0^{-1}=\mathbf A$（対角成分1の下三角）となり，$\boldsymbol\Sigma=\mathbf{ADA}'$ は三角分解 (4.9) そのもの ⇒ **構造撹乱項＝直交化撹乱項**
 - つまり，直交化撹乱項で IRF や分散分解を計算することは，**再帰的構造 VAR を使って分析していることと本質的に同じ**
 
-**非再帰的な構造**：構造 VAR はより柔軟で，経済・ファイナンス理論から導かれる**短期的・長期的な均衡関係**を使って識別に必要な制約を導くのが典型的。
+**非再帰的な構造**：下三角以外の制約も使える。経済・ファイナンス理論が示す**短期的・長期的な関係**から，「このショックはこの変数に影響しない」といった制約を導くことが多い。
 - 例：Sims (1986)，Blanchard and Quah (1989)（「需要ショックは産出量に長期的な影響を与えない」という長期制約），Gali (1992)，Leeper, et al. (1996)
 
 ---
@@ -989,7 +999,7 @@ AIC は **VAR(2)** を選択（真は VAR(1)）。グレンジャー因果性検
 
 <img src="assets/ts4-4-markets-irf.svg" width="880" />
 
-教科書の図4.1と同様に，ショックは1〜2日でほぼ消え，英米のショックが翌日の日本に大きく波及する。
+例4.5 と同様に，ショックは1〜2日でほぼ消え，英米のショックが翌日の日本に大きく波及する。
 
 ---
 

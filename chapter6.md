@@ -49,8 +49,8 @@ style: |
 
 # 第6章：本章のねらいと全体像
 
-- **見せかけの回帰**：無関係の単位根過程の間に，あたかも有意な関係があるように見える現象 ⇒ 単位根過程を分析する際に**最も気をつけなければならない**ことの1つ
-- **共和分**：単位根過程を用いて変数間の**均衡関係**を記述する手法 ⇒ 経済・ファイナンスで非常に強力なツール
+- **見せかけの回帰**：無関係の単位根過程の間に，あたかも有意な関係があるように見える現象 ⇒ 気づかないと，存在しない関係を「発見」してしまうので，単位根過程を分析する際には必ず確認する必要がある
+- **共和分**：単位根過程を用いて変数間の**均衡関係**を記述する手法 ⇒ 消費と所得のように，個別には平均に戻らなくても，互いに離れすぎない変数の分析に使える
 
 構成：
 - **6.1 見せかけの回帰** / **6.2 共和分**：定義・例・解釈
@@ -71,7 +71,7 @@ $$
 p_t=\alpha+\beta x_t+\varepsilon_t
 \tag{6.1}
 $$
-を推定した結果（教科書の表6.1）：
+を推定した結果（表6.1）：
 
 | 国 | CA | FR | GE | IT | JP | UK | US |
 |:--|--:|--:|--:|--:|--:|--:|--:|
@@ -92,19 +92,23 @@ x_t=x_{t-1}+\varepsilon_t,\qquad \varepsilon_t\sim\mathrm{iid}\,N(0,1)
 $$
 に従って**コンピュータで発生させたランダムウォーク**。株価と関係があるはずがないが，表6.1 は実際の結果である。
 
-**原因**：説明変数と被説明変数が単位根過程であることを考慮していないため。
+**原因**：説明変数と被説明変数がともに単位根過程なのに，定常過程を前提とした通常の $t$ 検定を使ったためである。
+
+---
+
+# 独立なランダムウォークどうしの回帰
 
 2つの独立なランダムウォーク
 $$
 x_t=x_{t-1}+\varepsilon_{1t},\ \ \varepsilon_{1t}\sim\mathrm{iid}(0,\sigma_1^2),\qquad
 y_t=y_{t-1}+\varepsilon_{2t},\ \ \varepsilon_{2t}\sim\mathrm{iid}(0,\sigma_2^2)
 $$
-で回帰モデル
+を使い，このことを確かめる。回帰モデル
 $$
 y_t=\alpha+\beta x_t+\varepsilon_t
 \tag{6.3}
 $$
-を考えると，真の値は $\beta=0$。$\beta=0$ の検定は採択される確率が高いはずだが…
+では，$x_t$ と $y_t$ は独立なので真の値は $\beta=0$ である。通常なら，$\beta=0$ は5%検定で5%程度しか棄却されないはずである。しかし，次に見るように，$T$ が大きいとほとんどの場合に棄却されてしまう。
 
 ---
 
@@ -116,7 +120,7 @@ $$
 \tag{6.4}
 $$
 $$
-\begin{pmatrix}h_1\\h_2\end{pmatrix}=\begin{pmatrix}1&\int W_2(r)dr\\ \int W_2(r)dr&\int W_2^2(r)dr\end{pmatrix}^{-1}\begin{pmatrix}\int W_1(r)dr\\ \int W_2(r)W_1(r)dr\end{pmatrix}
+\begin{pmatrix}h_1\\h_2\end{pmatrix}:=\begin{pmatrix}1&\int W_2(r)dr\\ \int W_2(r)dr&\int W_2^2(r)dr\end{pmatrix}^{-1}\begin{pmatrix}\int W_1(r)dr\\ \int W_2(r)W_1(r)dr\end{pmatrix}
 $$
 （$W_1,W_2$ は独立な標準ブラウン運動。(6.4) は添字1を被説明変数，2を説明変数とする Phillips の記法。上の $x$：$\sigma_1$，$y$：$\sigma_2$ の定義に合わせると $\hat\beta\to(\sigma_2/\sigma_1)h_2$）
 
@@ -129,7 +133,7 @@ $$
 
 # 【注意】決定係数について
 
-教科書は「$R^2$ が漸近的に1に収束する」と述べているが，Phillips (1986) の結果は
+見せかけの回帰では「$R^2$ が漸近的に1に収束する」と説明されることがあるが，Phillips (1986) の結果は
 - **$R^2$ は退化しない確率変数に分布収束する**（1には収束しない）
 - 収束するのは **Durbin–Watson 統計量で，$\mathrm{DW}\xrightarrow{p}0$**（残差が単位根過程なので強い正の自己相関をもつ）
 
@@ -153,7 +157,7 @@ $$
 $$
 y_t=\alpha+\beta_1x_t+\beta_2x_{t-1}+\beta_3y_{t-1}+\varepsilon_t
 $$
-⇒ VAR モデルには見せかけの回帰の問題はない（VAR が多用される理由の1つ）。ただし単位根 VAR ではグレンジャー因果性検定を含む一部の検定が有効でない（第5章）。
+$y_t$ の持続的な動きが $y_{t-1}$ で説明されるので，無関係な $x_t$ は有意にならない。ラグを含む VAR にも，この問題はない。ただし単位根 VAR ではグレンジャー因果性検定を含む一部の検定が有効でない（第5章）。
 
 **回避法2：差分をとって定常過程にしてから解析する**：$\Delta y_t=\alpha+\beta\Delta x_t+\varepsilon_t$
 
@@ -170,15 +174,15 @@ $$
 
 # 差分をとる前の注意
 
-差分系列を用いた解析は非常によく行われるが，**モデルが誤って特定される**可能性がある。
+差分をとれば見せかけの回帰は避けられるが，次の2つの場合には，差分をとることで**誤ったモデルを使う**ことになる。
 
 **1. 差分をとった変数が実際には定常の場合**
-- **過剰差分**：利用可能な情報が大幅に失われる
+- **過剰差分**：差分をとる必要がないのにとると，水準がもつ情報（平均からどれだけ離れているか）が失われる
 - 過剰差分をとった系列は**反転可能でない**（例：$x_t=\varepsilon_t$ なら $\Delta x_t=\varepsilon_t-\varepsilon_{t-1}$ は MA 単位根）
 - ⇒ 差分をとる前に**単位根検定**で慎重に判断する
 
 **2. 元の回帰が見せかけの回帰ではなく共和分の関係の場合**
-- 単に差分をとるだけでは不十分で，共和分の関係を考慮した特別なモデル（VECM）が必要
+- 差分だけを使うと，2つの変数が均衡から離れたときに戻ろうとする動きを捉えられない。この動きを含むモデル（VECM，6.3 節）が必要
 - ⇒ 元の回帰が見せかけの回帰かどうかを的確に判断する必要がある
 
 ---
@@ -245,7 +249,7 @@ $\alpha,\beta$ が未知なら $\varepsilon_t$ も未知なので，**OLS 残差
 - 単位根過程と定常過程の線形和 ⇒ 必ず単位根過程
 - 一般に $d_1>d_2$，$y_{1t}\sim\mathrm I(d_1)$，$y_{2t}\sim\mathrm I(d_2)$ なら，線形和は必ず $\mathrm I(d_1)$
 
-では**単位根過程どうしの線形和**は？ 必ず単位根過程になりそうだが，**正しくない**。結果は単位根過程にも定常過程にもなる。
+では，**単位根過程どうしの線形和**はどうか。必ず単位根過程になりそうだが，2つの過程が同じ確率的トレンドをもつと，それが打ち消し合って定常過程になることがある。
 
 <div class="def">
 
@@ -253,7 +257,7 @@ $\alpha,\beta$ が未知なら $\varepsilon_t$ も未知なので，**OLS 残差
 
 </div>
 
-（脚注：$\mathbf y_t$ のすべての成分が I(1) のとき $\mathbf y_t$ は I(1) 過程。1つの成分が I(1) で他が I(1) または I(0) のときも I(1) と呼ぶ場合がある。）
+（$\mathbf y_t$ のすべての成分が I(1) のとき $\mathbf y_t$ は I(1) 過程。1つの成分が I(1) で他が I(1) または I(0) のときも I(1) と呼ぶ場合がある。）
 
 ---
 
@@ -277,7 +281,7 @@ $\alpha,\beta$ が未知なら $\varepsilon_t$ も未知なので，**OLS 残差
 $$
 x_t-\frac{\alpha}{\beta}y_t=u_{1t}-\frac{\alpha}{\beta}u_{2t}\sim\mathrm I(0)
 $$
-⇒ 共和分あり，共和分ベクトルは $(1,-\alpha/\beta)'$。**共通の確率的トレンド $w_{1t}$ が消える**のが鍵。
+⇒ 共和分あり，共和分ベクトルは $(1,-\alpha/\beta)'$。$x_t$ と $y_t$ がもつ**共通の確率的トレンド $w_{1t}$ が，線形和をとると消える**ので，定常になる。
 
 **例6.2**：$x_t=w_{1t}+u_{1t}$，$y_t=w_{2t}+u_{2t}$ ⇒ 任意の $a$ に対して $x_t-ay_t$ は I(1)（$w_{1t}-aw_{2t}$ が残る）⇒ 共和分なし，$y_t$ を $x_t$ に回帰すると見せかけの回帰。
 
@@ -364,9 +368,9 @@ $\mathbf d=c_1\mathbf a+c_2\mathbf b$ の第1・第4成分から $c_1=2,c_2=-1$�
 # 共和分関係の解釈：均衡関係
 
 - $x_t,y_t$ は単位根過程 ⇒ 個別には平均回帰的でなく，長期的な予測の MSE は限りなく大きくなる
-- しかし共和分していれば $z_t=y_t-ax_t$ が定常 ⇒ $z_t$ は**平均回帰的**で，長期的な挙動を一定の精度で予測できる
+- しかし共和分していれば $z_t:=y_t-ax_t$ が定常 ⇒ $z_t$ は**平均回帰的**で，長期的な挙動を一定の精度で予測できる
 
-⇒ $(x_t,y_t)$ の組み合わせは，長期的には $y_t-ax_t-b$ が0になる方向に動く傾向がある（$b=E(z_t)$）。**共和分は $y_t=ax_t+b$ という均衡関係**を表す。
+⇒ $(x_t,y_t)$ の組み合わせは，長期的には $y_t-ax_t-b$ が0になる方向に動く傾向がある（$b:=E[z_t]$）。**共和分は $y_t=ax_t+b$ という均衡関係**を表す。
 
 <img src="assets/ts6-2-cointegrated.svg" width="820" />
 
@@ -376,7 +380,7 @@ $\mathbf d=c_1\mathbf a+c_2\mathbf b$ の第1・第4成分から $c_1=2,c_2=-1$�
 # 例6.5・例6.6：消費関数と購買力平価
 
 **例6.5（ケインズ型の消費関数）**：$c_t=\alpha+\beta y_t$ (6.7)（$y_t$：所得，$c_t$：消費，$\alpha$：基礎消費，$\beta$：限界消費性向）
-- 消費も GDP も単位根過程に従うことが多い ⇒ 単に回帰するだけでは見せかけの回帰の可能性
+- 消費も GDP も単位根過程に従うことが多い ⇒ 回帰で有意な関係が得られても，見せかけの回帰の可能性がある
 - 消費関数が正しければ $y_t$ と $c_t$ は共和分し，**その共和分関係が消費関数**となる ⇒ 共和分の検定と共和分関係の解釈で検証できる
 
 **例6.6（購買力平価 (PPP) 仮説）**：為替レートで同じ通貨に換算すれば，各国の物価水準はほぼ等しくなる（**一物一価の法則**）。$PJP_t$：日本の物価，$PUS_t$：アメリカの物価，$E_t$：円ドルレートとすると
@@ -449,7 +453,7 @@ MA 特性方程式は
 $$
 |\mathbf I_2+\boldsymbol\Psi_1z|=\begin{vmatrix}1-z&\gamma z\\0&1\end{vmatrix}=1-z=0
 $$
-⇒ VMA 表現は**単位根をもち反転不可能** ⇒ 差分系列は VAR で表現できない。
+⇒ VMA 表現は**単位根をもち反転不可能**である。反転可能でないと撹乱項を過去の値で表せないので，差分系列は VAR で表現できない。
 
 ⇒ **共和分システムの差分系列に VAR を当てはめると，モデルが誤って特定化される**。これは共和分をもたない単位根 VAR 過程との大きな違い。
 
@@ -457,7 +461,7 @@ $$
 
 # ベクトル誤差修正モデル (VECM)
 
-正しい表現は (6.10) の両辺から $\mathbf y_{t-1}$ を引いて
+差分の VAR に足りない項を見つけるため，水準の VAR (6.10) の両辺から $\mathbf y_{t-1}$ を引くと
 $$
 \Delta\mathbf y_t=\begin{pmatrix}-1&\gamma\\0&0\end{pmatrix}\mathbf y_{t-1}+\boldsymbol\varepsilon_t=\boldsymbol\zeta_0\mathbf y_{t-1}+\boldsymbol\varepsilon_t
 \tag{6.13}
@@ -472,7 +476,7 @@ $$
 - $\mathbf a=(1,-\gamma)'$ は**共和分ベクトル** ⇒ $\mathbf a'\mathbf y_{t-1}$ は**均衡からの乖離**
 - $-\mathbf b\mathbf a'\mathbf y_{t-1}$ は乖離が大きくなったとき**均衡に戻る力**を表す。$\mathbf b$ は**調整速度と方向**
 - この項を**誤差修正項**，(6.14) を**ベクトル誤差修正モデル (VECM)** という
-- VECM には**定常な変数しか含まれない** ⇒ 共和分システムの定常過程表現
+- VECM に含まれるのは差分 $\Delta\mathbf y_t$ と乖離 $\mathbf a'\mathbf y_{t-1}$ で，**どちらも定常** ⇒ 通常の漸近理論が使える
 
 **【補足】** (6.9) では $\mathbf b=(1,0)'$：$y_1$ が乖離の全部（1期で）を修正し，$y_2$ は修正に関わらない（$y_2$ が共通トレンドを担う）。
 
@@ -504,8 +508,8 @@ $\mathbf A,\mathbf B$ は $n\times h$ 行列，$\mathbf A'\mathbf y_t\sim\mathrm
 
 VAR($p$)：$\mathbf y_t=\boldsymbol\alpha+\boldsymbol\Phi_1\mathbf y_{t-1}+\cdots+\boldsymbol\Phi_p\mathbf y_{t-p}+\boldsymbol\varepsilon_t$ は，ADF 回帰（問題5.4）と同様に
 $$
-\boldsymbol\zeta_0=-(\mathbf I_n-\boldsymbol\Phi_1-\cdots-\boldsymbol\Phi_p),\qquad
-\boldsymbol\zeta_k=-(\boldsymbol\Phi_{k+1}+\cdots+\boldsymbol\Phi_p)\ \ (k=1,\dots,p-1)
+\boldsymbol\zeta_0:=-(\mathbf I_n-\boldsymbol\Phi_1-\cdots-\boldsymbol\Phi_p),\qquad
+\boldsymbol\zeta_k:=-(\boldsymbol\Phi_{k+1}+\cdots+\boldsymbol\Phi_p)\ \ (k=1,\dots,p-1)
 $$
 として VECM の形に書き直せる。$z=1$ を代入すると $|\mathbf I_n-\boldsymbol\Phi_1-\cdots-\boldsymbol\Phi_p|=|-\boldsymbol\zeta_0|$ なので，単位根の有無は $\boldsymbol\zeta_0$ が特異かどうかで決まる。
 
@@ -516,7 +520,7 @@ $$
 | $h=n$ | 定常（I(0)） | 水準の VAR |
 
 - $h=0$ なら $\boldsymbol\zeta_0=\mathbf 0$ で誤差修正項が消え，差分の VAR になる
-- $0<h<n$ なら $\boldsymbol\zeta_0=-\mathbf{BA}'$ と分解でき，$\mathbf A'\mathbf y_{t-1}$ が定常 ⇒ 両辺の定常性が整合する
+- $0<h<n$ なら $\boldsymbol\zeta_0=-\mathbf{BA}'$ と分解でき，$\mathbf A'\mathbf y_{t-1}$ が定常 ⇒ 左辺の $\Delta\mathbf y_t$ と同じく，右辺もすべて定常な項になる
 
 ---
 
@@ -529,7 +533,7 @@ y_{1t}=\alpha+\gamma_2y_{2t}+\gamma_3y_{3t}+\cdots+\gamma_ny_{nt}+z_t
 $$
 を OLS で推定するのが最も基本的な方法。
 
-- 単位根過程を単位根過程に回帰しているので通常の漸近理論は成立しない
+- 単位根過程を単位根過程に回帰しているので，$\hat\gamma_i$ は通常の漸近理論（$\sqrt T$ の速度で正規分布に収束）には従わない
 - しかし見せかけの回帰とは対照的に，$\hat\gamma_i$ は **$T$ の速度で真の値に収束**する（**超一致性**，付録の実験4）
 
 ---
@@ -537,9 +541,9 @@ $$
 # OLS 推定におけるモデル特定化の誤り
 
 **モデル特定化の誤りに注意**：
-- 複数の共和分関係がある場合，推定された共和分ベクトルが**期待していた関係を表すとは限らない**（脚注：OLS 残差 $\hat z_t$ が，説明変数の線形和で定常となるものすべてと無相関になる共和分ベクトルが推定される）
+- 複数の共和分関係がある場合，推定された共和分ベクトルが**期待していた関係を表すとは限らない**。例えば2つの均衡関係があっても，OLS で得られるのはそれらを混ぜ合わせた1つの関係だけである
 - 共和分関係がないと (6.15) は**見せかけの回帰**
-- $y_{1t}$ が共和分関係に含まれない場合（$y_1$ の係数が0）は特定化の誤り
+- $y_{1t}$ が共和分関係に含まれない場合，本来0である $y_1$ の係数を1に固定することになり，正しい関係を推定できない
 - 特定化の誤りがなくても，**どの変数を左辺に置くか（基準化）**で推定値が異なる
 
 ---
@@ -560,7 +564,7 @@ $$
 \end{aligned}
 \tag{6.17}
 $$
-問題は $\mathbf A$ をどう求めるか：**$\Delta\mathbf y_t$ のうち $\Delta\mathbf y_{t-1}$ で説明できない部分**と，**$\mathbf A'\mathbf y_{t-1}$ から $\Delta\mathbf y_{t-1}$ と無相関な部分を抽出したもの**が最大の相関をもつような $\mathbf A$ を求めればよい ⇒ **正準相関**の問題。
+問題は $\mathbf A$ をどう求めるか：**$\Delta\mathbf y_t$ のうち $\Delta\mathbf y_{t-1}$ で説明できない部分**と，**$\mathbf A'\mathbf y_{t-1}$ から $\Delta\mathbf y_{t-1}$ と無相関な部分を抽出したもの**が最大の相関をもつような $\mathbf A$ を求めればよい 。2組の変数の線形和どうしの相関を最大にするこの問題を，**正準相関分析**という。
 
 ---
 
@@ -573,13 +577,13 @@ $$
 $\Delta\mathbf y_t=\boldsymbol\pi_0+\boldsymbol\Pi_1\Delta\mathbf y_{t-1}+\cdots+\boldsymbol\Pi_{p-1}\Delta\mathbf y_{t-p+1}+\mathbf u_t$ (6.18) を推定し，残差を $\hat{\mathbf u}_t$ とする
 2. $\mathbf y_{t-1}$ を定数と $\Delta\mathbf y_{t-1},\dots,\Delta\mathbf y_{t-p+1}$ に回帰したモデル (6.19) を推定し，残差を $\hat{\mathbf v}_t$ とする
 3. $\hat{\mathbf u}_t$ と $\hat{\mathbf v}_t$ の上から $h$ 個の正準相関と正準変数を求める：
-   - a) 標本分散共分散行列 $\hat{\boldsymbol\Sigma}_{VV}=\frac1T\sum\hat{\mathbf v}_t\hat{\mathbf v}_t'$，$\hat{\boldsymbol\Sigma}_{UU}=\frac1T\sum\hat{\mathbf u}_t\hat{\mathbf u}_t'$，$\hat{\boldsymbol\Sigma}_{UV}=\frac1T\sum\hat{\mathbf u}_t\hat{\mathbf v}_t'$，$\hat{\boldsymbol\Sigma}_{VU}=\hat{\boldsymbol\Sigma}_{UV}'$
+   - a) 標本分散共分散行列 $\hat{\boldsymbol\Sigma}_{VV}:=\frac1T\sum\hat{\mathbf v}_t\hat{\mathbf v}_t'$，$\hat{\boldsymbol\Sigma}_{UU}:=\frac1T\sum\hat{\mathbf u}_t\hat{\mathbf u}_t'$，$\hat{\boldsymbol\Sigma}_{UV}:=\frac1T\sum\hat{\mathbf u}_t\hat{\mathbf v}_t'$，$\hat{\boldsymbol\Sigma}_{VU}=\hat{\boldsymbol\Sigma}_{UV}'$
    - b) $\hat{\boldsymbol\Sigma}_{VV}^{-1}\hat{\boldsymbol\Sigma}_{VU}\hat{\boldsymbol\Sigma}_{UU}^{-1}\hat{\boldsymbol\Sigma}_{UV}$ の上から $h$ 個の固有値 $\hat\lambda_1>\cdots>\hat\lambda_h$ と基準化した固有ベクトル $\hat{\mathbf a}_1,\dots,\hat{\mathbf a}_h$ を求める
-4. $\hat{\mathbf A}=(\hat{\mathbf a}_1\ \cdots\ \hat{\mathbf a}_h)$ とする
+4. $\hat{\mathbf A}:=(\hat{\mathbf a}_1\ \cdots\ \hat{\mathbf a}_h)$ とする
 
 </div>
 
-$\hat{\mathbf A}$ が求まれば，あとは通常の最尤法と同様（$\mathbf A$ を固定すれば VECM は線形回帰）。
+$\hat{\mathbf A}'\mathbf y_{t-1}$ が計算できるので，残りの係数は通常の線形回帰で推定できる。
 
 ---
 
@@ -598,14 +602,14 @@ $$
 $$
 \mathcal L_{\max}=\text{定数}-\frac T2\log|\hat{\boldsymbol\Sigma}_{UU}|-\frac T2\sum_{i=1}^h\log(1-\hat\lambda_i)
 $$
-- $\hat\lambda_i$ は**正準相関の2乗**（$0\leqq\hat\lambda_i<1$）。教科書は「正準相関」と呼んでいる
+- $\hat\lambda_i$ は**正準相関の2乗**（$0\leqq\hat\lambda_i<1$）
 - この式から，6.5 節の尤度比検定統計量 $-T\sum\log(1-\hat\lambda_i)$ が直ちに得られる
 
 ---
 
 # VECM を推定する際に決めること
 
-**共和分の個数**：経済・ファイナンス理論に基づくことが多い。理論に基づかない場合は 6.5 節の検定結果を利用する。
+**共和分の個数**：購買力平価のような理論が示す均衡関係の数から決めることが多い。理論から決まらない場合は 6.5 節の検定を利用する。
 
 **定数項・トレンド項**：
 - VECM の定数項：VECM は差分に対する表現なので，定数項を含むとデータは**線形トレンド**をもつ（ドリフト付き RW と同じ）⇒ 変数がトレンドをもたなければ不要，線形トレンドをもてば含める。2次のトレンドなら VECM にトレンド項（経済データでは稀）
@@ -619,16 +623,16 @@ $$
 
 # 6.5 共和分の検定：共和分ベクトルが既知の場合
 
-**最も容易な場合**：経済・ファイナンス理論から共和分ベクトルが既知の場合。
+共和分しているかどうかは，$\mathbf a'\mathbf y_t$ が定常かどうかで決まる。理論から共和分ベクトル $\mathbf a$ が分かっていれば $\mathbf a'\mathbf y_t$ を直接計算できるので，検定は最も容易になる。
 
 例：PPP 仮説では $(pjp_t,pus_t,e_t)$ が $(1,-1,-1)$ で共和分 ⇒
 $$
-q_t=pjp_t-e_t-pus_t
+q_t:=pjp_t-e_t-pus_t
 $$
 を計算し，$q_t$ に**通常の単位根検定**を行えばよい。$q_t$ は**実質為替レート**の対数（対数実質為替レート）。
 
 - 共和分ベクトルが既知なので推定誤差はなく，DF 分布の棄却点をそのまま使える
-- 期待値が0でない定常過程かどうかの検定 ⇒ [場合2]
+- $q_t$ はトレンドをもたず，平均が0とは限らないので，単位根検定は [場合2] を用いる
 
 ---
 
@@ -641,8 +645,8 @@ y_{1t}=\alpha+\gamma_2y_{2t}+\cdots+\gamma_ny_{nt}+z_t
 $$
 の OLS 残差 $\hat z_t$ に単位根検定を行う。
 - 単位根の帰無仮説が棄却されれば共和分あり，棄却できなければ共和分なし（(6.20) は見せかけの回帰）
-- 帰無仮説は「残差が単位根過程＝共和分なし」⇒ この下での漸近分布を使うので，**通常の単位根検定から棄却点を変更**する必要がある
-- 共和分関係が定数を含むか，データがトレンドを含むかで複数の場合がある
+- 帰無仮説は「残差が単位根過程＝共和分なし」。残差は定常に見えやすいように推定されているので，**通常の単位根検定より小さい棄却点**を使う
+- 共和分関係が定数を含むか，データがトレンドを含むかによっても漸近分布が変わるので，それに応じた棄却点を選ぶ
 - 棄却点は (6.20) の**説明変数の個数（システムの変数の数）**にも依存する
 
 **問題点**（推定のときと同様）：$y_{1t}$ が共和分関係に含まれないと特定化の誤り。誤りがなくても**基準化（左辺の変数の選択）によって検定結果が異なる**可能性がある。
@@ -653,16 +657,16 @@ $$
 
 **トレース検定**：$H_0$：多くとも $h$ 個の共和分関係 vs $H_1$：すべての変数が定常。$H_0$ では $h+1$ 番目以降の正準相関はすべて0 ⇒ $H_0:\lambda_{h+1}=0$，$H_1:\lambda_n>0$。
 $$
-CR_{tr}=-T\sum_{i=h+1}^{n}\log(1-\hat\lambda_i)
+CR_{tr}:=-T\sum_{i=h+1}^{n}\log(1-\hat\lambda_i)
 $$
 Johansen (1988) は，VECM と共和分関係がともに定数項とトレンド項を含まない場合，$CR_{tr}$ の漸近分布が
 $$
-\mathbf Q\equiv\left[\int_0^1\mathbf W(r)d\mathbf W(r)'\right]'\left[\int_0^1\mathbf W(r)\mathbf W(r)'dr\right]^{-1}\left[\int_0^1\mathbf W(r)d\mathbf W(r)'\right]
+\mathbf Q:=\left[\int_0^1\mathbf W(r)d\mathbf W(r)'\right]'\left[\int_0^1\mathbf W(r)\mathbf W(r)'dr\right]^{-1}\left[\int_0^1\mathbf W(r)d\mathbf W(r)'\right]
 \tag{6.21}
 $$
 のトレースの分布に一致することを示した（$\mathbf W$：$n-h$ 次元標準ブラウン運動）。
 
-**最大固有値検定**：$H_0$：多くとも $h$ 個 vs $H_1$：$h+1$ 個。$CR_{me}=-T\log(1-\hat\lambda_{h+1})$，漸近分布は $\mathbf Q$ の最大固有値の分布。
+**最大固有値検定**：$H_0$：多くとも $h$ 個 vs $H_1$：$h+1$ 個。$CR_{me}:=-T\log(1-\hat\lambda_{h+1})$，漸近分布は $\mathbf Q$ の最大固有値の分布。
 
 ---
 
@@ -671,9 +675,9 @@ $$
 - 検定統計量が対応する分布の棄却点より大きければ，「多くとも $h$ 個」の帰無仮説を棄却
 - 漸近分布は **VECM や共和分関係が定数項・トレンド項を含むかどうかに依存** ⇒ 推定するモデルに応じて棄却点を変える
 
-**共和分ランクの決め方**：$h=0$ から始めて，帰無仮説が採択されるまで $h$ を増やす。最初に採択された $h$ を共和分の個数とする。
+**共和分ランクの決め方**：$h=0$ から始め，「多くとも $h$ 個」が棄却されたら，共和分はもっと多いとみて $h$ を1つ増やす。最初に棄却されなくなった $h$ を共和分の個数とする。
 - 5%検定を繰り返すので，全体としては5%の検定になっていない
-- サイズの調整は難しいので，**2つの検定をすべての $h$ で行い，総合して決める**のが現状
+- 全体の有意水準を5%に合わせるのは難しいので，**2つの検定をすべての $h$ で行い，結果を総合して決める**ことが多い
 
 ---
 
@@ -713,8 +717,8 @@ $$
 
 - **(6)** 共和分ベクトルの制約は，ランク1の VECM で $H_0:\mathbf a\propto(1,-1,-1)'$ を**尤度比検定**する。制約下の固有値は
 $$
-\tilde\lambda=\frac{\mathbf a_0'\hat{\boldsymbol\Sigma}_{VU}\hat{\boldsymbol\Sigma}_{UU}^{-1}\hat{\boldsymbol\Sigma}_{UV}\mathbf a_0}{\mathbf a_0'\hat{\boldsymbol\Sigma}_{VV}\mathbf a_0},\qquad
-LR=T\left[\log(1-\tilde\lambda)-\log(1-\hat\lambda_1)\right]\ \xrightarrow{L}\ \chi^2(n-1)=\chi^2(2)
+\tilde\lambda:=\frac{\mathbf a_0'\hat{\boldsymbol\Sigma}_{VU}\hat{\boldsymbol\Sigma}_{UU}^{-1}\hat{\boldsymbol\Sigma}_{UV}\mathbf a_0}{\mathbf a_0'\hat{\boldsymbol\Sigma}_{VV}\mathbf a_0},\qquad
+LR:=T\left[\log(1-\tilde\lambda)-\log(1-\hat\lambda_1)\right]\ \xrightarrow{L}\ \chi^2(n-1)=\chi^2(2)
 $$
   （$n-1=2$ は基準化後の $\mathbf a$ の自由なパラメータ数）。**棄却されなければ** PPP の共和分ベクトルと整合的。ただし前提として共和分ランク1（Johansen の検定で $h=0$ が棄却されること）が必要
 - **(7)** カナダ・イギリスについても (1)〜(6) を繰り返す。結果は国によって異なりうるので，**国ごとに解釈**する
@@ -817,8 +821,8 @@ $\pi_t$：ドリフトなし RW，$i_t=1.5+\pi_t+u_{2t}$，$r_t=1+i_t+u_{1t}$（
 
 | $T$ | 50 | 100 | 200 | 400 | 800 |
 |:--|--:|--:|--:|--:|--:|
-| 共和分：$\mathrm{sd}(\hat\gamma)$ | 0.110 | 0.059 | 0.031 | 0.016 | 0.008 |
-| 定常回帰：$\mathrm{sd}(\hat\gamma)$ | 0.164 | 0.115 | 0.082 | 0.058 | 0.041 |
+| 共和分：$\mathrm{sd}[\hat\gamma]$ | 0.110 | 0.059 | 0.031 | 0.016 | 0.008 |
+| 定常回帰：$\mathrm{sd}[\hat\gamma]$ | 0.164 | 0.115 | 0.082 | 0.058 | 0.041 |
 
 - 共和分回帰では $T$ が2倍になると標準偏差が**半分**（$T$ の速度），定常回帰では $1/\sqrt2$ 倍（$\sqrt T$ の速度）
 - 共和分回帰の平均は 0.800〜0.801 で，偏りもほとんどない
